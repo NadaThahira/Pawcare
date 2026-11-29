@@ -7,10 +7,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Rekam kesehatan satu hewan. Catatan dibuat di luar lalu dimasukkan
- * lewat tambahCatatan() (agregasi).
- */
+/* Rekam kesehatan satu hewan. Catatan dibuat di luar lalu dimasukkan lewat tambahCatatan() (agregasi). */
 public class RekamKesehatan implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -38,14 +35,14 @@ public class RekamKesehatan implements Serializable {
         daftarCatatan.add(catatan);
     }
 
-    /** Riwayat diurutkan dari tanggal terbaru ke terlama. */
+    /* Riwayat diurutkan dari tanggal terbaru ke terlama. */
     public List<CatatanMedis> getRiwayat() {
         List<CatatanMedis> hasil = new ArrayList<>(daftarCatatan);
         hasil.sort(Comparator.comparing(CatatanMedis::getTanggal).reversed());
         return Collections.unmodifiableList(hasil);
     }
 
-    /** Filter riwayat berdasarkan tipe, misalnya "Pemeriksaan" atau "Grooming". */
+    /* Filter riwayat berdasarkan tipe, misalnya "Pemeriksaan" atau "Grooming". */
     public List<CatatanMedis> getRiwayatByTipe(String tipe) {
         List<CatatanMedis> hasil = new ArrayList<>();
         for (CatatanMedis c : getRiwayat()) {

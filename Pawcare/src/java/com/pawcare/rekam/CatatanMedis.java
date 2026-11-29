@@ -4,9 +4,9 @@ import com.pawcare.booking.Staf;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-/**
+/*
  * Kelas induk (abstract) untuk semua catatan kesehatan hewan.
- * Modul D - Anggota 4 (Nayma).
+ * Dipakai oleh CatatanPemeriksaan dan CatatanGrooming.
  */
 public abstract class CatatanMedis implements Serializable {
 
@@ -36,10 +36,10 @@ public abstract class CatatanMedis implements Serializable {
         this.petugas = petugas;
     }
 
-    /** Jenis catatan, misalnya "Pemeriksaan" atau "Grooming". */
+    /* Jenis catatan, misalnya "Pemeriksaan" atau "Grooming". */
     public abstract String getTipe();
 
-    /** Ringkasan satu baris untuk ditampilkan di riwayat. */
+    /* Ringkasan satu baris untuk ditampilkan di riwayat. */
     public abstract String ringkasan();
 
     public String getId() { return id; }

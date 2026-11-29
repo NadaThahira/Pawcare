@@ -14,9 +14,7 @@ import java.util.UUID;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Tab "Rekam Kesehatan" (Swing).
- * Alur: cari hewan -> pilih hewan -> lihat identitas hewan, pemilik, dan riwayat
+/* Alur: cari hewan -> pilih hewan -> lihat identitas hewan, pemilik, dan riwayat
  * -> tambah catatan pemeriksaan (petugas: dokter hewan) atau catatan grooming.
  */
 public class PanelRekam extends JPanel {

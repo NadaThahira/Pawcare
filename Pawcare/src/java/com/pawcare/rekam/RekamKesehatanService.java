@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Mengelola rekam kesehatan seluruh hewan (key = id hewan). */
+/* Mengelola rekam kesehatan seluruh hewan (key = id hewan). */
 public class RekamKesehatanService implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -19,7 +19,7 @@ public class RekamKesehatanService implements Serializable {
         this.daftarRekam = new HashMap<>();
     }
 
-    /** Ambil rekam milik hewan; dibuat baru jika belum ada (komposisi). */
+    /* Ambil rekam milik hewan; dibuat baru jika belum ada (komposisi). */
     public RekamKesehatan getRekam(Hewan hewan) {
         if (hewan == null) {
             throw new IllegalArgumentException("Hewan wajib diisi.");
@@ -40,7 +40,7 @@ public class RekamKesehatanService implements Serializable {
         return rekam.getRiwayat();
     }
 
-    /** Dipakai HewanService sebelum menghapus hewan/pemilik. */
+    /* Dipakai HewanService sebelum menghapus hewan/pemilik. */
     public boolean adaRiwayat(String idHewan) {
         RekamKesehatan rekam = daftarRekam.get(idHewan);
         return rekam != null && !rekam.getRiwayat().isEmpty();

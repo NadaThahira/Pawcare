@@ -3,7 +3,7 @@ package com.pawcare.rekam;
 import com.pawcare.booking.Staf;
 import java.time.LocalDate;
 
-/** Catatan pemeriksaan yang ditambahkan langsung oleh dokter hewan. */
+/* Catatan pemeriksaan yang ditambahkan langsung oleh dokter hewan. */
 public class CatatanPemeriksaan extends CatatanMedis {
 
     private static final long serialVersionUID = 1L;

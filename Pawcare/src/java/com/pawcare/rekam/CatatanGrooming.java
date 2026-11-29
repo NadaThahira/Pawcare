@@ -3,7 +3,7 @@ package com.pawcare.rekam;
 import com.pawcare.booking.Staf;
 import java.time.LocalDate;
 
-/** Catatan kondisi hewan setelah grooming selesai. */
+/* Catatan kondisi hewan setelah grooming selesai. */
 public class CatatanGrooming extends CatatanMedis {
 
     private static final long serialVersionUID = 1L;
