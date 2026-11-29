@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35578808/README.md)
 <p align="center">
   <img src="assets/pawcare-title.svg" alt="PawCare - Sistem Manajemen Pet Shop, Grooming dan Penitipan Hewan" width="700">
 </p>
