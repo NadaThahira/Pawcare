@@ -3,15 +3,15 @@ package com.pawcare.booking;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * Servlet controller untuk Modul B (Layanan & Booking).
- * Menggunakan javax.servlet.* sesuai konfigurasi Tomcat 9 (j2ee.platform=1.8-web).
+ * Menggunakan jakarta.servlet.* sesuai konfigurasi Tomcat 10.1 (j2ee.platform=10-web).
  * Akses di browser: http://localhost:8080/Pawcare/booking
  */
 @WebServlet(name = "BookingServlet", urlPatterns = {"/booking"})

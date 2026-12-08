@@ -7,6 +7,7 @@ import com.pawcare.hewan.HewanService;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -137,14 +138,20 @@ public class PanelRekam extends JPanel {
 
     private void cariHewan() {
         cmbHewan.removeAllItems();
-        List<Hewan> hasil = hewanService.cariHewan(txtCari.getText().trim());
-        for (Hewan h : hasil) {
-            cmbHewan.addItem(h);
-        }
-        if (hasil.isEmpty()) {
+        try {
+            List<Hewan> hasil = hewanService.cariHewan(txtCari.getText().trim());
+            for (Hewan h : hasil) {
+                cmbHewan.addItem(h);
+            }
+            if (hasil.isEmpty()) {
+                modelTabel.setRowCount(0);
+                lblIdentitas.setText("Belum ada hewan dipilih.");
+                JOptionPane.showMessageDialog(this, "Hewan tidak ditemukan.");
+            }
+        } catch (SQLException ex) {
             modelTabel.setRowCount(0);
             lblIdentitas.setText("Belum ada hewan dipilih.");
-            JOptionPane.showMessageDialog(this, "Hewan tidak ditemukan.");
+            JOptionPane.showMessageDialog(this, "Gagal mencari hewan: " + ex.getMessage());
         }
     }
 

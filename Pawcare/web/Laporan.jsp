@@ -61,6 +61,9 @@
 
 <body>
     <div class="container">
+        <jsp:include page="navbar.jsp">
+            <jsp:param name="menu" value="laporan" />
+        </jsp:include>
 
         <h1>Laporan Transaksi PawCare</h1>
         <p>Rekap transaksi dan pendapatan PawCare.</p>

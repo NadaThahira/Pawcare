@@ -24,7 +24,7 @@ public class LaporanServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        request.getRequestDispatcher("/WEB-INF/laporan.jsp")
+        request.getRequestDispatcher("/Laporan.jsp")
                .forward(request, response);
     }
 }

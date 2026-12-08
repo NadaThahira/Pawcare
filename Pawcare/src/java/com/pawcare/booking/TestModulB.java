@@ -1,5 +1,8 @@
 package com.pawcare.booking;
 
+import com.pawcare.hewan.Hewan;
+import com.pawcare.hewan.Kucing;
+import com.pawcare.hewan.Pemilik;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -12,8 +15,8 @@ public class TestModulB {
         System.out.println("=== UJI MANDIRI MODUL B (PAWCARE) ===\n");
 
         Pemilik pemilik = new Pemilik("P001", "Salwa", "081234567890");
-        Hewan moci = new KucingDummy("H001", "Moci", 12, 3.5, pemilik, true);
-        Hewan milo = new KucingDummy("H002", "Milo", 8, 2.8, pemilik, false);
+        Hewan moci = new Kucing("H001", "Moci", 12, 3.5, pemilik, true, false);
+        Hewan milo = new Kucing("H002", "Milo", 8, 2.8, pemilik, false, false);
 
         Groomer groomer = new Groomer("S001", "Rani", "081200001111", "Pagi", "Senior");
         DokterHewan dokter = new DokterHewan("S002", "drh. Budi", "081200002222", "Pagi", "STR-001", "Hewan Kecil");

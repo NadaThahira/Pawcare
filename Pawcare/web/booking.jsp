@@ -58,6 +58,9 @@
     String pesanError = (String) request.getAttribute("pesanError");
 %>
 <div class="container">
+    <jsp:include page="navbar.jsp">
+        <jsp:param name="menu" value="booking" />
+    </jsp:include>
     <header>
         <h1>PawCare &mdash; Modul B: Layanan &amp; Booking</h1>
         <p>Pengelolaan Booking Grooming &amp; Penitipan Hewan (Terhubung ke MySQL <code>pawcare_db</code>)</p>

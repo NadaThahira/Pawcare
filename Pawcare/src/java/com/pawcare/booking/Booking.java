@@ -1,6 +1,9 @@
 package com.pawcare.booking;
 
+import com.pawcare.hewan.Hewan;
+import com.pawcare.keuangan.Billable;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -64,8 +67,8 @@ public class Booking implements Billable, Serializable {
     }
 
     @Override
-    public double hitungTotal() {
-        return layanan.hitungBiaya(hewan, jumlah);
+    public BigDecimal hitungTotal() {
+        return BigDecimal.valueOf(layanan.hitungBiaya(hewan, jumlah));
     }
 
     @Override

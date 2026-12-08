@@ -103,6 +103,9 @@
     </style>
 </head>
 <body>
+    <jsp:include page="navbar.jsp">
+        <jsp:param name="menu" value="hewan" />
+    </jsp:include>
     <h1>PawCare — Modul A: Data Pemilik & Hewan</h1>
 
     <% if (pesan != null) { %>

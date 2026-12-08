@@ -4,7 +4,9 @@
  */
 package com.pawcare.produk;
 
+import com.pawcare.keuangan.Billable;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -68,8 +70,8 @@ public class Keranjang implements Billable, Serializable {
     }
 
     @Override
-    public double hitungTotal() {
-        return hitungSubtotal();
+    public BigDecimal hitungTotal() {
+        return BigDecimal.valueOf(hitungSubtotal());
     }
 
     @Override

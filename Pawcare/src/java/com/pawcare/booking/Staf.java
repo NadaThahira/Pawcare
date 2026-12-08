@@ -1,5 +1,7 @@
 package com.pawcare.booking;
 
+import com.pawcare.hewan.Orang;
+
 import java.io.Serializable;
 
 /**

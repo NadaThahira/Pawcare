@@ -1,5 +1,6 @@
 package com.pawcare.booking;
 
+import com.pawcare.hewan.Hewan;
 import java.io.Serializable;
 
 /**

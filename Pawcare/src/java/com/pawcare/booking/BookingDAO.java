@@ -1,6 +1,10 @@
 package com.pawcare.booking;
 
 import com.pawcare.config.DatabaseConnection;
+import com.pawcare.hewan.Anjing;
+import com.pawcare.hewan.Hewan;
+import com.pawcare.hewan.Kucing;
+import com.pawcare.hewan.Pemilik;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -249,7 +253,9 @@ public class BookingDAO {
         }
 
         Pemilik pemilikStub = new Pemilik(idPemilik, "-", "080000000000");
-        Hewan hewanObj = new KucingDummy(idHewan, namaHewan, 12, 3.0, pemilikStub, "Kucing".equalsIgnoreCase(jenisHewan));
+        Hewan hewanObj = "Kucing".equalsIgnoreCase(jenisHewan)
+                ? new Kucing(idHewan, namaHewan, 12, 3.0, pemilikStub)
+                : new Anjing(idHewan, namaHewan, 12, 3.0, pemilikStub, "Sedang", "-");
         double totalBiaya = layananObj.hitungBiaya(hewanObj, jumlah);
 
         String idBooking = generateIdBooking();
