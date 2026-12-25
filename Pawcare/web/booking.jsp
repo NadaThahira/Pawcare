@@ -2,191 +2,322 @@
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
 <%@page import="java.time.LocalDate"%>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PawCare - Modul B: Layanan &amp; Booking</title>
-    <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { margin: 0; background: #f4f7f6; color: #1f2937; padding: 24px; }
-        .container { max-width: 1120px; margin: 0 auto; }
-        header { background: #1e6f5c; color: #fff; padding: 20px 24px; border-radius: 12px; margin-bottom: 20px; }
-        header h1 { margin: 0 0 6px; font-size: 22px; }
-        header p { margin: 0; opacity: 0.9; font-size: 14px; }
-        .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
-        @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-        .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        .card h2 { margin: 0 0 14px; font-size: 17px; color: #1e6f5c; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; }
-        label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; color: #374151; }
-        input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
-        button { cursor: pointer; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 13px; }
-        .btn-primary { background: #1e6f5c; color: #fff; width: 100%; margin-top: 14px; }
-        .btn-primary:hover { background: #155747; }
-        .btn-sm { padding: 5px 9px; font-size: 12px; margin: 2px; color: #fff; }
-        .btn-start { background: #2563eb; }
-        .btn-done { background: #16a34a; }
-        .btn-cancel { background: #dc2626; }
-        .btn-filter { background: #374151; color: #fff; width: auto; }
-        .alert { padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
-        .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-        th { background: #f9fafb; color: #4b5563; font-weight: 600; }
-        .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-        .b-DIJADWALKAN { background: #dbeafe; color: #1d4ed8; }
-        .b-BERLANGSUNG { background: #fef3c7; color: #b45309; }
-        .b-SELESAI { background: #dcfce7; color: #15803d; }
-        .b-DIBATALKAN { background: #fee2e2; color: #b91c1c; }
-        .filter-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
-        .filter-bar input { width: auto; }
-    </style>
-</head>
-<body>
+<%@page import="com.pawcare.auth.AuthServlet"%>
+<%@page import="com.pawcare.auth.Role"%>
+<%@page import="com.pawcare.auth.User"%>
+<%@page import="com.pawcare.config.SecurityUtil"%>
 <%
     if (request.getAttribute("daftarBooking") == null && request.getAttribute("pesanError") == null) {
         response.sendRedirect(request.getContextPath() + "/booking");
         return;
     }
+    String ctx = request.getContextPath();
+    User currentUser = (session != null && session.getAttribute(AuthServlet.SESSION_USER) instanceof User)
+            ? (User) session.getAttribute(AuthServlet.SESSION_USER) : null;
+    Role role = currentUser != null ? currentUser.getRole() : null;
+    boolean isAdmin = role == Role.ADMIN;
+    boolean isGroomer = role == Role.GROOMER;
+    boolean isDokter = role == Role.DOKTER;
+    boolean readOnlyBookingForm = isGroomer || isDokter;
+
     List<Map<String, String>> daftarHewan = (List<Map<String, String>>) request.getAttribute("daftarHewan");
     List<Map<String, String>> daftarLayanan = (List<Map<String, String>>) request.getAttribute("daftarLayanan");
+    List<Map<String, String>> daftarPetugas = (List<Map<String, String>>) request.getAttribute("daftarPetugas");
     List<Map<String, String>> daftarBooking = (List<Map<String, String>>) request.getAttribute("daftarBooking");
     String filterTanggal = (String) request.getAttribute("filterTanggal");
     String pesanSukses = (String) request.getAttribute("pesanSukses");
     String pesanError = (String) request.getAttribute("pesanError");
 %>
-<div class="container">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan &amp; Booking — PawCare</title>
+    <link rel="stylesheet" href="<%= ctx %>/css/pawcare.css?v=20261209c">
+</head>
+<body>
+<div class="app-shell">
     <jsp:include page="navbar.jsp">
         <jsp:param name="menu" value="booking" />
     </jsp:include>
-    <header>
-        <h1>PawCare &mdash; Modul B: Layanan &amp; Booking</h1>
-        <p>Pengelolaan Booking Grooming &amp; Penitipan Hewan (Terhubung ke MySQL <code>pawcare_db</code>)</p>
-    </header>
 
-    <% if (pesanSukses != null) { %>
-        <div class="alert alert-ok"><%= pesanSukses %></div>
-    <% } %>
-    <% if (pesanError != null) { %>
-        <div class="alert alert-err"><%= pesanError %></div>
-    <% } %>
+    <div class="main-area">
+        <header class="page-header">
+            <div>
+                <div class="breadcrumb">Operasional / <%= isGroomer ? "Jadwal Grooming" : (isDokter ? "Jadwal Klinik" : "Layanan & Booking") %></div>
+                <h1 class="page-title"><%= isGroomer ? "Jadwal Grooming" : (isDokter ? "Jadwal Klinik Dokter" : "Layanan & Jadwal Booking") %></h1>
+                <p class="page-subtitle">
+                    <%= isGroomer ? "Menampilkan khusus jadwal layanan Grooming." : (isDokter ? "Menampilkan khusus jadwal layanan Konsultasi dan Vaksinasi." : "Status Grooming & Klinik dikelola langsung oleh petugas terkait. Admin hanya dapat mengedit layanan Penitipan.") %>
+                </p>
+            </div>
+            <% if (!readOnlyBookingForm) { %>
+                <div class="shortcut-bar">
+                    <a href="<%= ctx %>/etalase" class="shortcut-pill"><span class="shortcut-dot"></span>Etalase Produk</a>
+                    <a href="<%= ctx %>/pembayaran" class="shortcut-pill"><span class="shortcut-dot"></span>Transaksi &amp; Pembayaran</a>
+                </div>
+            <% } %>
+        </header>
 
-    <div class="grid">
-        <div class="card">
-            <h2>Buat Booking Baru</h2>
-            <form method="post" action="<%= request.getContextPath() %>/booking">
-                <input type="hidden" name="aksi" value="tambah">
+        <main class="page-body">
+            <% if (pesanSukses != null) { %>
+                <div class="alert alert-success"><%= SecurityUtil.escapeHtml(pesanSukses) %></div>
+            <% } %>
+            <% if (pesanError != null) { %>
+                <div class="alert alert-error"><%= SecurityUtil.escapeHtml(pesanError) %></div>
+            <% } %>
 
-                <label for="id_hewan">Hewan &amp; Pemilik</label>
-                <select id="id_hewan" name="id_hewan" required>
-                    <% if (daftarHewan != null) {
-                        for (Map<String, String> h : daftarHewan) { %>
-                        <option value="<%= h.get("id_hewan") %>">
-                            <%= h.get("id_hewan") %> - <%= h.get("nama_hewan") %> (<%= h.get("jenis_hewan") %> / <%= h.get("nama_pemilik") %>)
-                        </option>
-                    <%  }
-                    } %>
-                </select>
+            <div class="<%= readOnlyBookingForm ? "" : "grid-sidebar-form" %>">
+                <% if (!readOnlyBookingForm) { %>
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Buat Booking Baru</h2>
+                    </div>
+                    <form method="post" action="<%= ctx %>/booking" class="panel-pad">
+                        <input type="hidden" name="aksi" value="tambah">
 
-                <label for="id_layanan">Layanan</label>
-                <select id="id_layanan" name="id_layanan" required>
-                    <% if (daftarLayanan != null) {
-                        for (Map<String, String> l : daftarLayanan) { %>
-                        <option value="<%= l.get("id_layanan") %>">
-                            <%= l.get("id_layanan") %> - <%= l.get("nama_layanan") %> [<%= l.get("kategori_layanan") %>]
-                        </option>
-                    <%  }
-                    } %>
-                </select>
+                        <div class="form-group">
+                            <label class="form-label" for="id_hewan">Hewan &amp; Pemilik</label>
+                            <select class="form-control" id="id_hewan" name="id_hewan" required>
+                                <% if (daftarHewan != null) {
+                                    for (Map<String, String> h : daftarHewan) { %>
+                                    <option value="<%= SecurityUtil.escapeHtml(h.get("id_hewan")) %>">
+                                        <%= SecurityUtil.escapeHtml(h.get("id_hewan")) %> &mdash; <%= SecurityUtil.escapeHtml(h.get("nama_hewan")) %> (<%= SecurityUtil.escapeHtml(h.get("jenis_hewan")) %> / <%= SecurityUtil.escapeHtml(h.get("nama_pemilik")) %>)
+                                    </option>
+                                <%  }
+                                } %>
+                            </select>
+                        </div>
 
-                <label for="tanggal_booking">Tanggal Booking</label>
-                <input type="date" id="tanggal_booking" name="tanggal_booking" value="<%= LocalDate.now() %>" required>
+                        <div class="form-group">
+                            <label class="form-label" for="id_layanan">Layanan</label>
+                            <select class="form-control" id="id_layanan" name="id_layanan" required>
+                                <% if (daftarLayanan != null) {
+                                    for (Map<String, String> l : daftarLayanan) { %>
+                                    <option value="<%= SecurityUtil.escapeHtml(l.get("id_layanan")) %>">
+                                        <%= SecurityUtil.escapeHtml(l.get("id_layanan")) %> &mdash; <%= SecurityUtil.escapeHtml(l.get("nama_layanan")) %> [<%= SecurityUtil.escapeHtml(l.get("kategori_layanan")) %>]
+                                    </option>
+                                <%  }
+                                } %>
+                            </select>
+                        </div>
 
-                <label for="jam_booking">Jam Booking</label>
-                <input type="time" id="jam_booking" name="jam_booking" value="09:00" required>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="tanggal_booking">Tanggal</label>
+                                <input class="form-control" type="date" id="tanggal_booking" name="tanggal_booking" value="<%= LocalDate.now() %>" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="jam_booking">Jam</label>
+                                <input class="form-control" type="time" id="jam_booking" name="jam_booking" value="09:00" required>
+                            </div>
+                        </div>
 
-                <label for="jumlah">Jumlah (Sesi Grooming / Hari Penitipan)</label>
-                <input type="number" id="jumlah" name="jumlah" min="1" value="1" required>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="jumlah">Jumlah Sesi / Hari</label>
+                                <input class="form-control" type="number" id="jumlah" name="jumlah" min="1" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="petugas">Petugas</label>
+                                <select class="form-control" id="petugas" name="petugas" required>
+                                    <% if (daftarPetugas != null && !daftarPetugas.isEmpty()) {
+                                        for (Map<String, String> pt : daftarPetugas) { %>
+                                        <option value="<%= SecurityUtil.escapeHtml(pt.get("value")) %>">
+                                            <%= SecurityUtil.escapeHtml(pt.get("nama")) %> (<%= SecurityUtil.escapeHtml(pt.get("peran")) %> &middot; <%= SecurityUtil.escapeHtml(pt.get("info")) %>)
+                                        </option>
+                                    <%  }
+                                    } else { %>
+                                        <option value="Rani (Groomer)">Rani (Groomer)</option>
+                                        <option value="drh. Budi Santoso (Dokter Hewan)">drh. Budi Santoso (Dokter Hewan)</option>
+                                    <% } %>
+                                </select>
+                            </div>
+                        </div>
 
-                <label for="petugas">Petugas (Groomer / Dokter Hewan)</label>
-                <select id="petugas" name="petugas">
-                    <option value="Rani (Groomer)">Rani (Groomer - Khusus Grooming)</option>
-                    <option value="drh. Budi Santoso (Dokter Hewan)">drh. Budi Santoso (Dokter Hewan - Khusus Penitipan)</option>
-                </select>
+                        <div class="form-group">
+                            <label class="form-label" for="catatan">Catatan Khusus (Opsional)</label>
+                            <textarea class="form-control" id="catatan" name="catatan" rows="2" placeholder="Misal: bulu sensitif / bawa pakan sendiri"></textarea>
+                        </div>
 
-                <label for="catatan">Catatan Tambahan (Opsional)</label>
-                <textarea id="catatan" name="catatan" rows="2" placeholder="Misal: bulu sensitif / bawa pakan sendiri"></textarea>
+                        <button type="submit" class="btn btn-primary btn-block">Simpan Booking</button>
+                    </form>
+                </section>
+                <% } %>
 
-                <button type="submit" class="btn-primary">Simpan Booking ke Database</button>
-            </form>
-        </div>
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">Daftar Jadwal Booking</h2>
+                        <form method="get" action="<%= ctx %>/booking" style="display:flex;gap:8px;align-items:center;margin:0;flex-wrap:wrap;">
+                            <input class="form-control" type="date" name="tanggal" style="width:auto;" value="<%= filterTanggal != null ? SecurityUtil.escapeHtml(filterTanggal) : "" %>">
+                            <button type="submit" class="btn btn-sm">Filter</button>
+                            <a href="<%= ctx %>/booking" style="font-size:12px;">Reset</a>
+                        </form>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Booking</th>
+                                    <th>Jadwal</th>
+                                    <th>Hewan &amp; Pemilik</th>
+                                    <th>Layanan &amp; Catatan</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <% if (daftarBooking == null || daftarBooking.isEmpty()) { %>
+                                <tr><td colspan="6" class="empty-state">Belum ada data booking pada filter ini.</td></tr>
+                            <% } else {
+                                for (Map<String, String> b : daftarBooking) {
+                                    String st = b.get("status_oop");
+                                    String kategori = b.get("kategori_layanan") != null ? b.get("kategori_layanan") : "";
+                                    boolean isPenitipan = "Penitipan".equalsIgnoreCase(kategori);
+                                    boolean isGroomingSvc = "Grooming".equalsIgnoreCase(kategori);
+                                    String stLabel = "DIJADWALKAN".equals(st) ? "Menunggu" : ("BERLANGSUNG".equals(st) ? "Sedang Dikerjakan" : ("SELESAI".equals(st) ? "Selesai" : "Dibatalkan"));
+                                    String bCls = "SELESAI".equals(st) ? "badge-success" : ("BERLANGSUNG".equals(st) ? "badge-warning" : ("DIBATALKAN".equals(st) ? "badge-error" : "badge-info"));
+                                    String jam = b.get("jam_booking") != null && b.get("jam_booking").length() >= 5 ? b.get("jam_booking").substring(0, 5) : b.get("jam_booking");
+                                    String rawCat = b.get("catatan") != null ? b.get("catatan") : "-";
+                                    String[] catParts = rawCat.split("\\|");
 
-        <div class="card">
-            <h2>Daftar Jadwal Booking</h2>
-            <form method="get" action="<%= request.getContextPath() %>/booking" class="filter-bar">
-                <input type="date" name="tanggal" value="<%= filterTanggal != null ? filterTanggal : "" %>">
-                <button type="submit" class="btn-filter">Filter Tanggal</button>
-                <a href="<%= request.getContextPath() %>/booking" style="font-size:13px; color:#1e6f5c; text-decoration:none;">Tampilkan Semua</a>
-            </form>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Jadwal</th>
-                        <th>Hewan / Pemilik</th>
-                        <th>Layanan &amp; Detail</th>
-                        <th>Status</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                <% if (daftarBooking == null || daftarBooking.isEmpty()) { %>
-                    <tr><td colspan="6" style="text-align:center; color:#6b7280; padding:24px;">Belum ada data booking. Silakan buat booking baru di formulir sebelah kiri.</td></tr>
-                <% } else {
-                    for (Map<String, String> b : daftarBooking) {
-                        String st = b.get("status_oop");
-                %>
-                    <tr>
-                        <td><strong><%= b.get("id_booking") %></strong></td>
-                        <td><%= b.get("tanggal_booking") %><br><small><%= b.get("jam_booking") %></small></td>
-                        <td><strong><%= b.get("nama_hewan") %></strong> (<%= b.get("jenis_hewan") %>)<br><small><%= b.get("nama_pemilik") %></small></td>
-                        <td><strong><%= b.get("nama_layanan") %></strong><br><small style="color:#4b5563;"><%= b.get("catatan") %></small></td>
-                        <td><span class="badge b-<%= st %>"><%= st %></span></td>
-                        <td>
-                            <% if ("DIJADWALKAN".equals(st)) { %>
-                                <form method="post" action="<%= request.getContextPath() %>/booking" style="display:inline;">
-                                    <input type="hidden" name="aksi" value="ubahStatus">
-                                    <input type="hidden" name="id_booking" value="<%= b.get("id_booking") %>">
-                                    <input type="hidden" name="status_baru" value="BERLANGSUNG">
-                                    <button type="submit" class="btn-sm btn-start">Mulai</button>
-                                </form>
-                                <form method="post" action="<%= request.getContextPath() %>/booking" style="display:inline;">
-                                    <input type="hidden" name="aksi" value="ubahStatus">
-                                    <input type="hidden" name="id_booking" value="<%= b.get("id_booking") %>">
-                                    <input type="hidden" name="status_baru" value="DIBATALKAN">
-                                    <button type="submit" class="btn-sm btn-cancel">Batal</button>
-                                </form>
-                            <% } else if ("BERLANGSUNG".equals(st)) { %>
-                                <form method="post" action="<%= request.getContextPath() %>/booking" style="display:inline;">
-                                    <input type="hidden" name="aksi" value="ubahStatus">
-                                    <input type="hidden" name="id_booking" value="<%= b.get("id_booking") %>">
-                                    <input type="hidden" name="status_baru" value="SELESAI">
-                                    <button type="submit" class="btn-sm btn-done">Selesai</button>
-                                </form>
-                            <% } else { %>
-                                <small style="color:#6b7280;">Selesai diproses</small>
-                            <% } %>
-                        </td>
-                    </tr>
-                <%  }
-                } %>
-                </tbody>
-            </table>
-        </div>
+                                    int estDays = 1;
+                                    for (String p : catParts) {
+                                        String trimmed = p.trim();
+                                        if (trimmed.startsWith("Jumlah:")) {
+                                            String d = trimmed.replaceAll("[^0-9]", "");
+                                            if (!d.isEmpty()) estDays = Integer.parseInt(d);
+                                        }
+                                    }
+                            %>
+                                <tr>
+                                    <td><span class="code-chip"><%= SecurityUtil.escapeHtml(b.get("id_booking")) %></span></td>
+                                    <td class="tnum" style="white-space:nowrap;">
+                                        <strong><%= SecurityUtil.escapeHtml(b.get("tanggal_booking")) %></strong>
+                                        <div style="font-size:12px;color:var(--text-secondary);">Pukul <%= SecurityUtil.escapeHtml(jam) %> WIB</div>
+                                    </td>
+                                    <td>
+                                        <strong><%= SecurityUtil.escapeHtml(b.get("nama_hewan")) %></strong>
+                                        <span style="color:var(--text-secondary);">(<%= SecurityUtil.escapeHtml(b.get("jenis_hewan")) %>)</span>
+                                        <div style="font-size:12px;color:var(--text-secondary);">Pemilik: <%= SecurityUtil.escapeHtml(b.get("nama_pemilik")) %></div>
+                                    </td>
+                                    <td>
+                                        <div style="font-weight:600;"><%= SecurityUtil.escapeHtml(b.get("nama_layanan")) %> <span class="badge badge-neutral" style="margin-left:4px;"><%= SecurityUtil.escapeHtml(kategori) %></span></div>
+                                        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">
+                                            <% for (String part : catParts) { if (!part.trim().isEmpty()) { %>
+                                                <div>&bull; <%= SecurityUtil.escapeHtml(part.trim()) %></div>
+                                            <% } } %>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge <%= bCls %>"><%= stLabel %></span></td>
+                                    <td style="white-space:nowrap;">
+                                        <% if (readOnlyBookingForm) { %>
+                                            <%-- Groomer & Dokter mengelola status pekerjaan lapangan mereka --%>
+                                            <% if ("DIJADWALKAN".equals(st)) { %>
+                                                <form method="post" action="<%= ctx %>/booking" style="display:inline;">
+                                                    <input type="hidden" name="aksi" value="ubahStatus">
+                                                    <input type="hidden" name="id_booking" value="<%= SecurityUtil.escapeHtml(b.get("id_booking")) %>">
+                                                    <input type="hidden" name="status_baru" value="BERLANGSUNG">
+                                                    <button type="submit" class="btn btn-sm btn-primary">Mulai Kerjakan</button>
+                                                </form>
+                                            <% } else if ("BERLANGSUNG".equals(st)) { %>
+                                                <form method="post" action="<%= ctx %>/booking" style="display:inline;">
+                                                    <input type="hidden" name="aksi" value="ubahStatus">
+                                                    <input type="hidden" name="id_booking" value="<%= SecurityUtil.escapeHtml(b.get("id_booking")) %>">
+                                                    <input type="hidden" name="status_baru" value="SELESAI">
+                                                    <button type="submit" class="btn btn-sm btn-secondary">Tandai Selesai</button>
+                                                </form>
+                                            <% } else { %>
+                                                <span style="font-size:12px;color:var(--text-secondary);"><%= stLabel %></span>
+                                            <% } %>
+                                        <% } else if (isAdmin && isPenitipan) { %>
+                                            <%-- Syarat khusus: Admin HANYA boleh edit jika layanannya Penitipan --%>
+                                            <button type="button" class="btn btn-sm"
+                                                    onclick="openPenitipanModal('<%= SecurityUtil.escapeHtml(b.get("id_booking")) %>','<%= SecurityUtil.escapeHtml(b.get("nama_hewan")) %>','<%= SecurityUtil.escapeHtml(b.get("tanggal_booking")) %>','<%= SecurityUtil.escapeHtml(jam) %>',<%= estDays %>,'<%= SecurityUtil.escapeHtml(st) %>')">
+                                                Edit Penitipan
+                                            </button>
+                                        <% } else { %>
+                                            <span style="font-size:12px;color:var(--text-secondary);">
+                                                <%= isGroomingSvc ? "Dikelola Groomer" : (isPenitipan ? "Dikelola Admin" : "Dikelola Dokter") %>
+                                            </span>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <%  }
+                            } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
     </div>
 </div>
+
+<% if (isAdmin) { %>
+<!-- Modal Edit Penitipan (Khusus Admin untuk kategori Penitipan) -->
+<div class="modal-backdrop" id="penitipanModal" onclick="if(event.target===this) closePenitipanModal()">
+    <div class="modal-box">
+        <h3 style="font-size:16px;margin-bottom:4px;">Edit Layanan Penitipan</h3>
+        <p id="pm-subtitle" style="font-size:12.5px;color:var(--text-secondary);margin-bottom:16px;"></p>
+        <form method="post" action="<%= ctx %>/booking">
+            <input type="hidden" name="aksi" value="editPenitipan">
+            <input type="hidden" name="id_booking" id="pm-id">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="pm-tgl">Tanggal Check-In</label>
+                    <input class="form-control" type="date" name="tanggal_booking" id="pm-tgl" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pm-jam">Jam</label>
+                    <input class="form-control" type="time" name="jam_booking" id="pm-jam" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="pm-hari">Durasi (Hari)</label>
+                    <input class="form-control tnum" type="number" min="1" name="jumlah_hari" id="pm-hari" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pm-status">Status Penitipan</label>
+                    <select class="form-control" name="status_baru" id="pm-status" required>
+                        <option value="DIJADWALKAN">Menunggu Check-In</option>
+                        <option value="BERLANGSUNG">Sedang Dititipkan</option>
+                        <option value="SELESAI">Selesai (Check-Out)</option>
+                        <option value="DIBATALKAN">Dibatalkan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="pm-catatan">Catatan Penitipan</label>
+                <input class="form-control" type="text" name="catatan_penitipan" id="pm-catatan" placeholder="Misal: kandang VIP / pakan khusus">
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+                <button type="button" class="btn" onclick="closePenitipanModal()">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    function openPenitipanModal(id, namaHewan, tgl, jam, hari, st) {
+        document.getElementById('pm-id').value = id;
+        document.getElementById('pm-subtitle').textContent = id + ' — Hewan: ' + namaHewan;
+        document.getElementById('pm-tgl').value = tgl;
+        document.getElementById('pm-jam').value = jam;
+        document.getElementById('pm-hari').value = hari;
+        document.getElementById('pm-status').value = st;
+        document.getElementById('pm-catatan').value = '';
+        document.getElementById('penitipanModal').classList.add('open');
+    }
+    function closePenitipanModal() {
+        document.getElementById('penitipanModal').classList.remove('open');
+    }
+</script>
+<% } %>
 </body>
 </html>

@@ -18,29 +18,37 @@ public class HewanService {
     }
 
     public String buatIdPemilik() throws SQLException {
-        String sql = "SELECT id_pemilik FROM pemilik WHERE id_pemilik LIKE 'P%' AND id_pemilik <> 'P000' ORDER BY id_pemilik DESC LIMIT 1";
+        String sql = "SELECT id_pemilik FROM pemilik WHERE id_pemilik <> 'P000'";
+        int maxNum = 0;
         try (Connection conn = getConn();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                int next = Integer.parseInt(rs.getString("id_pemilik").substring(1)) + 1;
-                return String.format("P%03d", next);
+            while (rs.next()) {
+                String digits = rs.getString("id_pemilik").replaceAll("[^0-9]", "");
+                if (!digits.isEmpty()) {
+                    int num = Integer.parseInt(digits);
+                    if (num > maxNum) maxNum = num;
+                }
             }
         }
-        return "P001";
+        return String.format("PMK-%03d", maxNum + 1);
     }
 
     public String buatIdHewan() throws SQLException {
-        String sql = "SELECT id_hewan FROM hewan WHERE id_hewan LIKE 'H%' ORDER BY id_hewan DESC LIMIT 1";
+        String sql = "SELECT id_hewan FROM hewan";
+        int maxNum = 0;
         try (Connection conn = getConn();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                int next = Integer.parseInt(rs.getString("id_hewan").substring(1)) + 1;
-                return String.format("H%03d", next);
+            while (rs.next()) {
+                String digits = rs.getString("id_hewan").replaceAll("[^0-9]", "");
+                if (!digits.isEmpty()) {
+                    int num = Integer.parseInt(digits);
+                    if (num > maxNum) maxNum = num;
+                }
             }
         }
-        return "H001";
+        return String.format("HWN-%03d", maxNum + 1);
     }
 
     public void daftarkanPemilik(Pemilik p) throws Exception {
@@ -69,16 +77,17 @@ public class HewanService {
         if (nama == null || nama.trim().isEmpty()) {
             throw new IllegalArgumentException("Nama pemilik tidak boleh kosong.");
         }
-        if (noHp == null || !noHp.trim().matches("\\d{10,13}")) {
+        String cleanHp = noHp == null ? "" : noHp.replaceAll("[^0-9]", "");
+        if (!cleanHp.matches("\\d{10,13}")) {
             throw new IllegalArgumentException("Nomor HP harus 10 sampai 13 digit angka.");
         }
 
         String sql = "UPDATE pemilik SET nama_pemilik = ?, no_telepon = ?, alamat = ? WHERE id_pemilik = ?";
         try (Connection conn = getConn(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nama.trim());
-            ps.setString(2, noHp.trim());
-            ps.setString(3, alamat);
-            ps.setString(4, id);
+            ps.setString(2, cleanHp);
+            ps.setString(3, alamat != null ? alamat.trim() : "-");
+            ps.setString(4, id.trim());
             return ps.executeUpdate() > 0;
         }
     }

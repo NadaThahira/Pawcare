@@ -1,0 +1,654 @@
+classDiagram
+  class AuthFilter {
+    - userDAO : UserDAO
+    + doFilter(req : ServletRequest, res : ServletResponse, chain : FilterChain) : void
+    - isPublicPath(path : String) : boolean
+    - resolveSessionUser(request : HttpServletRequest) : User
+    - isAuthorized(role : Role, path : String) : boolean
+  }
+  class AuthServlet {
+    + SESSION_USER : String
+    + REMEMBER_COOKIE : String
+    - userDAO : UserDAO
+    # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+    # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+    - handleRegister(request : HttpServletRequest, response : HttpServletResponse) : void
+    - handleEmailLogin(request : HttpServletRequest, response : HttpServletResponse) : void
+    - handleGoogleSignIn(request : HttpServletRequest, response : HttpServletResponse) : void
+    - handleForgotPassword(request : HttpServletRequest, response : HttpServletResponse) : void
+    - establishSession(request : HttpServletRequest, response : HttpServletResponse, user : User, remember : boolean) : void
+    - handleLogout(request : HttpServletRequest, response : HttpServletResponse) : void
+  }
+  class DashboardServlet {
+    - bookingDAO : BookingDAO
+    - userDAO : UserDAO
+    # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+    # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+    - simpanRekamKesehatan(request : HttpServletRequest) : void
+    - muatDataAdmin(request : HttpServletRequest) : void
+    - muatDataKasir(request : HttpServletRequest) : void
+    - muatDataGrooming(request : HttpServletRequest) : void
+    - muatDataDokter(request : HttpServletRequest) : void
+    - queryInt(conn : Connection, sql : String) : int
+    - queryDecimal(conn : Connection, sql : String) : BigDecimal
+  }
+  class Role {
+    <<enumeration>>
+    ADMIN
+    KASIR
+    GROOMER
+    DOKTER
+    - label : String
+    - deskripsi : String
+    ~ Role(label : String, deskripsi : String)
+    + getLabel() : String
+    + getDeskripsi() : String
+    + fromString(value : String) : Role
+  }
+  class User {
+    - idUser : String
+    - nama : String
+    - email : String
+    - role : Role
+    - googleSub : String
+    - aktif : boolean
+    + User(idUser : String, nama : String, email : String, role : Role, googleSub : String, aktif : boolean)
+    + getIdUser() : String
+    + getNama() : String
+    + getEmail() : String
+    + getRole() : Role
+    + getGoogleSub() : String
+    + isAktif() : boolean
+    + getInisial() : String
+  }
+  class UserDAO {
+    - RANDOM : SecureRandom
+    - FALLBACK_USERS : Map<String, User>
+    - FALLBACK_PASSWORDS : Map<String, String>
+    - FALLBACK_TOKENS : Map<String, String>
+    - seedFallback() : void
+    + hashPassword(rawPassword : String, salt : String) : String
+    + verifyPassword(rawPassword : String, storedHash : String) : boolean
+    + generateToken() : String
+    + ensureTableAndSeed() : void
+    - insertDefaultUser(conn : Connection, id : String, nama : String, email : String, pass : String, salt : String, role : Role) : void
+    + authenticate(email : String, password : String) : User
+    + authenticateGoogle(email : String, googleSub : String) : User
+    + saveRememberToken(idUser : String, token : String) : void
+    + findByRememberToken(token : String) : User
+    + emailExists(email : String) : boolean
+    + findAll() : List<User>
+    + createUser(nama : String, email : String, rawPassword : String, role : Role) : String
+    + createUser(nama : String, email : String, rawPassword : String, role : Role, infoUtama : String, infoSekunder : String, noTelepon : String) : String
+    + toggleActive(idUser : String, aktif : boolean) : void
+    + deleteUser(idUser : String) : void
+    - mapUser(rs : ResultSet) : User
+  }
+  class Booking {
+    - idBooking : String
+    - hewan : Hewan
+    - layanan : Layanan
+    - tanggal : LocalDate
+    - jumlah : int
+    - petugas : Staf
+    - status : StatusBooking
+    - sudahDitagih : boolean
+    + Booking(idBooking : String, hewan : Hewan, layanan : Layanan, tanggal : LocalDate, jumlah : int, petugas : Staf)
+    ~ mulai() : void
+    ~ selesaikan() : void
+    ~ batalkan() : void
+    + hitungTotal() : BigDecimal
+    + getDeskripsi() : String
+    + siapDitagih() : boolean
+    + setSudahDitagih(sudahDitagih : boolean) : void
+    + getIdBooking() : String
+    + getHewan() : Hewan
+    + getLayanan() : Layanan
+    + getTanggal() : LocalDate
+    + getJumlah() : int
+    + getPetugas() : Staf
+    + getStatus() : StatusBooking
+    + isSudahDitagih() : boolean
+  }
+  class BookingDAO {
+    + seedDataContohJikaKosong() : void
+    + getDaftarPetugas() : List<Map<String, String>>
+    - hitungBaris(conn : Connection, namaTabel : String) : int
+    + getDaftarHewan() : List<Map<String, String>>
+    + getDaftarLayanan() : List<Map<String, String>>
+    + generateIdBooking() : String
+    + hitungBookingAktifTanggal(tanggal : LocalDate) : int
+    + tambahBooking(idHewan : String, idLayanan : String, tanggal : LocalDate, jam : LocalTime, jumlah : int, namaPetugas : String, catatanTambahan : String) : String
+    + getKategoriBooking(idBooking : String) : String
+    + editBookingPenitipan(idBooking : String, tanggal : LocalDate, jam : LocalTime, jumlahHari : int, statusBaru : StatusBooking, catatanTambahan : String) : void
+    + ubahStatus(idBooking : String, statusBaru : StatusBooking) : void
+    + getDaftarBooking(filterTanggal : String) : List<Map<String, String>>
+    + getDaftarBooking(filterTanggal : String, modeKategori : String) : List<Map<String, String>>
+    - toStatusDb(status : StatusBooking) : String
+    - fromStatusDb(statusDb : String) : StatusBooking
+  }
+  class BookingService {
+    - MAKS_BOOKING_HARIAN_PETUGAS : int
+    - daftarBooking : List<Booking>
+    - katalog : KatalogLayanan
+    - counter : int
+    + BookingService(katalog : KatalogLayanan)
+    + buatBooking(hewan : Hewan, layanan : Layanan, tanggal : LocalDate, jumlah : int, petugas : Staf) : Booking
+    + buatBooking(hewan : Hewan, layanan : Layanan, tanggal : LocalDate, jumlah : int) : Booking
+    + adaBentrok(petugas : Staf, tanggal : LocalDate) : boolean
+    + ubahStatus(idBooking : String, statusBaru : StatusBooking) : void
+    + getJadwalHarian(tanggal : LocalDate) : List<Booking>
+    + getByStatus(status : StatusBooking) : List<Booking>
+    + getByHewan(idHewan : String) : List<Booking>
+    + getKatalog() : KatalogLayanan
+    - cariById(idBooking : String) : Booking
+  }
+  class BookingServlet {
+    - bookingDAO : BookingDAO
+    # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+    # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+  }
+  class DokterHewan {
+    - noSTR : String
+    - spesialisasi : String
+    + DokterHewan(id : String, nama : String, noHp : String, shift : String, noSTR : String, spesialisasi : String)
+    + getNoSTR() : String
+    + getSpesialisasi() : String
+    + getPeran() : String
+    + bolehMenangani(layanan : Layanan) : boolean
+  }
+  class Groomer {
+    - levelSertifikasi : String
+    + Groomer(id : String, nama : String, noHp : String, shift : String, levelSertifikasi : String)
+    + getLevelSertifikasi() : String
+    + getPeran() : String
+    + bolehMenangani(layanan : Layanan) : boolean
+  }
+  class Grooming {
+    - paket : String
+    + Grooming(kode : String, nama : String, hargaDasar : double, paket : String)
+    + hitungBiaya(hewan : Hewan, jumlah : int) : double
+    + getDurasiMenit() : int
+    + getPaket() : String
+    + getDeskripsi() : String
+  }
+  class KatalogLayanan {
+    - daftarLayanan : List<Layanan>
+    + KatalogLayanan()
+    + tambahLayanan(layanan : Layanan) : void
+    + cariByKode(kode : String) : Layanan
+    + getSemua() : List<Layanan>
+  }
+  class Layanan {
+    <<abstract>>
+    # kode : String
+    # nama : String
+    # hargaDasar : double
+    # Layanan(kode : String, nama : String, hargaDasar : double)
+    + hitungBiaya(hewan : Hewan, jumlah : int)* : double
+    + getDurasiMenit()* : int
+    + getDeskripsi() : String
+    + getKode() : String
+    + getNama() : String
+    + getHargaDasar() : double
+  }
+  class Penitipan {
+    + Penitipan(kode : String, nama : String, hargaDasar : double)
+    + hitungBiaya(hewan : Hewan, jumlahHari : int) : double
+    + getDurasiMenit() : int
+  }
+  class Staf {
+    <<abstract>>
+    # shift : String
+    # aktif : boolean
+    # Staf(id : String, nama : String, noHp : String, shift : String)
+    + isAktif() : boolean
+    + setAktif(aktif : boolean) : void
+    + setShift(shift : String) : void
+    + getShift() : String
+    + bolehMenangani(layanan : Layanan)* : boolean
+  }
+  class StatusBooking {
+    <<enumeration>>
+  }
+  class DatabaseConnection {
+    - URL : String
+    - PASSWORD : String
+    + getConnection() : Connection
+    + main(args : String[]) : void
+  }
+  class SecurityHeadersFilter {
+    + doFilter(request : ServletRequest, response : ServletResponse, chain : FilterChain) : void
+  }
+  class SecurityUtil {
+    - SecurityUtil()
+    + maskNoHp(noHp : String) : String
+    + maskAlamat(alamat : String) : String
+    + maskToken(token : String) : String
+    + escapeHtml(input : String) : String
+  }
+  class Anjing {
+    - ukuran : String
+    - ras : String
+    + Anjing(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik, ukuran : String, ras : String)
+    + getUkuran() : String
+    + getRas() : String
+    + getJenis() : String
+    + hitungBiayaGroomingDasar() : double
+    + getCatatanKhusus() : String
+  }
+  class Hewan {
+    <<abstract>>
+    # id : String
+    # nama : String
+    # umurBulan : int
+    # beratKg : double
+    # pemilik : Pemilik
+    # Hewan(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik)
+    + getJenis()* : String
+    + hitungBiayaGroomingDasar()* : double
+    + getCatatanKhusus()* : String
+    + tampilkanInfo() : String
+    + getId() : String
+    + getNama() : String
+    + setNama(nama : String) : void
+    + getUmurBulan() : int
+    + setBeratKg(beratKg : double) : void
+    + getBeratKg() : double
+    + getPemilik() : Pemilik
+  }
+  class HewanService {
+    - getConn() : Connection
+    + buatIdPemilik() : String
+    + buatIdHewan() : String
+    + daftarkanPemilik(p : Pemilik) : void
+    + ubahDataPemilik(id : String, nama : String, noHp : String, alamat : String) : boolean
+    + hapusPemilik(id : String) : boolean
+    + tambahHewan(idPemilik : String, h : Hewan) : void
+    + ubahDataHewan(idHewan : String, namaBaru : String, beratBaru : double) : boolean
+    + hapusHewan(idHewan : String) : boolean
+    + cariPemilik(kataKunci : String) : List<Pemilik>
+    + cariHewan(kataKunci : String) : List<Hewan>
+    - punyaRiwayatPemilik(idPemilik : String) : boolean
+    - punyaRiwayatHewan(idHewan : String) : boolean
+  }
+  class Kucing {
+    - berbuluPanjang : boolean
+    - sudahSteril : boolean
+    + Kucing(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik, berbuluPanjang : boolean, sudahSteril : boolean)
+    + Kucing(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik)
+    + isBerbuluPanjang() : boolean
+    + isSudahSteril() : boolean
+    + getJenis() : String
+    + hitungBiayaGroomingDasar() : double
+    + getCatatanKhusus() : String
+  }
+  class Orang {
+    <<abstract>>
+    # id : String
+    # nama : String
+    # noHp : String
+    # Orang(id : String, nama : String, noHp : String)
+    + getId() : String
+    + getNama() : String
+    + getNoHp() : String
+    + setNoHp(noHp : String) : void
+    + getPeran()* : String
+    + tampilkanInfo() : String
+  }
+  class Pemilik {
+    - alamat : String
+    - daftarHewan : List<Hewan>
+    + Pemilik(id : String, nama : String, noHp : String)
+    + Pemilik(id : String, nama : String, noHp : String, alamat : String)
+    + getAlamat() : String
+    + setAlamat(alamat : String) : void
+    + tambahHewan(hewan : Hewan) : void
+    + hapusHewan(idHewan : String) : boolean
+    + getDaftarHewan() : List<Hewan>
+    + getPeran() : String
+  }
+  class Billable {
+    <<interface>>
+    + hitungTotal() : BigDecimal
+    + getDeskripsi() : String
+    + siapDitagih() : boolean
+    + setSudahDitagih(status : boolean) : void
+  }
+  class Invoice {
+    - idInvoice : String
+    - nomorInvoice : String
+    - idPemilik : String
+    - tanggalInvoice : LocalDate
+    - totalTagihan : BigDecimal
+    - statusPembayaran : StatusInvoice
+    + Invoice(idInvoice : String, nomorInvoice : String, idPemilik : String, tanggalInvoice : LocalDate, totalTagihan : BigDecimal)
+    + getIdInvoice() : String
+    + getNomorInvoice() : String
+    + getIdPemilik() : String
+    + getTanggalInvoice() : LocalDate
+    + getTotalTagihan() : BigDecimal
+    + getStatusPembayaran() : StatusInvoice
+    + setStatusPembayaran(statusPembayaran : StatusInvoice) : void
+  }
+  class KeuanganService {
+    - connection : Connection
+    + KeuanganService(connection : Connection)
+    + simpanInvoice(invoice : Invoice) : boolean
+    + cariInvoice(idInvoice : String) : Invoice
+    + simpanPembayaran(pembayaran : Pembayaran) : boolean
+    + ambilLaporan(tanggalMulai : LocalDate, tanggalAkhir : LocalDate) : List<LaporanTransaksi>
+    + hitungTotalPendapatan(tanggalMulai : LocalDate, tanggalAkhir : LocalDate) : BigDecimal
+  }
+  class Laporan {
+    <<interface>>
+    + getJudul() : String
+    + generate(tanggalMulai : LocalDate, tanggalAkhir : LocalDate) : List<Invoice>
+  }
+  class LaporanServlet {
+    # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+  }
+  class LaporanTransaksi {
+    - idInvoice : String
+    - nomorInvoice : String
+    - tanggalInvoice : LocalDate
+    - idPemilik : String
+    - namaPemilik : String
+    - totalTagihan : BigDecimal
+    - statusPembayaran : String
+    - metodePembayaran : String
+    - tanggalBayar : LocalDateTime
+    - jumlahBayar : BigDecimal
+    + LaporanTransaksi(idInvoice : String, nomorInvoice : String, tanggalInvoice : LocalDate, idPemilik : String, namaPemilik : String, totalTagihan : BigDecimal, statusPembayaran : String, metodePembayaran : String, tanggalBayar : LocalDateTime, jumlahBayar : BigDecimal)
+    + getIdInvoice() : String
+    + getNomorInvoice() : String
+    + getTanggalInvoice() : LocalDate
+    + getIdPemilik() : String
+    + getNamaPemilik() : String
+    + getTotalTagihan() : BigDecimal
+    + getStatusPembayaran() : String
+    + getMetodePembayaran() : String
+    + getTanggalBayar() : LocalDateTime
+    + getJumlahBayar() : BigDecimal
+  }
+  class PaymentGatewayConfig {
+    + SNAP_API_URL : String
+    - DEFAULT_CLIENT_KEY : String
+    + getServerKey() : String
+    + getClientKey() : String
+    + isLiveSandboxConfigured() : boolean
+  }
+  class PaymentGatewayService {
+    - httpClient : HttpClient
+    + PaymentGatewayService()
+    + buatTransaksi(orderId : String, grossAmount : BigDecimal, namaPelanggan : String, metodePilihan : String) : PaymentResult
+    + verifikasiSignatureWebhook(orderId : String, statusCode : String, grossAmount : String, signatureKey : String) : boolean
+    - buildEnabledPayments(metodePilihan : String) : String
+    - buildBasicAuth(serverKey : String) : String
+    + extractJsonString(json : String, key : String) : String
+    - escapeJson(value : String) : String
+    - sha512Hex(input : String) : String
+  }
+  class PaymentServlet {
+    - gatewayService : PaymentGatewayService
+    # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+    # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+    - tanganiWebhook(request : HttpServletRequest, response : HttpServletResponse) : void
+    - buatObjekPembayaran(idPembayaran : String, idInvoice : String, jumlah : BigDecimal, metode : String, referensi : String) : Pembayaran
+    - generateId(prefix : String) : String
+    - muatDataHalaman(request : HttpServletRequest) : void
+  }
+  class Pembayaran {
+    <<abstract>>
+    # idPembayaran : String
+    # idInvoice : String
+    # tanggalBayar : LocalDateTime
+    # jumlahBayar : BigDecimal
+    # referensiPembayaran : String
+    + Pembayaran(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal, referensiPembayaran : String)
+    + getIdPembayaran() : String
+    + getIdInvoice() : String
+    + getTanggalBayar() : LocalDateTime
+    + getJumlahBayar() : BigDecimal
+    + getReferensiPembayaran() : String
+    + getMetodePembayaran()* : String
+  }
+  class QRIS {
+    + QRIS(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal, referensiPembayaran : String)
+    + getMetodePembayaran() : String
+  }
+  class StatusInvoice {
+    <<enumeration>>
+    BELUM_LUNAS
+    LUNAS
+    DIBATALKAN
+    - nilaiDatabase : String
+    ~ StatusInvoice(nilaiDatabase : String)
+    + getNilaiDatabase() : String
+    + fromDatabase(nilai : String) : StatusInvoice
+  }
+  class TransferBank {
+    + TransferBank(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal, referensiPembayaran : String)
+    + getMetodePembayaran() : String
+  }
+  class Tunai {
+    + Tunai(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal)
+    + getMetodePembayaran() : String
+    + hitungKembalian(uangDiterima : BigDecimal) : BigDecimal
+  }
+  class Aksesoris {
+    - bahan : String
+    - ukuran : String
+    + Aksesoris(kode : String, nama : String, harga : double, stok : int, bahan : String, ukuran : String)
+    + hitungHargaJual() : double
+    + isLayakJual() : boolean
+    + getInfoTambahan() : String
+    + getBahan() : String
+    + getUkuran() : String
+  }
+  class ItemKeranjang {
+    - produk : Produk
+    - jumlah : int
+    + ItemKeranjang(produk : Produk, jumlah : int)
+    + getSubtotal() : double
+    + tambahJumlah(tambahan : int) : void
+    + getProduk() : Produk
+    + getJumlah() : int
+  }
+  class Keranjang {
+    - items : List<ItemKeranjang>
+    - sudahCheckout : boolean
+    - sudahDitagih : boolean
+    + Keranjang()
+    + tambahItem(produk : Produk, jumlah : int) : void
+    + hapusItem(kodeProduk : String) : void
+    + hitungSubtotal() : double
+    + hitungTotal() : BigDecimal
+    + getDeskripsi() : String
+    + checkout() : void
+    + siapDitagih() : boolean
+    + setSudahDitagih(sudahDitagih : boolean) : void
+    + getItems() : List<ItemKeranjang>
+    + isSudahCheckout() : boolean
+    + isSudahDitagih() : boolean
+  }
+  class ObatVitamin {
+    - dosis : String
+    - perluResep : boolean
+    + ObatVitamin(kode : String, nama : String, harga : double, stok : int, dosis : String, perluResep : boolean)
+    + hitungHargaJual() : double
+    + isLayakJual() : boolean
+    + getDosis() : String
+    + isPerluResep() : boolean
+  }
+  class Produk {
+    <<abstract>>
+    # kode : String
+    # nama : String
+    # harga : double
+    # stok : int
+    # Produk(kode : String, nama : String, harga : double, stok : int)
+    + hitungHargaJual()* : double
+    + isLayakJual()* : boolean
+    + getKode() : String
+    + getNama() : String
+    + setNama(nama : String) : void
+    + getHarga() : double
+    + setHarga(harga : double) : void
+    + getStok() : int
+    + setStok(stok : int) : void
+  }
+  class ProdukKasirServlet {
+    - CART_ATTR : String
+    # doGet(request : HttpServletRequest, response : HttpServletResponse) : void
+    # doPost(request : HttpServletRequest, response : HttpServletResponse) : void
+    - getCart(session : HttpSession) : Map<String, Integer>
+    - getStokProduk(idProduk : String) : int
+    - prosesCheckout(idPemilik : String, cart : Map<String, Integer>) : String
+    - seedProdukJikaKosong(conn : Connection) : void
+    - muatDataEtalase(request : HttpServletRequest) : void
+  }
+  class ProdukMakanan {
+    - untukJenisHewan : String
+    + ProdukMakanan(kode : String, nama : String, harga : double, stok : int, untukJenisHewan : String)
+    + hitungHargaJual() : double
+    + isLayakJual() : boolean
+    + getUntukJenisHewan() : String
+    + setUntukJenisHewan(untukJenisHewan : String) : void
+  }
+  class ProdukRepository {
+    - daftarProduk : List<Produk>
+    + ProdukRepository()
+    + tambahProduk(produk : Produk) : void
+    + ubahProduk(kode : String, nama : String, harga : double) : boolean
+    + hapusProduk(kode : String) : boolean
+    + cariProduk(kataKunci : String) : List<Produk>
+    + cariByKode(kode : String) : Produk
+    + getSemua() : List<Produk>
+  }
+  class CatatanGrooming {
+    - kondisiKulit : String
+    - adaKutu : boolean
+    + CatatanGrooming(id : String, tanggal : LocalDate, keterangan : String, petugas : Staf, kondisiKulit : String, adaKutu : boolean)
+    + getTipe() : String
+    + ringkasan() : String
+  }
+  class CatatanMedis {
+    <<abstract>>
+    # id : String
+    # tanggal : LocalDate
+    # keterangan : String
+    # petugas : Staf
+    # CatatanMedis(id : String, tanggal : LocalDate, keterangan : String, petugas : Staf)
+    + getTipe()* : String
+    + ringkasan()* : String
+    + getId() : String
+    + getTanggal() : LocalDate
+    + getKeterangan() : String
+    + getPetugas() : Staf
+  }
+  class CatatanPemeriksaan {
+    - diagnosis : String
+    - resep : String
+    - beratKg : double
+    + CatatanPemeriksaan(id : String, tanggal : LocalDate, keterangan : String, petugas : Staf, diagnosis : String, resep : String, beratKg : double)
+    + getTipe() : String
+    + ringkasan() : String
+  }
+  class PanelRekam {
+    - TIPE_PEMERIKSAAN : String
+    - TIPE_GROOMING : String
+    - rekamService : RekamKesehatanService
+    - hewanService : HewanService
+    - daftarStaf : List<Staf>
+    - txtCari : JTextField
+    - cmbHewan : JComboBox<Hewan>
+    - lblIdentitas : JLabel
+    - modelTabel : DefaultTableModel
+    ~ 0) : ,
+    - cmbTipe : JComboBox<String>
+    - txtTanggal : JTextField
+    - cmbPetugas : JComboBox<Staf>
+    - txtKeterangan : JTextField
+    - txtDiagnosis : JTextField
+    - txtResep : JTextField
+    - txtBerat : JTextField
+    - txtKondisiKulit : JTextField
+    - chkKutu : JCheckBox
+    - panelPemeriksaan : JPanel
+    - panelGrooming : JPanel
+    + PanelRekam(rekamService : RekamKesehatanService, hewanService : HewanService, daftarStaf : List<Staf>)
+    - bangunTampilan() : void
+    - muatPetugas() : void
+    - cariHewan() : void
+    - tampilkanRiwayat() : void
+    - simpanCatatan() : void
+    - buatIdCatatan() : String
+    - bersihkanForm() : void
+    - pesan(teks : String) : void
+  }
+  class RekamKesehatan {
+    - id : String
+    - hewan : Hewan
+    - daftarCatatan : List<CatatanMedis>
+    + RekamKesehatan(id : String, hewan : Hewan)
+    + tambahCatatan(catatan : CatatanMedis) : void
+    + getRiwayat() : List<CatatanMedis>
+    + getRiwayatByTipe(tipe : String) : List<CatatanMedis>
+  }
+  class RekamKesehatanService {
+    - daftarRekam : Map<String, RekamKesehatan>
+    + RekamKesehatanService()
+    + getRekam(hewan : Hewan) : RekamKesehatan
+    + tambahCatatan(hewan : Hewan, catatan : CatatanMedis) : void
+    + getRiwayat(hewan : Hewan) : List<CatatanMedis>
+    + adaRiwayat(idHewan : String) : boolean
+  }
+  Aksesoris --|> Produk
+  Anjing --|> Hewan
+  AuthFilter --> UserDAO
+  AuthServlet --> UserDAO
+  Booking --> Hewan
+  Booking --> Layanan
+  Booking --> Staf
+  Booking --> StatusBooking
+  Booking ..|> Billable
+  BookingService --> KatalogLayanan
+  BookingService o-- Booking
+  BookingServlet --> BookingDAO
+  CatatanGrooming --|> CatatanMedis
+  CatatanMedis --> Staf
+  CatatanPemeriksaan --|> CatatanMedis
+  DashboardServlet --> BookingDAO
+  DashboardServlet --> UserDAO
+  DokterHewan --|> Staf
+  Groomer --|> Staf
+  Grooming --|> Layanan
+  Hewan --> Pemilik
+  Invoice --> StatusInvoice
+  ItemKeranjang --> Produk
+  KatalogLayanan o-- Layanan
+  Keranjang ..|> Billable
+  Keranjang o-- ItemKeranjang
+  Kucing --|> Hewan
+  ObatVitamin --|> Produk
+  PanelRekam --> Hewan
+  PanelRekam --> HewanService
+  PanelRekam --> RekamKesehatanService
+  PanelRekam --> Staf
+  PanelRekam o-- Staf
+  PaymentServlet --> PaymentGatewayService
+  Pemilik --|> Orang
+  Pemilik o-- Hewan
+  Penitipan --|> Layanan
+  ProdukMakanan --|> Produk
+  ProdukRepository o-- Produk
+  QRIS --|> Pembayaran
+  RekamKesehatan --> Hewan
+  RekamKesehatan o-- CatatanMedis
+  RekamKesehatanService o-- RekamKesehatan
+  Staf --|> Orang
+  TransferBank --|> Pembayaran
+  Tunai --|> Pembayaran
+  User --> Role
+  UserDAO o-- User

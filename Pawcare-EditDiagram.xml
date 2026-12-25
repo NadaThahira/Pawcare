@@ -1,0 +1,921 @@
+<mxGraphModel dx="2400" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="5985" pageHeight="3496" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title_banner" parent="1" vertex="1" value="&lt;div style='line-height:1.35;'&gt;&lt;span style='font-size:24px;font-weight:bold;color:#111111;'&gt;PawCare — Full Class Diagram (Unified 1-Layout View)&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;color:#444444;'&gt;Modul A (Data Hewan &amp;amp; Pemilik) &amp;bull; Modul B (Layanan &amp;amp; Booking) &amp;bull; Modul C (Produk &amp;amp; Kasir) &amp;bull; Modul D (Rekam Kesehatan) &amp;bull; Modul E (Billing, Pembayaran &amp;amp; Gateway) &amp;bull; Auth &amp;amp; Security&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;">
+      <mxGeometry x="70" y="24" width="5845" height="72" as="geometry"/>
+    </mxCell>
+    <mxCell id="mod_hewan" parent="1" vertex="1" value="&lt;div style='padding-left:10px;font-size:15px;font-weight:bold;color:#111111;'&gt;Modul A: Data Hewan &amp;amp; Pemilik (Anggota 1)&lt;/div&gt;" style="swimlane;startSize=38;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#B8D4F0;swimlaneFillColor=#F7FBFF;strokeColor=#5B8EC9;strokeWidth=2;align=left;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;collapsible=0;">
+      <mxGeometry x="70" y="175" width="1750" height="1441" as="geometry"/>
+    </mxCell>
+    <mxCell id="Orang" parent="mod_hewan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="78" width="357" height="244" as="geometry"/>
+    </mxCell>
+    <mxCell id="Orang_hdr" parent="Orang" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«abstract»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Orang&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B8D4F0;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="357" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Orang_attr" parent="Orang" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# id : String&lt;br/&gt;# nama : String&lt;br/&gt;# noHp : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="357" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="Orang_meth" parent="Orang" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# Orang(id : String, nama : String, noHp : String)&lt;br/&gt;+ getId() : String&lt;br/&gt;+ getNama() : String&lt;br/&gt;+ getNoHp() : String&lt;br/&gt;+ setNoHp(noHp : String) : void&lt;br/&gt;+ getPeran()* : String&lt;br/&gt;+ tampilkanInfo() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="109" width="357" height="135" as="geometry"/>
+    </mxCell>
+    <mxCell id="Hewan" parent="mod_hewan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="512" y="78" width="480" height="380" as="geometry"/>
+    </mxCell>
+    <mxCell id="Hewan_hdr" parent="Hewan" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«abstract»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Hewan&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B8D4F0;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Hewan_attr" parent="Hewan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# id : String&lt;br/&gt;# nama : String&lt;br/&gt;# umurBulan : int&lt;br/&gt;# beratKg : double&lt;br/&gt;# pemilik : Pemilik&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="480" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="Hewan_meth" parent="Hewan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# Hewan(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik)&lt;br/&gt;+ getJenis()* : String&lt;br/&gt;+ hitungBiayaGroomingDasar()* : double&lt;br/&gt;+ getCatatanKhusus()* : String&lt;br/&gt;+ tampilkanInfo() : String&lt;br/&gt;+ getId() : String&lt;br/&gt;+ getNama() : String&lt;br/&gt;+ setNama(nama : String) : void&lt;br/&gt;+ getUmurBulan() : int&lt;br/&gt;+ setBeratKg(beratKg : double) : void&lt;br/&gt;+ getBeratKg() : double&lt;br/&gt;+ getPemilik() : Pemilik&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="143" width="480" height="237" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pemilik" parent="mod_hewan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="568" width="480" height="232" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pemilik_hdr" parent="Pemilik" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Pemilik&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B8D4F0;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pemilik_attr" parent="Pemilik" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- alamat : String&lt;br/&gt;- daftarHewan : List&amp;lt;Hewan&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pemilik_meth" parent="Pemilik" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Pemilik(id : String, nama : String, noHp : String)&lt;br/&gt;+ Pemilik(id : String, nama : String, noHp : String, alamat : String)&lt;br/&gt;+ getAlamat() : String&lt;br/&gt;+ setAlamat(alamat : String) : void&lt;br/&gt;+ tambahHewan(hewan : Hewan) : void&lt;br/&gt;+ hapusHewan(idHewan : String) : boolean&lt;br/&gt;+ getDaftarHewan() : List&amp;lt;Hewan&amp;gt;&lt;br/&gt;+ getPeran() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="480" height="152" as="geometry"/>
+    </mxCell>
+    <mxCell id="Kucing" parent="mod_hewan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="568" width="480" height="249" as="geometry"/>
+    </mxCell>
+    <mxCell id="Kucing_hdr" parent="Kucing" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Kucing&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B8D4F0;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Kucing_attr" parent="Kucing" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- berbuluPanjang : boolean&lt;br/&gt;- sudahSteril : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="Kucing_meth" parent="Kucing" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Kucing(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik, berbuluPanjang : boolean, sudahSteril : boolean)&lt;br/&gt;+ Kucing(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik)&lt;br/&gt;+ isBerbuluPanjang() : boolean&lt;br/&gt;+ isSudahSteril() : boolean&lt;br/&gt;+ getJenis() : String&lt;br/&gt;+ hitungBiayaGroomingDasar() : double&lt;br/&gt;+ getCatatanKhusus() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="480" height="169" as="geometry"/>
+    </mxCell>
+    <mxCell id="Anjing" parent="mod_hewan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1205" y="568" width="480" height="215" as="geometry"/>
+    </mxCell>
+    <mxCell id="Anjing_hdr" parent="Anjing" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Anjing&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B8D4F0;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Anjing_attr" parent="Anjing" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- ukuran : String&lt;br/&gt;- ras : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="Anjing_meth" parent="Anjing" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Anjing(id : String, nama : String, umurBulan : int, beratKg : double, pemilik : Pemilik, ukuran : String, ras : String)&lt;br/&gt;+ getUkuran() : String&lt;br/&gt;+ getRas() : String&lt;br/&gt;+ getJenis() : String&lt;br/&gt;+ hitungBiayaGroomingDasar() : double&lt;br/&gt;+ getCatatanKhusus() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="480" height="135" as="geometry"/>
+    </mxCell>
+    <mxCell id="HewanService" parent="mod_hewan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="927" width="480" height="325" as="geometry"/>
+    </mxCell>
+    <mxCell id="HewanService_hdr" parent="HewanService" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;HewanService&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B8D4F0;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="HewanService_attr" parent="HewanService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="HewanService_meth" parent="HewanService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- getConn() : Connection&lt;br/&gt;+ buatIdPemilik() : String&lt;br/&gt;+ buatIdHewan() : String&lt;br/&gt;+ daftarkanPemilik(p : Pemilik) : void&lt;br/&gt;+ ubahDataPemilik(id : String, nama : String, noHp : String, alamat : String) : boolean&lt;br/&gt;+ hapusPemilik(id : String) : boolean&lt;br/&gt;+ tambahHewan(idPemilik : String, h : Hewan) : void&lt;br/&gt;+ ubahDataHewan(idHewan : String, namaBaru : String, beratBaru : double) : boolean&lt;br/&gt;+ hapusHewan(idHewan : String) : boolean&lt;br/&gt;+ cariPemilik(kataKunci : String) : List&amp;lt;Pemilik&amp;gt;&lt;br/&gt;+ cariHewan(kataKunci : String) : List&amp;lt;Hewan&amp;gt;&lt;br/&gt;- punyaRiwayatPemilik(idPemilik : String) : boolean&lt;br/&gt;- punyaRiwayatHewan(idHewan : String) : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EBF3FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="480" height="271" as="geometry"/>
+    </mxCell>
+    <mxCell id="mod_booking" parent="1" vertex="1" value="&lt;div style='padding-left:10px;font-size:15px;font-weight:bold;color:#111111;'&gt;Modul B: Layanan &amp;amp; Booking (Anggota 2)&lt;/div&gt;" style="swimlane;startSize=38;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#BCE3C8;swimlaneFillColor=#F7FCF9;strokeColor=#4E9A69;strokeWidth=2;align=left;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;collapsible=0;">
+      <mxGeometry x="1920" y="175" width="2275" height="1441" as="geometry"/>
+    </mxCell>
+    <mxCell id="Staf" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="78" width="454" height="210" as="geometry"/>
+    </mxCell>
+    <mxCell id="Staf_hdr" parent="Staf" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«abstract»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Staf&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="454" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Staf_attr" parent="Staf" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# shift : String&lt;br/&gt;# aktif : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="454" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="Staf_meth" parent="Staf" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# Staf(id : String, nama : String, noHp : String, shift : String)&lt;br/&gt;+ isAktif() : boolean&lt;br/&gt;+ setAktif(aktif : boolean) : void&lt;br/&gt;+ setShift(shift : String) : void&lt;br/&gt;+ getShift() : String&lt;br/&gt;+ bolehMenangani(layanan : Layanan)* : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="92" width="454" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="Layanan" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="609" y="78" width="422" height="244" as="geometry"/>
+    </mxCell>
+    <mxCell id="Layanan_hdr" parent="Layanan" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«abstract»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Layanan&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="422" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Layanan_attr" parent="Layanan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# kode : String&lt;br/&gt;# nama : String&lt;br/&gt;# hargaDasar : double&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="422" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="Layanan_meth" parent="Layanan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# Layanan(kode : String, nama : String, hargaDasar : double)&lt;br/&gt;+ hitungBiaya(hewan : Hewan, jumlah : int)* : double&lt;br/&gt;+ getDurasiMenit()* : int&lt;br/&gt;+ getDeskripsi() : String&lt;br/&gt;+ getKode() : String&lt;br/&gt;+ getNama() : String&lt;br/&gt;+ getHargaDasar() : double&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="109" width="422" height="135" as="geometry"/>
+    </mxCell>
+    <mxCell id="KatalogLayanan" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1121" y="78" width="298" height="147" as="geometry"/>
+    </mxCell>
+    <mxCell id="KatalogLayanan_hdr" parent="KatalogLayanan" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;KatalogLayanan&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="298" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="KatalogLayanan_attr" parent="KatalogLayanan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- daftarLayanan : List&amp;lt;Layanan&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="298" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="KatalogLayanan_meth" parent="KatalogLayanan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ KatalogLayanan()&lt;br/&gt;+ tambahLayanan(layanan : Layanan) : void&lt;br/&gt;+ cariByKode(kode : String) : Layanan&lt;br/&gt;+ getSemua() : List&amp;lt;Layanan&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="298" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusBooking" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1509" y="78" width="240" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusBooking_hdr" parent="StatusBooking" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«enumeration»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;StatusBooking&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="240" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusBooking_attr" parent="StatusBooking" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="240" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusBooking_meth" parent="StatusBooking" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="66" width="240" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="Groomer" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="432" width="480" height="164" as="geometry"/>
+    </mxCell>
+    <mxCell id="Groomer_hdr" parent="Groomer" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Groomer&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Groomer_attr" parent="Groomer" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- levelSertifikasi : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="Groomer_meth" parent="Groomer" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Groomer(id : String, nama : String, noHp : String, shift : String, levelSertifikasi : String)&lt;br/&gt;+ getLevelSertifikasi() : String&lt;br/&gt;+ getPeran() : String&lt;br/&gt;+ bolehMenangani(layanan : Layanan) : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="480" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="DokterHewan" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="432" width="480" height="198" as="geometry"/>
+    </mxCell>
+    <mxCell id="DokterHewan_hdr" parent="DokterHewan" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;DokterHewan&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="DokterHewan_attr" parent="DokterHewan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- noSTR : String&lt;br/&gt;- spesialisasi : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="DokterHewan_meth" parent="DokterHewan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ DokterHewan(id : String, nama : String, noHp : String, shift : String, noSTR : String, spesialisasi : String)&lt;br/&gt;+ getNoSTR() : String&lt;br/&gt;+ getSpesialisasi() : String&lt;br/&gt;+ getPeran() : String&lt;br/&gt;+ bolehMenangani(layanan : Layanan) : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="480" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="Grooming" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1205" y="432" width="480" height="181" as="geometry"/>
+    </mxCell>
+    <mxCell id="Grooming_hdr" parent="Grooming" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Grooming&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Grooming_attr" parent="Grooming" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- paket : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="Grooming_meth" parent="Grooming" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Grooming(kode : String, nama : String, hargaDasar : double, paket : String)&lt;br/&gt;+ hitungBiaya(hewan : Hewan, jumlah : int) : double&lt;br/&gt;+ getDurasiMenit() : int&lt;br/&gt;+ getPaket() : String&lt;br/&gt;+ getDeskripsi() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="480" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="Penitipan" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1775" y="432" width="435" height="121" as="geometry"/>
+    </mxCell>
+    <mxCell id="Penitipan_hdr" parent="Penitipan" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Penitipan&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="435" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Penitipan_attr" parent="Penitipan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="435" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="Penitipan_meth" parent="Penitipan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Penitipan(kode : String, nama : String, hargaDasar : double)&lt;br/&gt;+ hitungBiaya(hewan : Hewan, jumlahHari : int) : double&lt;br/&gt;+ getDurasiMenit() : int&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="435" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="Booking" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="740" width="480" height="487" as="geometry"/>
+    </mxCell>
+    <mxCell id="Booking_hdr" parent="Booking" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Booking&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Booking_attr" parent="Booking" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- idBooking : String&lt;br/&gt;- hewan : Hewan&lt;br/&gt;- layanan : Layanan&lt;br/&gt;- tanggal : LocalDate&lt;br/&gt;- jumlah : int&lt;br/&gt;- petugas : Staf&lt;br/&gt;- status : StatusBooking&lt;br/&gt;- sudahDitagih : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="152" as="geometry"/>
+    </mxCell>
+    <mxCell id="Booking_meth" parent="Booking" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Booking(idBooking : String, hewan : Hewan, layanan : Layanan, tanggal : LocalDate, jumlah : int, petugas : Staf)&lt;br/&gt;~ mulai() : void&lt;br/&gt;~ selesaikan() : void&lt;br/&gt;~ batalkan() : void&lt;br/&gt;+ hitungTotal() : BigDecimal&lt;br/&gt;+ getDeskripsi() : String&lt;br/&gt;+ siapDitagih() : boolean&lt;br/&gt;+ setSudahDitagih(sudahDitagih : boolean) : void&lt;br/&gt;+ getIdBooking() : String&lt;br/&gt;+ getHewan() : Hewan&lt;br/&gt;+ getLayanan() : Layanan&lt;br/&gt;+ getTanggal() : LocalDate&lt;br/&gt;+ getJumlah() : int&lt;br/&gt;+ getPetugas() : Staf&lt;br/&gt;+ getStatus() : StatusBooking&lt;br/&gt;+ isSudahDitagih() : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="182" width="480" height="305" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingService" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="740" width="480" height="334" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingService_hdr" parent="BookingService" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;BookingService&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingService_attr" parent="BookingService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- MAKS_BOOKING_HARIAN_PETUGAS : int&lt;br/&gt;- daftarBooking : List&amp;lt;Booking&amp;gt;&lt;br/&gt;- katalog : KatalogLayanan&lt;br/&gt;- counter : int&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingService_meth" parent="BookingService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ BookingService(katalog : KatalogLayanan)&lt;br/&gt;+ buatBooking(hewan : Hewan, layanan : Layanan, tanggal : LocalDate, jumlah : int, petugas : Staf) : Booking&lt;br/&gt;+ buatBooking(hewan : Hewan, layanan : Layanan, tanggal : LocalDate, jumlah : int) : Booking&lt;br/&gt;+ adaBentrok(petugas : Staf, tanggal : LocalDate) : boolean&lt;br/&gt;+ ubahStatus(idBooking : String, statusBaru : StatusBooking) : void&lt;br/&gt;+ getJadwalHarian(tanggal : LocalDate) : List&amp;lt;Booking&amp;gt;&lt;br/&gt;+ getByStatus(status : StatusBooking) : List&amp;lt;Booking&amp;gt;&lt;br/&gt;+ getByHewan(idHewan : String) : List&amp;lt;Booking&amp;gt;&lt;br/&gt;+ getKatalog() : KatalogLayanan&lt;br/&gt;- cariById(idBooking : String) : Booking&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="114" width="480" height="220" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingDAO" parent="mod_booking" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1205" y="740" width="480" height="410" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingDAO_hdr" parent="BookingDAO" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;BookingDAO&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BCE3C8;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingDAO_attr" parent="BookingDAO" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="BookingDAO_meth" parent="BookingDAO" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ seedDataContohJikaKosong() : void&lt;br/&gt;+ getDaftarPetugas() : List&amp;lt;Map&amp;lt;String, String&amp;gt;&amp;gt;&lt;br/&gt;- hitungBaris(conn : Connection, namaTabel : String) : int&lt;br/&gt;+ getDaftarHewan() : List&amp;lt;Map&amp;lt;String, String&amp;gt;&amp;gt;&lt;br/&gt;+ getDaftarLayanan() : List&amp;lt;Map&amp;lt;String, String&amp;gt;&amp;gt;&lt;br/&gt;+ generateIdBooking() : String&lt;br/&gt;+ hitungBookingAktifTanggal(tanggal : LocalDate) : int&lt;br/&gt;+ tambahBooking(idHewan : String, idLayanan : String, tanggal : LocalDate, jam : LocalTime, jumlah : int, namaPetugas : String, catatanTambahan : String) : String&lt;br/&gt;+ getKategoriBooking(idBooking : String) : String&lt;br/&gt;+ editBookingPenitipan(idBooking : String, tanggal : LocalDate, jam : LocalTime, jumlahHari : int, statusBaru : StatusBooking, catatanTambahan : String) : void&lt;br/&gt;+ ubahStatus(idBooking : String, statusBaru : StatusBooking) : void&lt;br/&gt;+ getDaftarBooking(filterTanggal : String) : List&amp;lt;Map&amp;lt;String, String&amp;gt;&amp;gt;&lt;br/&gt;+ getDaftarBooking(filterTanggal : String, modeKategori : String) : List&amp;lt;Map&amp;lt;String, String&amp;gt;&amp;gt;&lt;br/&gt;- toStatusDb(status : StatusBooking) : String&lt;br/&gt;- fromStatusDb(statusDb : String) : StatusBooking&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF9F2;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="480" height="356" as="geometry"/>
+    </mxCell>
+    <mxCell id="mod_rekam" parent="1" vertex="1" value="&lt;div style='padding-left:10px;font-size:15px;font-weight:bold;color:#111111;'&gt;Modul D: Rekam Kesehatan Hewan (Anggota 4)&lt;/div&gt;" style="swimlane;startSize=38;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#D9C2EC;swimlaneFillColor=#FBF8FE;strokeColor=#885EAD;strokeWidth=2;align=left;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;collapsible=0;">
+      <mxGeometry x="4295" y="175" width="1180" height="1441" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanMedis" parent="mod_rekam" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="78" width="480" height="278" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanMedis_hdr" parent="CatatanMedis" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«abstract»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;CatatanMedis&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9C2EC;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanMedis_attr" parent="CatatanMedis" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# id : String&lt;br/&gt;# tanggal : LocalDate&lt;br/&gt;# keterangan : String&lt;br/&gt;# petugas : Staf&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="480" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanMedis_meth" parent="CatatanMedis" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# CatatanMedis(id : String, tanggal : LocalDate, keterangan : String, petugas : Staf)&lt;br/&gt;+ getTipe()* : String&lt;br/&gt;+ ringkasan()* : String&lt;br/&gt;+ getId() : String&lt;br/&gt;+ getTanggal() : LocalDate&lt;br/&gt;+ getKeterangan() : String&lt;br/&gt;+ getPetugas() : Staf&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="126" width="480" height="152" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatan" parent="mod_rekam" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="78" width="383" height="181" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatan_hdr" parent="RekamKesehatan" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;RekamKesehatan&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9C2EC;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="383" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatan_attr" parent="RekamKesehatan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- id : String&lt;br/&gt;- hewan : Hewan&lt;br/&gt;- daftarCatatan : List&amp;lt;CatatanMedis&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="383" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatan_meth" parent="RekamKesehatan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ RekamKesehatan(id : String, hewan : Hewan)&lt;br/&gt;+ tambahCatatan(catatan : CatatanMedis) : void&lt;br/&gt;+ getRiwayat() : List&amp;lt;CatatanMedis&amp;gt;&lt;br/&gt;+ getRiwayatByTipe(tipe : String) : List&amp;lt;CatatanMedis&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="97" width="383" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanPemeriksaan" parent="mod_rekam" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="466" width="480" height="198" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanPemeriksaan_hdr" parent="CatatanPemeriksaan" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;CatatanPemeriksaan&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9C2EC;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanPemeriksaan_attr" parent="CatatanPemeriksaan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- diagnosis : String&lt;br/&gt;- resep : String&lt;br/&gt;- beratKg : double&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanPemeriksaan_meth" parent="CatatanPemeriksaan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ CatatanPemeriksaan(id : String, tanggal : LocalDate, keterangan : String, petugas : Staf, diagnosis : String, resep : String, beratKg : double)&lt;br/&gt;+ getTipe() : String&lt;br/&gt;+ ringkasan() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="97" width="480" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanGrooming" parent="mod_rekam" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="466" width="480" height="164" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanGrooming_hdr" parent="CatatanGrooming" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;CatatanGrooming&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9C2EC;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanGrooming_attr" parent="CatatanGrooming" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- kondisiKulit : String&lt;br/&gt;- adaKutu : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="CatatanGrooming_meth" parent="CatatanGrooming" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ CatatanGrooming(id : String, tanggal : LocalDate, keterangan : String, petugas : Staf, kondisiKulit : String, adaKutu : boolean)&lt;br/&gt;+ getTipe() : String&lt;br/&gt;+ ringkasan() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="480" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatanService" parent="mod_rekam" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="774" width="428" height="164" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatanService_hdr" parent="RekamKesehatanService" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;RekamKesehatanService&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9C2EC;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="428" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatanService_attr" parent="RekamKesehatanService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- daftarRekam : Map&amp;lt;String, RekamKesehatan&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="428" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="RekamKesehatanService_meth" parent="RekamKesehatanService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ RekamKesehatanService()&lt;br/&gt;+ getRekam(hewan : Hewan) : RekamKesehatan&lt;br/&gt;+ tambahCatatan(hewan : Hewan, catatan : CatatanMedis) : void&lt;br/&gt;+ getRiwayat(hewan : Hewan) : List&amp;lt;CatatanMedis&amp;gt;&lt;br/&gt;+ adaRiwayat(idHewan : String) : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="428" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="PanelRekam" parent="mod_rekam" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="583" y="774" width="480" height="589" as="geometry"/>
+    </mxCell>
+    <mxCell id="PanelRekam_hdr" parent="PanelRekam" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;PanelRekam&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D9C2EC;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="PanelRekam_attr" parent="PanelRekam" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- TIPE_PEMERIKSAAN : String&lt;br/&gt;- TIPE_GROOMING : String&lt;br/&gt;- rekamService : RekamKesehatanService&lt;br/&gt;- hewanService : HewanService&lt;br/&gt;- daftarStaf : List&amp;lt;Staf&amp;gt;&lt;br/&gt;- txtCari : JTextField&lt;br/&gt;- cmbHewan : JComboBox&amp;lt;Hewan&amp;gt;&lt;br/&gt;- lblIdentitas : JLabel&lt;br/&gt;- modelTabel : DefaultTableModel&lt;br/&gt;~ 0) : ,&lt;br/&gt;- cmbTipe : JComboBox&amp;lt;String&amp;gt;&lt;br/&gt;- txtTanggal : JTextField&lt;br/&gt;- cmbPetugas : JComboBox&amp;lt;Staf&amp;gt;&lt;br/&gt;- txtKeterangan : JTextField&lt;br/&gt;- txtDiagnosis : JTextField&lt;br/&gt;- txtResep : JTextField&lt;br/&gt;- txtBerat : JTextField&lt;br/&gt;- txtKondisiKulit : JTextField&lt;br/&gt;- chkKutu : JCheckBox&lt;br/&gt;- panelPemeriksaan : JPanel&lt;br/&gt;- panelGrooming : JPanel&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="373" as="geometry"/>
+    </mxCell>
+    <mxCell id="PanelRekam_meth" parent="PanelRekam" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ PanelRekam(rekamService : RekamKesehatanService, hewanService : HewanService, daftarStaf : List&amp;lt;Staf&amp;gt;)&lt;br/&gt;- bangunTampilan() : void&lt;br/&gt;- muatPetugas() : void&lt;br/&gt;- cariHewan() : void&lt;br/&gt;- tampilkanRiwayat() : void&lt;br/&gt;- simpanCatatan() : void&lt;br/&gt;- buatIdCatatan() : String&lt;br/&gt;- bersihkanForm() : void&lt;br/&gt;- pesan(teks : String) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6F0FB;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="403" width="480" height="186" as="geometry"/>
+    </mxCell>
+    <mxCell id="mod_produk" parent="1" vertex="1" value="&lt;div style='padding-left:10px;font-size:15px;font-weight:bold;color:#111111;'&gt;Modul C: Produk, Stok &amp;amp; Checkout (Anggota 3)&lt;/div&gt;" style="swimlane;startSize=38;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F5D9A6;swimlaneFillColor=#FFFBF3;strokeColor=#C7923E;strokeWidth=2;align=left;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;collapsible=0;">
+      <mxGeometry x="70" y="1756" width="1750" height="1660" as="geometry"/>
+    </mxCell>
+    <mxCell id="Produk" parent="mod_produk" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="78" width="461" height="312" as="geometry"/>
+    </mxCell>
+    <mxCell id="Produk_hdr" parent="Produk" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«abstract»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Produk&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5D9A6;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="461" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Produk_attr" parent="Produk" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# kode : String&lt;br/&gt;# nama : String&lt;br/&gt;# harga : double&lt;br/&gt;# stok : int&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="461" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="Produk_meth" parent="Produk" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# Produk(kode : String, nama : String, harga : double, stok : int)&lt;br/&gt;+ hitungHargaJual()* : double&lt;br/&gt;+ isLayakJual()* : boolean&lt;br/&gt;+ getKode() : String&lt;br/&gt;+ getNama() : String&lt;br/&gt;+ setNama(nama : String) : void&lt;br/&gt;+ getHarga() : double&lt;br/&gt;+ setHarga(harga : double) : void&lt;br/&gt;+ getStok() : int&lt;br/&gt;+ setStok(stok : int) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="126" width="461" height="186" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukRepository" parent="mod_produk" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="616" y="78" width="474" height="198" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukRepository_hdr" parent="ProdukRepository" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;ProdukRepository&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5D9A6;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="474" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukRepository_attr" parent="ProdukRepository" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- daftarProduk : List&amp;lt;Produk&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="474" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukRepository_meth" parent="ProdukRepository" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ ProdukRepository()&lt;br/&gt;+ tambahProduk(produk : Produk) : void&lt;br/&gt;+ ubahProduk(kode : String, nama : String, harga : double) : boolean&lt;br/&gt;+ hapusProduk(kode : String) : boolean&lt;br/&gt;+ cariProduk(kataKunci : String) : List&amp;lt;Produk&amp;gt;&lt;br/&gt;+ cariByKode(kode : String) : Produk&lt;br/&gt;+ getSemua() : List&amp;lt;Produk&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="474" height="135" as="geometry"/>
+    </mxCell>
+    <mxCell id="Keranjang" parent="mod_produk" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1180" y="78" width="357" height="317" as="geometry"/>
+    </mxCell>
+    <mxCell id="Keranjang_hdr" parent="Keranjang" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Keranjang&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5D9A6;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="357" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Keranjang_attr" parent="Keranjang" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- items : List&amp;lt;ItemKeranjang&amp;gt;&lt;br/&gt;- sudahCheckout : boolean&lt;br/&gt;- sudahDitagih : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="357" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="Keranjang_meth" parent="Keranjang" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Keranjang()&lt;br/&gt;+ tambahItem(produk : Produk, jumlah : int) : void&lt;br/&gt;+ hapusItem(kodeProduk : String) : void&lt;br/&gt;+ hitungSubtotal() : double&lt;br/&gt;+ hitungTotal() : BigDecimal&lt;br/&gt;+ getDeskripsi() : String&lt;br/&gt;+ checkout() : void&lt;br/&gt;+ siapDitagih() : boolean&lt;br/&gt;+ setSudahDitagih(sudahDitagih : boolean) : void&lt;br/&gt;+ getItems() : List&amp;lt;ItemKeranjang&amp;gt;&lt;br/&gt;+ isSudahCheckout() : boolean&lt;br/&gt;+ isSudahDitagih() : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="97" width="357" height="220" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukMakanan" parent="mod_produk" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="505" width="480" height="181" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukMakanan_hdr" parent="ProdukMakanan" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;ProdukMakanan&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5D9A6;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukMakanan_attr" parent="ProdukMakanan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- untukJenisHewan : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="ProdukMakanan_meth" parent="ProdukMakanan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ ProdukMakanan(kode : String, nama : String, harga : double, stok : int, untukJenisHewan : String)&lt;br/&gt;+ hitungHargaJual() : double&lt;br/&gt;+ isLayakJual() : boolean&lt;br/&gt;+ getUntukJenisHewan() : String&lt;br/&gt;+ setUntukJenisHewan(untukJenisHewan : String) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="480" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="Aksesoris" parent="mod_produk" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="505" width="480" height="215" as="geometry"/>
+    </mxCell>
+    <mxCell id="Aksesoris_hdr" parent="Aksesoris" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Aksesoris&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5D9A6;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Aksesoris_attr" parent="Aksesoris" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- bahan : String&lt;br/&gt;- ukuran : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="Aksesoris_meth" parent="Aksesoris" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Aksesoris(kode : String, nama : String, harga : double, stok : int, bahan : String, ukuran : String)&lt;br/&gt;+ hitungHargaJual() : double&lt;br/&gt;+ isLayakJual() : boolean&lt;br/&gt;+ getInfoTambahan() : String&lt;br/&gt;+ getBahan() : String&lt;br/&gt;+ getUkuran() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="480" height="135" as="geometry"/>
+    </mxCell>
+    <mxCell id="ObatVitamin" parent="mod_produk" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1205" y="505" width="480" height="198" as="geometry"/>
+    </mxCell>
+    <mxCell id="ObatVitamin_hdr" parent="ObatVitamin" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;ObatVitamin&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5D9A6;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="ObatVitamin_attr" parent="ObatVitamin" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- dosis : String&lt;br/&gt;- perluResep : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ObatVitamin_meth" parent="ObatVitamin" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ ObatVitamin(kode : String, nama : String, harga : double, stok : int, dosis : String, perluResep : boolean)&lt;br/&gt;+ hitungHargaJual() : double&lt;br/&gt;+ isLayakJual() : boolean&lt;br/&gt;+ getDosis() : String&lt;br/&gt;+ isPerluResep() : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="480" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="ItemKeranjang" parent="mod_produk" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="830" width="331" height="181" as="geometry"/>
+    </mxCell>
+    <mxCell id="ItemKeranjang_hdr" parent="ItemKeranjang" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;ItemKeranjang&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5D9A6;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="331" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="ItemKeranjang_attr" parent="ItemKeranjang" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- produk : Produk&lt;br/&gt;- jumlah : int&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="331" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="ItemKeranjang_meth" parent="ItemKeranjang" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ ItemKeranjang(produk : Produk, jumlah : int)&lt;br/&gt;+ getSubtotal() : double&lt;br/&gt;+ tambahJumlah(tambahan : int) : void&lt;br/&gt;+ getProduk() : Produk&lt;br/&gt;+ getJumlah() : int&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF6E9;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="331" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="mod_keuangan" parent="1" vertex="1" value="&lt;div style='padding-left:10px;font-size:15px;font-weight:bold;color:#111111;'&gt;Modul E: Pembayaran, Invoice, Laporan &amp;amp; Gateway (Anggota 5)&lt;/div&gt;" style="swimlane;startSize=38;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F4C2C2;swimlaneFillColor=#FFF8F8;strokeColor=#C46262;strokeWidth=2;align=left;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;collapsible=0;">
+      <mxGeometry x="1920" y="1756" width="2320" height="1660" as="geometry"/>
+    </mxCell>
+    <mxCell id="Billable" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="78" width="305" height="150" as="geometry"/>
+    </mxCell>
+    <mxCell id="Billable_hdr" parent="Billable" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«interface»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Billable&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="305" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Billable_attr" parent="Billable" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="305" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="Billable_meth" parent="Billable" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ hitungTotal() : BigDecimal&lt;br/&gt;+ getDeskripsi() : String&lt;br/&gt;+ siapDitagih() : boolean&lt;br/&gt;+ setSudahDitagih(status : boolean) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="66" width="305" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="Invoice" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="460" y="78" width="480" height="317" as="geometry"/>
+    </mxCell>
+    <mxCell id="Invoice_hdr" parent="Invoice" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Invoice&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Invoice_attr" parent="Invoice" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- idInvoice : String&lt;br/&gt;- nomorInvoice : String&lt;br/&gt;- idPemilik : String&lt;br/&gt;- tanggalInvoice : LocalDate&lt;br/&gt;- totalTagihan : BigDecimal&lt;br/&gt;- statusPembayaran : StatusInvoice&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="Invoice_meth" parent="Invoice" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Invoice(idInvoice : String, nomorInvoice : String, idPemilik : String, tanggalInvoice : LocalDate, totalTagihan : BigDecimal)&lt;br/&gt;+ getIdInvoice() : String&lt;br/&gt;+ getNomorInvoice() : String&lt;br/&gt;+ getIdPemilik() : String&lt;br/&gt;+ getTanggalInvoice() : LocalDate&lt;br/&gt;+ getTotalTagihan() : BigDecimal&lt;br/&gt;+ getStatusPembayaran() : StatusInvoice&lt;br/&gt;+ setStatusPembayaran(statusPembayaran : StatusInvoice) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="148" width="480" height="169" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusInvoice" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1030" y="78" width="331" height="193" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusInvoice_hdr" parent="StatusInvoice" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«enumeration»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;StatusInvoice&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="331" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusInvoice_attr" parent="StatusInvoice" vertex="1" value="&lt;div style='line-height:1.38;'&gt;BELUM_LUNAS&lt;br/&gt;LUNAS&lt;br/&gt;DIBATALKAN&lt;br/&gt;- nilaiDatabase : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="331" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="StatusInvoice_meth" parent="StatusInvoice" vertex="1" value="&lt;div style='line-height:1.38;'&gt;~ StatusInvoice(nilaiDatabase : String)&lt;br/&gt;+ getNilaiDatabase() : String&lt;br/&gt;+ fromDatabase(nilai : String) : StatusInvoice&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="126" width="331" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pembayaran" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1451" y="78" width="480" height="295" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pembayaran_hdr" parent="Pembayaran" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«abstract»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Pembayaran&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pembayaran_attr" parent="Pembayaran" vertex="1" value="&lt;div style='line-height:1.38;'&gt;# idPembayaran : String&lt;br/&gt;# idInvoice : String&lt;br/&gt;# tanggalBayar : LocalDateTime&lt;br/&gt;# jumlahBayar : BigDecimal&lt;br/&gt;# referensiPembayaran : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="480" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="Pembayaran_meth" parent="Pembayaran" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Pembayaran(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal, referensiPembayaran : String)&lt;br/&gt;+ getIdPembayaran() : String&lt;br/&gt;+ getIdInvoice() : String&lt;br/&gt;+ getTanggalBayar() : LocalDateTime&lt;br/&gt;+ getJumlahBayar() : BigDecimal&lt;br/&gt;+ getReferensiPembayaran() : String&lt;br/&gt;+ getMetodePembayaran()* : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="143" width="480" height="152" as="geometry"/>
+    </mxCell>
+    <mxCell id="Tunai" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="505" width="480" height="138" as="geometry"/>
+    </mxCell>
+    <mxCell id="Tunai_hdr" parent="Tunai" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;Tunai&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="Tunai_attr" parent="Tunai" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="Tunai_meth" parent="Tunai" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ Tunai(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal)&lt;br/&gt;+ getMetodePembayaran() : String&lt;br/&gt;+ hitungKembalian(uangDiterima : BigDecimal) : BigDecimal&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="480" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="QRIS" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="505" width="480" height="121" as="geometry"/>
+    </mxCell>
+    <mxCell id="QRIS_hdr" parent="QRIS" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;QRIS&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="QRIS_attr" parent="QRIS" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="QRIS_meth" parent="QRIS" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ QRIS(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal, referensiPembayaran : String)&lt;br/&gt;+ getMetodePembayaran() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="480" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="TransferBank" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1205" y="505" width="480" height="121" as="geometry"/>
+    </mxCell>
+    <mxCell id="TransferBank_hdr" parent="TransferBank" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;TransferBank&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="TransferBank_attr" parent="TransferBank" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="TransferBank_meth" parent="TransferBank" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ TransferBank(idPembayaran : String, idInvoice : String, jumlahBayar : BigDecimal, referensiPembayaran : String)&lt;br/&gt;+ getMetodePembayaran() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="480" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="Laporan" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1775" y="505" width="480" height="133" as="geometry"/>
+    </mxCell>
+    <mxCell id="Laporan_hdr" parent="Laporan" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«interface»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Laporan&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Laporan_attr" parent="Laporan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="480" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="Laporan_meth" parent="Laporan" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ getJudul() : String&lt;br/&gt;+ generate(tanggalMulai : LocalDate, tanggalAkhir : LocalDate) : List&amp;lt;Invoice&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="66" width="480" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="KeuanganService" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="753" width="480" height="215" as="geometry"/>
+    </mxCell>
+    <mxCell id="KeuanganService_hdr" parent="KeuanganService" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;KeuanganService&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="KeuanganService_attr" parent="KeuanganService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- connection : Connection&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="KeuanganService_meth" parent="KeuanganService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ KeuanganService(connection : Connection)&lt;br/&gt;+ simpanInvoice(invoice : Invoice) : boolean&lt;br/&gt;+ cariInvoice(idInvoice : String) : Invoice&lt;br/&gt;+ simpanPembayaran(pembayaran : Pembayaran) : boolean&lt;br/&gt;+ ambilLaporan(tanggalMulai : LocalDate, tanggalAkhir : LocalDate) : List&amp;lt;LaporanTransaksi&amp;gt;&lt;br/&gt;+ hitungTotalPendapatan(tanggalMulai : LocalDate, tanggalAkhir : LocalDate) : BigDecimal&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="480" height="152" as="geometry"/>
+    </mxCell>
+    <mxCell id="LaporanTransaksi" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="753" width="480" height="470" as="geometry"/>
+    </mxCell>
+    <mxCell id="LaporanTransaksi_hdr" parent="LaporanTransaksi" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;LaporanTransaksi&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="LaporanTransaksi_attr" parent="LaporanTransaksi" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- idInvoice : String&lt;br/&gt;- nomorInvoice : String&lt;br/&gt;- tanggalInvoice : LocalDate&lt;br/&gt;- idPemilik : String&lt;br/&gt;- namaPemilik : String&lt;br/&gt;- totalTagihan : BigDecimal&lt;br/&gt;- statusPembayaran : String&lt;br/&gt;- metodePembayaran : String&lt;br/&gt;- tanggalBayar : LocalDateTime&lt;br/&gt;- jumlahBayar : BigDecimal&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="186" as="geometry"/>
+    </mxCell>
+    <mxCell id="LaporanTransaksi_meth" parent="LaporanTransaksi" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ LaporanTransaksi(idInvoice : String, nomorInvoice : String, tanggalInvoice : LocalDate, idPemilik : String, namaPemilik : String, totalTagihan : BigDecimal, statusPembayaran : String, metodePembayaran : String, tanggalBayar : LocalDateTime, jumlahBayar : BigDecimal)&lt;br/&gt;+ getIdInvoice() : String&lt;br/&gt;+ getNomorInvoice() : String&lt;br/&gt;+ getTanggalInvoice() : LocalDate&lt;br/&gt;+ getIdPemilik() : String&lt;br/&gt;+ getNamaPemilik() : String&lt;br/&gt;+ getTotalTagihan() : BigDecimal&lt;br/&gt;+ getStatusPembayaran() : String&lt;br/&gt;+ getMetodePembayaran() : String&lt;br/&gt;+ getTanggalBayar() : LocalDateTime&lt;br/&gt;+ getJumlahBayar() : BigDecimal&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="216" width="480" height="254" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayConfig" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="1333" width="272" height="147" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayConfig_hdr" parent="PaymentGatewayConfig" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;PaymentGatewayConfig&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="272" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayConfig_attr" parent="PaymentGatewayConfig" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ SNAP_API_URL : String&lt;br/&gt;- DEFAULT_CLIENT_KEY : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="272" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayConfig_meth" parent="PaymentGatewayConfig" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ getServerKey() : String&lt;br/&gt;+ getClientKey() : String&lt;br/&gt;+ isLiveSandboxConfigured() : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="272" height="67" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayService" parent="mod_keuangan" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="427" y="1333" width="480" height="249" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayService_hdr" parent="PaymentGatewayService" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;PaymentGatewayService&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F4C2C2;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayService_attr" parent="PaymentGatewayService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- httpClient : HttpClient&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="PaymentGatewayService_meth" parent="PaymentGatewayService" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ PaymentGatewayService()&lt;br/&gt;+ buatTransaksi(orderId : String, grossAmount : BigDecimal, namaPelanggan : String, metodePilihan : String) : PaymentResult&lt;br/&gt;+ verifikasiSignatureWebhook(orderId : String, statusCode : String, grossAmount : String, signatureKey : String) : boolean&lt;br/&gt;- buildEnabledPayments(metodePilihan : String) : String&lt;br/&gt;- buildBasicAuth(serverKey : String) : String&lt;br/&gt;+ extractJsonString(json : String, key : String) : String&lt;br/&gt;- escapeJson(value : String) : String&lt;br/&gt;- sha512Hex(input : String) : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDF1F1;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="480" height="186" as="geometry"/>
+    </mxCell>
+    <mxCell id="mod_auth_config" parent="1" vertex="1" value="&lt;div style='padding-left:10px;font-size:15px;font-weight:bold;color:#111111;'&gt;Modul Auth, RBAC &amp;amp; Security (com.pawcare.auth &amp;amp; config)&lt;/div&gt;" style="swimlane;startSize=38;rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#CBD5E1;swimlaneFillColor=#FFFFFF;strokeColor=#64748B;strokeWidth=2;align=left;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;collapsible=0;">
+      <mxGeometry x="4340" y="1756" width="1575" height="1660" as="geometry"/>
+    </mxCell>
+    <mxCell id="Role" parent="mod_auth_config" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="78" width="305" height="244" as="geometry"/>
+    </mxCell>
+    <mxCell id="Role_hdr" parent="Role" vertex="1" value="&lt;div style='line-height:1.2;'&gt;&lt;span style='font-size:11px;font-weight:normal;'&gt;«enumeration»&lt;/span&gt;&lt;br/&gt;&lt;span style='font-size:13px;'&gt;&lt;i&gt;&lt;b&gt;Role&lt;/b&gt;&lt;/i&gt;&lt;/span&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="305" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="Role_attr" parent="Role" vertex="1" value="&lt;div style='line-height:1.38;'&gt;ADMIN&lt;br/&gt;KASIR&lt;br/&gt;GROOMER&lt;br/&gt;DOKTER&lt;br/&gt;- label : String&lt;br/&gt;- deskripsi : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="42" width="305" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="Role_meth" parent="Role" vertex="1" value="&lt;div style='line-height:1.38;'&gt;~ Role(label : String, deskripsi : String)&lt;br/&gt;+ getLabel() : String&lt;br/&gt;+ getDeskripsi() : String&lt;br/&gt;+ fromString(value : String) : Role&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="160" width="305" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="User" parent="mod_auth_config" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="460" y="78" width="480" height="317" as="geometry"/>
+    </mxCell>
+    <mxCell id="User_hdr" parent="User" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;User&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="User_attr" parent="User" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- idUser : String&lt;br/&gt;- nama : String&lt;br/&gt;- email : String&lt;br/&gt;- role : Role&lt;br/&gt;- googleSub : String&lt;br/&gt;- aktif : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="118" as="geometry"/>
+    </mxCell>
+    <mxCell id="User_meth" parent="User" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ User(idUser : String, nama : String, email : String, role : Role, googleSub : String, aktif : boolean)&lt;br/&gt;+ getIdUser() : String&lt;br/&gt;+ getNama() : String&lt;br/&gt;+ getEmail() : String&lt;br/&gt;+ getRole() : Role&lt;br/&gt;+ getGoogleSub() : String&lt;br/&gt;+ isAktif() : boolean&lt;br/&gt;+ getInisial() : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="148" width="480" height="169" as="geometry"/>
+    </mxCell>
+    <mxCell id="UserDAO" parent="mod_auth_config" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1030" y="78" width="480" height="487" as="geometry"/>
+    </mxCell>
+    <mxCell id="UserDAO_hdr" parent="UserDAO" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;UserDAO&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="UserDAO_attr" parent="UserDAO" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- RANDOM : SecureRandom&lt;br/&gt;- FALLBACK_USERS : Map&amp;lt;String, User&amp;gt;&lt;br/&gt;- FALLBACK_PASSWORDS : Map&amp;lt;String, String&amp;gt;&lt;br/&gt;- FALLBACK_TOKENS : Map&amp;lt;String, String&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="UserDAO_meth" parent="UserDAO" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- seedFallback() : void&lt;br/&gt;+ hashPassword(rawPassword : String, salt : String) : String&lt;br/&gt;+ verifyPassword(rawPassword : String, storedHash : String) : boolean&lt;br/&gt;+ generateToken() : String&lt;br/&gt;+ ensureTableAndSeed() : void&lt;br/&gt;- insertDefaultUser(conn : Connection, id : String, nama : String, email : String, pass : String, salt : String, role : Role) : void&lt;br/&gt;+ authenticate(email : String, password : String) : User&lt;br/&gt;+ authenticateGoogle(email : String, googleSub : String) : User&lt;br/&gt;+ saveRememberToken(idUser : String, token : String) : void&lt;br/&gt;+ findByRememberToken(token : String) : User&lt;br/&gt;+ emailExists(email : String) : boolean&lt;br/&gt;+ findAll() : List&amp;lt;User&amp;gt;&lt;br/&gt;+ createUser(nama : String, email : String, rawPassword : String, role : Role) : String&lt;br/&gt;+ createUser(nama : String, email : String, rawPassword : String, role : Role, infoUtama : String, infoSekunder : String, noTelepon : String) : String&lt;br/&gt;+ toggleActive(idUser : String, aktif : boolean) : void&lt;br/&gt;+ deleteUser(idUser : String) : void&lt;br/&gt;- mapUser(rs : ResultSet) : User&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="114" width="480" height="373" as="geometry"/>
+    </mxCell>
+    <mxCell id="AuthFilter" parent="mod_auth_config" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="675" width="480" height="164" as="geometry"/>
+    </mxCell>
+    <mxCell id="AuthFilter_hdr" parent="AuthFilter" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;AuthFilter&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="AuthFilter_attr" parent="AuthFilter" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- userDAO : UserDAO&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="33" as="geometry"/>
+    </mxCell>
+    <mxCell id="AuthFilter_meth" parent="AuthFilter" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ doFilter(req : ServletRequest, res : ServletResponse, chain : FilterChain) : void&lt;br/&gt;- isPublicPath(path : String) : boolean&lt;br/&gt;- resolveSessionUser(request : HttpServletRequest) : User&lt;br/&gt;- isAuthorized(role : Role, path : String) : boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="63" width="480" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityUtil" parent="mod_auth_config" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="635" y="675" width="279" height="155" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityUtil_hdr" parent="SecurityUtil" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;SecurityUtil&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="279" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityUtil_attr" parent="SecurityUtil" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="279" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityUtil_meth" parent="SecurityUtil" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- SecurityUtil()&lt;br/&gt;+ maskNoHp(noHp : String) : String&lt;br/&gt;+ maskAlamat(alamat : String) : String&lt;br/&gt;+ maskToken(token : String) : String&lt;br/&gt;+ escapeHtml(input : String) : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="279" height="101" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityHeadersFilter" parent="mod_auth_config" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="1004" y="675" width="480" height="104" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityHeadersFilter_hdr" parent="SecurityHeadersFilter" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;SecurityHeadersFilter&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="480" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityHeadersFilter_attr" parent="SecurityHeadersFilter" vertex="1" value="&lt;div style='line-height:1.38;'&gt;&amp;nbsp;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="480" height="24" as="geometry"/>
+    </mxCell>
+    <mxCell id="SecurityHeadersFilter_meth" parent="SecurityHeadersFilter" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ doFilter(request : ServletRequest, response : ServletResponse, chain : FilterChain) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="54" width="480" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="DatabaseConnection" parent="mod_auth_config" vertex="1" value="" style="group;connectable=1;">
+      <mxGeometry x="65" y="949" width="240" height="130" as="geometry"/>
+    </mxCell>
+    <mxCell id="DatabaseConnection_hdr" parent="DatabaseConnection" vertex="1" value="&lt;span style='font-size:13px;'&gt;&lt;b&gt;DatabaseConnection&lt;/b&gt;&lt;/span&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#1A1A1A;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=DejaVu Sans,Arial,sans-serif;fontColor=#111111;">
+      <mxGeometry width="240" height="30" as="geometry"/>
+    </mxCell>
+    <mxCell id="DatabaseConnection_attr" parent="DatabaseConnection" vertex="1" value="&lt;div style='line-height:1.38;'&gt;- URL : String&lt;br/&gt;- PASSWORD : String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="30" width="240" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="DatabaseConnection_meth" parent="DatabaseConnection" vertex="1" value="&lt;div style='line-height:1.38;'&gt;+ getConnection() : Connection&lt;br/&gt;+ main(args : String[]) : void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1A1A1A;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=5;spacingBottom=5;fontFamily=DejaVu Sans,Arial,sans-serif;fontSize=11;fontColor=#1A1A1A;">
+      <mxGeometry y="80" width="240" height="50" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_1" parent="mod_auth_config" edge="1" source="AuthFilter" target="UserDAO" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="305" y="610"/>
+          <mxPoint x="1270" y="610"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_2" parent="mod_auth_config" edge="1" source="User" target="Role" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_3" parent="mod_auth_config" edge="1" source="UserDAO" target="User" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_4" parent="1" edge="1" source="Booking" target="Billable" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=1;entryX=0.75;entryY=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="2225" y="1644"/>
+          <mxPoint x="2213" y="1644"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_5" parent="1" edge="1" source="Booking" target="Hewan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="2345" y="1658"/>
+          <mxPoint x="702" y="1658"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_6" parent="mod_booking" edge="1" source="Booking" target="Layanan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.7;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="401" y="675"/>
+          <mxPoint x="554" y="675"/>
+          <mxPoint x="554" y="367"/>
+          <mxPoint x="820" y="367"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_7" parent="mod_booking" edge="1" source="Booking" target="Staf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="44" y="983"/>
+          <mxPoint x="44" y="183"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_8" parent="mod_booking" edge="1" source="Booking" target="StatusBooking" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.7;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="401" y="695"/>
+          <mxPoint x="1474" y="695"/>
+          <mxPoint x="1474" y="387"/>
+          <mxPoint x="1629" y="387"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_9" parent="mod_booking" edge="1" source="BookingService" target="Booking" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_10" parent="mod_booking" edge="1" source="BookingService" target="KatalogLayanan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.7;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="971" y="665"/>
+          <mxPoint x="1056" y="665"/>
+          <mxPoint x="1056" y="357"/>
+          <mxPoint x="1270" y="357"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_11" parent="mod_booking" edge="1" source="DokterHewan" target="Staf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="875" y="367"/>
+          <mxPoint x="178" y="367"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_12" parent="mod_booking" edge="1" source="Groomer" target="Staf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="305" y="377"/>
+          <mxPoint x="405" y="377"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_13" parent="mod_booking" edge="1" source="Grooming" target="Layanan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1445" y="387"/>
+          <mxPoint x="714" y="387"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_14" parent="mod_booking" edge="1" source="KatalogLayanan" target="Layanan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_15" parent="mod_booking" edge="1" source="Penitipan" target="Layanan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1992" y="357"/>
+          <mxPoint x="925" y="357"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_16" parent="1" edge="1" source="Staf" target="Orang" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="2212" y="139"/>
+          <mxPoint x="313" y="139"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_17" parent="mod_hewan" edge="1" source="Anjing" target="Hewan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1445" y="503"/>
+          <mxPoint x="632" y="503"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_18" parent="mod_hewan" edge="1" source="Kucing" target="Hewan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="875" y="513"/>
+          <mxPoint x="872" y="513"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_19" parent="mod_hewan" edge="1" source="Pemilik" target="Orang" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.35;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="233" y="523"/>
+          <mxPoint x="243" y="523"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_20" parent="mod_hewan" edge="1" source="Pemilik" target="Hewan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0.75;exitY=0;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="425" y="501"/>
+          <mxPoint x="632" y="501"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_21" parent="mod_keuangan" edge="1" source="Invoice" target="StatusInvoice" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_22" parent="mod_keuangan" edge="1" source="QRIS" target="Pembayaran" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="875" y="450"/>
+          <mxPoint x="1571" y="450"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_23" parent="mod_keuangan" edge="1" source="TransferBank" target="Pembayaran" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1445" y="460"/>
+          <mxPoint x="1691" y="460"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_24" parent="mod_keuangan" edge="1" source="Tunai" target="Pembayaran" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="305" y="470"/>
+          <mxPoint x="1811" y="470"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_25" parent="mod_produk" edge="1" source="Aksesoris" target="Produk" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="875" y="440"/>
+          <mxPoint x="180" y="440"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_26" parent="mod_produk" edge="1" source="ItemKeranjang" target="Produk" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0;exitY=0.5;entryX=0;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="44" y="920"/>
+          <mxPoint x="44" y="234"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_27" parent="1" edge="1" source="Keranjang" target="Billable" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;dashed=1;dashPattern=6 4;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.25;exitY=0;entryX=0.5;entryY=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1339" y="1672"/>
+          <mxPoint x="2137" y="1672"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_28" parent="mod_produk" edge="1" source="Keranjang" target="ItemKeranjang" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0.7;exitY=1;entryX=0.5;entryY=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1429" y="785"/>
+          <mxPoint x="581" y="785"/>
+          <mxPoint x="581" y="460"/>
+          <mxPoint x="230" y="460"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_29" parent="mod_produk" edge="1" source="ObatVitamin" target="Produk" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1445" y="470"/>
+          <mxPoint x="295" y="470"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_30" parent="mod_produk" edge="1" source="ProdukMakanan" target="Produk" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="305" y="430"/>
+          <mxPoint x="410" y="430"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_31" parent="mod_produk" edge="1" source="ProdukRepository" target="Produk" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_32" parent="mod_rekam" edge="1" source="CatatanGrooming" target="CatatanMedis" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="875" y="401"/>
+          <mxPoint x="185" y="401"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_33" parent="1" edge="1" source="CatatanMedis" target="Staf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="4600" y="125"/>
+          <mxPoint x="2212" y="125"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_34" parent="mod_rekam" edge="1" source="CatatanPemeriksaan" target="CatatanMedis" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;startArrow=none;exitX=0.5;exitY=0;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="305" y="411"/>
+          <mxPoint x="425" y="411"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_35" parent="mod_rekam" edge="1" source="PanelRekam" target="RekamKesehatanService" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_36" parent="1" edge="1" source="PanelRekam" target="HewanService" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.5;exitY=1;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="5118" y="1686"/>
+          <mxPoint x="495" y="1686"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_37" parent="1" edge="1" source="PanelRekam" target="Staf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0.75;exitY=1;entryX=0.25;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="5238" y="1700"/>
+          <mxPoint x="2098" y="1700"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_38" parent="1" edge="1" source="PanelRekam" target="Hewan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.25;exitY=1;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="4998" y="1714"/>
+          <mxPoint x="822" y="1714"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_39" parent="1" edge="1" source="PanelRekam" target="Staf" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.5;exitY=1;entryX=0.75;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="5118" y="1728"/>
+          <mxPoint x="2325" y="1728"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_40" parent="1" edge="1" source="RekamKesehatan" target="Hewan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=1.2;endArrow=open;endFill=0;endSize=8;startArrow=none;exitX=0.5;exitY=0;entryX=0.5;entryY=0;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="5121" y="111"/>
+          <mxPoint x="822" y="111"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="rel_41" parent="mod_rekam" edge="1" source="RekamKesehatan" target="CatatanMedis" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+      <mxGeometry relative="1" as="geometry"/>
+    </mxCell>
+    <mxCell id="rel_42" parent="mod_rekam" edge="1" source="RekamKesehatanService" target="RekamKesehatan" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A1A1A;strokeWidth=1.4;startArrow=diamondThin;startFill=0;startSize=10;endArrow=open;endFill=0;endSize=8;exitX=0.7;exitY=0;entryX=0.5;entryY=1;">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="364" y="699"/>
+          <mxPoint x="570" y="699"/>
+          <mxPoint x="570" y="391"/>
+          <mxPoint x="826" y="391"/>
+        </Array>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

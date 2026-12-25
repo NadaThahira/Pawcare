@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawCare Internal Desk — Operasional Pet Shop, Grooming & Klinik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F7F6F2;
+      --oat: #EFECE6;
+      --white: #FFFFFF;
+      --border: #E4E0D8;
+      --ink: #1A1917;
+      --muted: #66645E;
+      --subtle: #8F8D85;
+      --accent: #1F4E3D;
+      --accent-hover: #183E30;
+      --amber: #A15C07;
+      --crimson: #9E2A2B;
+      --font-display: 'Instrument Sans', 'IBM Plex Sans', system-ui, sans-serif;
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .subtle { color: var(--subtle); }
+    .accent { color: var(--accent); }
+    .amber { color: var(--amber); }
+    .crimson { color: var(--crimson); }
+
+    /* Internal Workspace Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 244px 1fr 376px;
+      min-height: 100vh;
+    }
+    @media (max-width: 1180px) {
+      .shell { grid-template-columns: 224px 1fr; }
+      .drawer { grid-column: 1 / -1; border-left: none; border-top: 1px solid var(--border); }
+    }
+    @media (max-width: 780px) {
+      .shell { grid-template-columns: 1fr; }
+      .rail { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    /* 1. Left Rail */
+    .rail {
+      background: var(--oat);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { padding: 0 6px; margin-bottom: 18px; }
+    .brand-title { font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.12em; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Internal Staff View Switcher (Kasir/Admin vs Dokter Hewan) */
+    .role-switch {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+    .role-btn {
+      border: none;
+      background: transparent;
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .role-btn.active {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .nav-btn:hover { color: var(--ink); background: rgba(255,255,255,0.5); }
+    .nav-btn.active {
+      background: var(--white);
+      border-color: var(--border);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .nav-left { display: flex; align-items: center; gap: 8px; }
+    .nav-num { font-family: var(--font-mono); font-size: 11px; color: var(--subtle); }
+    .nav-btn.active .nav-num { color: var(--accent); }
+    .nav-badge { font-family: var(--font-mono); font-size: 10px; color: var(--subtle); }
+    .nav-badge.warn { color: var(--amber); font-weight: 500; }
+
+    .rail-footer {
+      border-top: 1px solid var(--border);
+      padding: 12px 6px 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* 2. Center Workspace */
+    .center { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      text-transform: uppercase;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+    .input, .select, .textarea {
+      font-family: inherit;
+      font-size: 12px;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 110ms ease, background 120ms ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:hover:not(:disabled) { background: var(--paper); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--white); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-sm { padding: 4px 9px; font-size: 11px; }
+    .btn-danger:hover { color: var(--crimson); border-color: var(--crimson); }
+
+    /* KPI Strip */
+    .kpi-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-cell { padding: 12px 16px; border-left: 1px solid var(--border); }
+    .kpi-cell:first-child { border-left: none; padding-left: 0; }
+    .kpi-val { font-family: var(--font-mono); font-size: 15px; font-weight: 500; margin: 2px 0; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    .workspace-body { padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+
+    /* Sheets & Tables */
+    .sheet { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .sheet-pad { padding: 16px 18px; }
+    .sheet-head {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sheet-title { font-size: 13px; font-weight: 600; }
+
+    .filter-bar { display: flex; align-items: center; gap: 12px; }
+    .filter-link { background: none; border: none; font-family: inherit; font-size: 11px; color: var(--muted); cursor: pointer; }
+    .filter-link.active { color: var(--accent); font-weight: 600; }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead th {
+      background: var(--paper);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover td { background: #FAF9F5; }
+    tbody tr.selected td { background: var(--oat); }
+
+    .split-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
+
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .spec-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 12px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-grid .full { grid-column: 1 / -1; }
+
+    /* 3. Right Drawer */
+    .drawer {
+      background: var(--white);
+      border-left: 1px solid var(--border);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .drawer-top { display: flex; flex-direction: column; gap: 14px; }
+    .drawer-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin-top: 2px; }
+    .line-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 5px 0; font-size: 12px; }
+    .line-item-meta { font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+
+    .pay-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pay-tab {
+      padding: 7px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--white); font-family: inherit; font-size: 12px; color: var(--muted); cursor: pointer;
+    }
+    .pay-tab.active { background: var(--oat); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    .summary-box {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+    }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; background: var(--ink); color: var(--white);
+      padding: 10px 14px; border-radius: 6px; font-size: 12px; display: none; z-index: 99;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- 1. LEFT INTERNAL RAIL -->
+  <aside class="rail">
+    <div>
+      <div class="brand">
+        <div class="brand-title">PAWCARE DESK</div>
+        <div class="brand-sub">Internal Staff Workspace</div>
+      </div>
+
+      <!-- Staff Role Context Switcher (Sesuai Proposal: Kasir/Admin & Dokter Hewan) -->
+      <div class="role-switch" title="Ganti fokus meja kerja staf internal (tanpa login)">
+        <button class="role-btn active" id="role-kasir" onclick="setStaffRole('kasir')">Kasir / Admin</button>
+        <button class="role-btn" id="role-dokter" onclick="setStaffRole('dokter')">Dokter Hewan</button>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn" data-mod="hewan" onclick="switchMod('hewan')">
+          <span class="nav-left"><span class="nav-num">01</span><span>Pemilik &amp; Hewan</span></span>
+          <span class="nav-badge" id="b-hewan">4</span>
+        </button>
+        <button class="nav-btn active" data-mod="booking" onclick="switchMod('booking')">
+          <span class="nav-left"><span class="nav-num">02</span><span>Layanan &amp; Booking</span></span>
+          <span class="nav-badge" id="b-booking">4</span>
+        </button>
+        <button class="nav-btn" data-mod="produk" onclick="switchMod('produk')">
+          <span class="nav-left"><span class="nav-num">03</span><span>Produk &amp; Kasir</span></span>
+          <span class="nav-badge" id="b-produk">2 item</span>
+        </button>
+        <button class="nav-btn" data-mod="rekam" onclick="switchMod('rekam')">
+          <span class="nav-left"><span class="nav-num">04</span><span>Rekam Kesehatan</span></span>
+          <span class="nav-badge" id="b-rekam">2</span>
+        </button>
+        <button class="nav-btn" data-mod="keuangan" onclick="switchMod('keuangan')">
+          <span class="nav-left"><span class="nav-num">05</span><span>Invoice &amp; Laporan</span></span>
+          <span class="nav-badge warn" id="b-keuangan">1 siap</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="rail-footer">
+      <div id="active-staff-name" style="font-weight: 600; color: var(--ink);">Meja Kasir / Admin</div>
+      <div class="mono" style="font-size: 10px; margin-top: 2px;">Penyimpanan Lokal · Tanpa Login</div>
+    </div>
+  </aside>
+
+  <!-- 2. CENTER WORKSPACE -->
+  <main class="center">
+    <header class="topbar">
+      <div>
+        <div class="kicker" id="top-kicker">MEJA KERJA INTERNAL · MODUL B (F02)</div>
+        <h1 class="page-title" id="top-title">Antrean Grooming &amp; Penitipan</h1>
+      </div>
+      <div class="topbar-actions">
+        <input id="global-search" class="input" style="width: 230px;" placeholder="Cari ID, nama pemilik, hewan... ( / )" oninput="renderCenter()" />
+        <button class="btn btn-primary" id="top-cta" onclick="quickAction()">+ Booking Baru</button>
+      </div>
+    </header>
+
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kicker">ANTREAN AKTIF</div>
+        <div class="kpi-val" id="kpi-visits">4 pasien</div>
+        <div class="kpi-sub">Grooming &amp; Penitipan</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">PENDAPATAN LUNAS</div>
+        <div class="kpi-val" id="kpi-rev">Rp 145.000</div>
+        <div class="kpi-sub">Tunai · QRIS · Transfer</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">STOK MENIPIS</div>
+        <div class="kpi-val amber" id="kpi-low">2 produk</div>
+        <div class="kpi-sub">Perlu restock (&le; 4)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kicker">TAGIHAN BILLABLE</div>
+        <div class="kpi-val accent" id="kpi-ready">2 item</div>
+        <div class="kpi-sub">Siap masuk Invoice</div>
+      </div>
+    </section>
+
+    <section class="workspace-body" id="center-body"></section>
+  </main>
+
+  <!-- 3. RIGHT PERSISTENT BILLING / CLINICAL DRAWER -->
+  <aside class="drawer" id="right-drawer"></aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const TODAY = '2026-12-05';
+  const fmtRp = n => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+
+  const db = {
+    role: 'kasir', // 'kasir' | 'dokter'
+    mod: 'booking',
+    bookingFilter: 'ALL',
+    selectedBookingId: 'BK-001',
+    selectedOwnerId: 'P001',
+    selectedPetId: 'H001',
+    payMethod: 'Tunai',
+    counters: { p: 4, h: 5, bk: 5, rk: 3, inv: 12 },
+
+    staf: [
+      { id: 'S01', nama: 'Siti Aminah', peran: 'Groomer' },
+      { id: 'S02', nama: 'Budi Santoso', peran: 'Groomer' },
+      { id: 'S03', nama: 'drh. Raka Pratama', peran: 'DokterHewan' }
+    ],
+    layanan: [
+      { kode: 'L01', nama: 'Grooming Dasar', tipe: 'Grooming', harga: 75000 },
+      { kode: 'L02', nama: 'Grooming Anti-Kutu', tipe: 'Grooming', harga: 120000 },
+      { kode: 'L03', nama: 'Penitipan Standar', tipe: 'Penitipan', harga: 90000 },
+      { kode: 'L04', nama: 'Penitipan VIP AC', tipe: 'Penitipan', harga: 150000 }
+    ],
+    pemilik: [
+      { id: 'P000', nama: 'Pelanggan Umum', hp: '0000000000', alamat: 'Pembelian produk langsung' },
+      { id: 'P001', nama: 'Nadia Putri', hp: '081284901122', alamat: 'Jl. Kemang Raya No. 14' },
+      { id: 'P002', nama: 'Dimas Aditya', hp: '081122094410', alamat: 'Jl. Antasari No. 8' },
+      { id: 'P003', nama: 'Clara Tan', hp: '081809213345', alamat: 'Jl. Senopati No. 22' }
+    ],
+    hewan: [
+      { id: 'H001', pemilikId: 'P001', nama: 'Mochi', jenis: 'Kucing', umur: 24, berat: 4.2, detail: 'Bulu panjang · Steril', groomBase: 55000 },
+      { id: 'H002', pemilikId: 'P001', nama: 'Oreo', jenis: 'Kucing', umur: 10, berat: 2.8, detail: 'Bulu pendek · Belum steril', groomBase: 35000 },
+      { id: 'H003', pemilikId: 'P002', nama: 'Bruno', jenis: 'Anjing', umur: 36, berat: 24.5, detail: 'Ukuran Besar · Golden Retriever', groomBase: 70000 },
+      { id: 'H004', pemilikId: 'P003', nama: 'Luna', jenis: 'Kucing', umur: 18, berat: 3.6, detail: 'Bulu panjang · Steril', groomBase: 55000 }
+    ],
+    bookings: [
+      { id: 'BK-001', hewanId: 'H001', layananKode: 'L02', tgl: TODAY, qty: 1, stafId: 'S01', status: 'SELESAI', billed: false },
+      { id: 'BK-002', hewanId: 'H003', layananKode: 'L03', tgl: TODAY, qty: 2, stafId: 'S03', status: 'BERLANGSUNG', billed: false },
+      { id: 'BK-003', hewanId: 'H002', layananKode: 'L01', tgl: TODAY, qty: 1, stafId: 'S02', status: 'DIJADWALKAN', billed: false },
+      { id: 'BK-004', hewanId: 'H004', layananKode: 'L04', tgl: TODAY, qty: 2, stafId: 'S03', status: 'DIJADWALKAN', billed: false }
+    ],
+    produk: [
+      { kode: 'PRD-01', nama: 'Royal Canin Indoor 2kg', kat: 'ProdukMakanan', harga: 245000, stok: 12 },
+      { kode: 'PRD-02', nama: 'ProPlan Adult Dog 3kg', kat: 'ProdukMakanan', harga: 310000, stok: 4 },
+      { kode: 'PRD-03', nama: 'Kalung Kulit + Lonceng', kat: 'Aksesoris', harga: 65000, stok: 18 },
+      { kode: 'PRD-04', nama: 'Sisir Slicker Anti-Kusut', kat: 'Aksesoris', harga: 85000, stok: 3 },
+      { kode: 'PRD-05', nama: 'Vitamin Bulu Nutri-Plus', kat: 'ObatVitamin', harga: 135000, stok: 9 }
+    ],
+    cart: [
+      { kode: 'PRD-01', qty: 1 },
+      { kode: 'PRD-05', qty: 1 }
+    ],
+    rekam: [
+      { id: 'RK-001', hewanId: 'H001', tipe: 'CatatanGrooming', tgl: TODAY, stafId: 'S01', ket: 'Bulu lebat bagian belakang agak kusut dan sudah dirapikan. Kondisi kulit sehat, tidak ditemukan kutu.', meta: 'Kulit: Sehat · Kutu: Tidak ada' },
+      { id: 'RK-002', hewanId: 'H003', tipe: 'CatatanPemeriksaan', tgl: '2026-12-01', stafId: 'S03', ket: 'Pemeriksaan rutin sebelum penitipan. Kondisi fisik prima dan nafsu makan baik.', meta: 'Diagnosis: Sehat · Berat: 24.5 kg' }
+    ],
+    invoices: [
+      { no: 'INV-011', tgl: '2026-12-04', pemilikId: 'P002', metode: 'QRIS', total: 145000, status: 'LUNAS', desc: 'Grooming Dasar — Bruno' }
+    ]
+  };
+
+  const getOwner = id => db.pemilik.find(x => x.id === id);
+  const getPet = id => db.hewan.find(x => x.id === id);
+  const getSvc = k => db.layanan.find(x => x.kode === k);
+  const getStaf = id => db.staf.find(x => x.id === id);
+  const bookingCost = b => {
+    const h = getPet(b.hewanId), l = getSvc(b.layananKode);
+    return l.tipe === 'Grooming' ? h.groomBase + l.harga : l.harga * b.qty;
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  // Shortcut '/' for internal staff fast search
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      document.getElementById('global-search').focus();
+    }
+  });
+
+  function setStaffRole(role) {
+    db.role = role;
+    document.getElementById('role-kasir').classList.toggle('active', role === 'kasir');
+    document.getElementById('role-dokter').classList.toggle('active', role === 'dokter');
+    document.getElementById('active-staff-name').textContent = role === 'kasir' ? 'Meja Kasir / Admin' : 'drh. Raka Pratama (Dokter)';
+    if (role === 'dokter') {
+      switchMod('rekam');
+      showToast('Fokus dialihkan ke Meja Dokter Hewan (Rekam Kesehatan).');
+    } else {
+      switchMod('booking');
+      showToast('Fokus dialihkan ke Meja Kasir / Admin.');
+    }
+  }
+
+  function updateKPIs() {
+    document.getElementById('b-hewan').textContent = db.hewan.length;
+    document.getElementById('b-booking').textContent = db.bookings.filter(b => b.status !== 'SELESAI' && b.status !== 'DIBATALKAN').length;
+    const cartCount = db.cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('b-produk').textContent = cartCount > 0 ? cartCount + ' item' : '';
+    document.getElementById('b-rekam').textContent = db.rekam.length;
+    const readyB = db.bookings.filter(b => b.status === 'SELESAI' && !b.billed).length;
+    document.getElementById('b-keuangan').textContent = (readyB + (cartCount > 0 ? 1 : 0)) + ' siap';
+
+    document.getElementById('kpi-visits').textContent = db.bookings.length + ' pasien';
+    const rev = db.invoices.filter(i => i.status === 'LUNAS').reduce((s, i) => s + i.total, 0);
+    document.getElementById('kpi-rev').textContent = fmtRp(rev);
+    document.getElementById('kpi-low').textContent = db.produk.filter(p => p.stok <= 4).length + ' produk';
+    document.getElementById('kpi-ready').textContent = (readyB + (cartCount > 0 ? 1 : 0)) + ' tagihan';
+  }
+
+  function switchMod(m) {
+    db.mod = m;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mod === m));
+    const meta = {
+      hewan:    ['MODUL A · F01 (PanelHewan)', 'Direktori Pemilik & Hewan', '+ Pemilik Baru'],
+      booking:  ['MODUL B · F02 (PanelBooking)', 'Antrean Grooming & Penitipan', '+ Booking Baru'],
+      produk:   ['MODUL C · F03 (PanelProduk)', 'Katalog Produk, Stok & Kasir POS', 'Ke Invoice'],
+      rekam:    ['MODUL D · F04 (PanelRekam)', 'Rekam Kesehatan Hewan', '+ Catatan Medis'],
+      keuangan: ['MODUL E · F05 & F06 (PanelKeuangan)', 'Invoice, Pembayaran & Laporan', 'Laporan Hari Ini']
+    };
+    document.getElementById('top-kicker').textContent = meta[m][0];
+    document.getElementById('top-title').textContent = meta[m][1];
+    document.getElementById('top-cta').textContent = meta[m][2];
+    renderCenter();
+    renderDrawer();
+  }
+
+  function quickAction() {
+    if (db.mod === 'produk') switchMod('keuangan');
+    else if (db.mod === 'keuangan') showToast('Menampilkan laporan transaksi periode aktif.');
+    else {
+      const form = document.querySelector('#center-body form input, #center-body form select');
+      if (form) form.focus();
+    }
+  }
+
+  function renderCenter() {
+    updateKPIs();
+    const q = (document.getElementById('global-search').value || '').toLowerCase();
+    const body = document.getElementById('center-body');
+
+    if (db.mod === 'booking') {
+      const rows = db.bookings.filter(b => {
+        if (db.bookingFilter !== 'ALL' && b.status !== db.bookingFilter) return false;
+        const h = getPet(b.hewanId), p = getOwner(h.pemilikId);
+        return !q || b.id.toLowerCase().includes(q) || h.nama.toLowerCase().includes(q) || p.nama.toLowerCase().includes(q);
+      });
+      const selB = db.bookings.find(b => b.id === db.selectedBookingId) || db.bookings[0];
+      const selPet = getPet(selB.hewanId);
+      const selOwner = getOwner(selPet.pemilikId);
+      const latestRec = db.rekam.find(r => r.hewanId === selPet.id);
+
+      body.innerHTML = `
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title">Jadwal &amp; Antrean Layanan (${rows.length})</span>
+            <div class="filter-bar">
+              ${[['ALL','Semua'], ['DIJADWALKAN','Dijadwalkan'], ['BERLANGSUNG','Berlangsung'], ['SELESAI','Selesai']].map(([k, lbl]) => `
+                <button class="filter-link ${db.bookingFilter === k ? 'active' : ''}" onclick="db.bookingFilter='${k}'; renderCenter();">${lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>KODE</th><th>HEWAN &amp; PEMILIK</th><th>LAYANAN</th><th>PETUGAS</th><th>STATUS</th><th>BIAYA</th><th>AKSI</th></tr>
+            </thead>
+            <tbody>
+              ${rows.map(b => {
+                const h = getPet(b.hewanId), p = getOwner(h.pemilikId), l = getSvc(b.layananKode), s = getStaf(b.stafId);
+                const stCls = b.status === 'SELESAI' ? 'accent' : b.status === 'BERLANGSUNG' ? 'amber' : 'muted';
+                return `
+                  <tr class="clickable ${b.id === selB.id ? 'selected' : ''}" onclick="db.selectedBookingId='${b.id}'; db.selectedPetId='${h.id}'; renderCenter(); renderDrawer();">
+                    <td class="mono muted">${b.id}</td>
+                    <td><strong>${h.nama}</strong> <span class="muted">· ${p.nama}</span></td>
+                    <td class="muted">${l.nama}${l.tipe === 'Penitipan' ? ` (${b.qty} hr)` : ''}</td>
+                    <td class="muted">${s.nama}</td>
+                    <td class="mono ${stCls}" style="font-size:11px;font-weight:500;">${b.status}</td>
+                    <td class="mono" style="font-weight:500;">${fmtRp(bookingCost(b))}</td>
+                    <td onclick="event.stopPropagation()">
+                      ${b.status === 'DIJADWALKAN' ? `<button class="btn btn-sm" onclick="advanceBooking('${b.id}','BERLANGSUNG')">Mulai</button>` : ''}
+                      ${b.status === 'BERLANGSUNG' ? `<button class="btn btn-sm btn-primary" onclick="advanceBooking('${b.id}','SELESAI')">Selesai</button>` : ''}
+                      ${b.status === 'SELESAI' ? `<span class="mono muted" style="font-size:10px;">${b.billed ? 'Lunas' : 'Siap Invoice'}</span>` : ''}
+                    </td>
+                  </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-2">
+          <form onsubmit="addBooking(event)" class="sheet sheet-pad" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="kicker">BUAT BOOKING BARU (MAKS. 5 AKTIF / PETUGAS)</div>
+            <div class="form-grid">
+              <select id="bk-pet" class="select">
+                ${db.hewan.map(h => `<option value="${h.id}">${h.nama} (${h.jenis}) — ${getOwner(h.pemilikId).nama}</option>`).join('')}
+              </select>
+              <select id="bk-svc" class="select">
+                ${db.layanan.map(l => `<option value="${l.kode}">${l.nama} (${fmtRp(l.harga)})</option>`).join('')}
+              </select>
+              <select id="bk-staf" class="select">
+                ${db.staf.map(s => `<option value="${s.id}">${s.nama} (${s.peran})</option>`).join('')}
+              </select>
+              <input id="bk-qty" type="number" min="1" value="1" class="input mono" placeholder="Jumlah hari (Penitipan)" />
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan ke Antrean</button>
+          </form>
+
+          <div class="sheet sheet-pad">
+            <div class="kicker">RINGKASAN HEWAN &amp; MEDIS TERPILIH</div>
+            <div style="font-family:var(--font-display);font-size:15px;font-weight:600;margin-top:4px;">${selPet.nama} (${selPet.id}) · ${selOwner.nama}</div>
+            <div class="muted" style="font-size:11px;">${selPet.detail} · ${selPet.berat} kg</div>
+            <div class="divider"></div>
+            <div class="kicker" style="margin-bottom:4px;">CATATAN TERAKHIR</div>
+            <div style="font-size:12px;">${latestRec ? latestRec.ket : 'Belum ada catatan kesehatan.'}</div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    if (db.mod === 'hewan') {
+      const selOwner = getOwner(db.selectedOwnerId) || db.pemilik[1];
+      const pets = db.hewan.filter(h => h.pemilikId === selOwner.id);
+      body.innerHTML = `
+        <div class="split-2">
+          <div class="sheet">
+            <div class="sheet-head"><span class="sheet-title">Direktori Pemilik</span></div>
+            <table>
+              <thead><tr><th>ID</th><th>NAMA PEMILIK</th><th>NO. HP</th></tr></thead>
+              <tbody>
+                ${db.pemilik.filter(p => !q || p.nama.toLowerCase().includes(q) || p.id.toLowerCase().includes(q)).map(p => `
+                  <tr class="clickable ${p.id === selOwner.id ? 'selected' : ''}" onclick="db.selectedOwnerId='${p.id}'; renderCenter();">
+                    <td class="mono muted">${p.id}</td>
+                    <td><strong>${p.nama}</strong></td>
+                    <td class="mono muted">${p.hp}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+            <form onsubmit="addOwner(event)" class="sheet-pad" style="border-top:1px solid var(--border);background:var(--paper);display:flex;flex-direction:column;gap:8px;">
+              <div class="kicker">TAMBAH PEMILIK BARU</div>
+              <input id="ow-nama" required class="input" placeholder="Nama pemilik" />
+              <div class="form-grid">
+                <input id="ow-hp" required class="input mono" placeholder="No. HP (10-13 digit)" />
+                <input id="ow-al" class="input" placeholder="Alamat" />
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Pemilik</button>
+            </form>
+          </div>
+
+          <div class="sheet sheet-pad">
+            <div class="kicker">DETAIL PEMILIK · ${selOwner.id}</div>
+            <div style="font-family:var(--font-display);font-size:16px;font-weight:600;margin-top:4px;">${selOwner.nama}</div>
+            <div class="muted" style="font-size:12px;">${selOwner.hp} · ${selOwner.alamat}</div>
+            <div class="divider"></div>
+            <div class="kicker" style="margin-bottom:8px;">HEWAN TERDAFTAR (${pets.length})</div>
+            ${pets.length === 0 ? `<p class="muted">Belum ada hewan terdaftar.</p>` : pets.map(h => `
+              <div class="spec-row" style="border-bottom:1px solid var(--border);padding:8px 0;">
+                <div><strong>${h.nama}</strong> <span class="mono muted">(${h.id})</span><div class="muted" style="font-size:11px;">${h.jenis} · ${h.detail} · ${h.berat} kg</div></div>
+                <span class="mono">${fmtRp(h.groomBase)}</span>
+              </div>`).join('')}
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (db.mod === 'produk') {
+      body.innerHTML = `
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title">Katalog Produk &amp; Stok (Modul C)</span>
+            <span class="muted" style="font-size:11px;">Klik "+ Kasir" untuk memasukkan ke panel transaksi kanan</span>
+          </div>
+          <table>
+            <thead><tr><th>KODE</th><th>PRODUK</th><th>KATEGORI</th><th>STOK</th><th>HARGA</th><th>AKSI</th></tr></thead>
+            <tbody>
+              ${db.produk.filter(p => !q || p.nama.toLowerCase().includes(q) || p.kode.toLowerCase().includes(q)).map(p => `
+                <tr>
+                  <td class="mono muted">${p.kode}</td>
+                  <td><strong>${p.nama}</strong></td>
+                  <td class="muted">${p.kat}</td>
+                  <td class="mono ${p.stok <= 4 ? 'amber' : ''}" style="font-weight:500;">${p.stok}</td>
+                  <td class="mono">${fmtRp(p.harga)}</td>
+                  <td style="display:flex;gap:6px;">
+                    <button class="btn btn-sm" onclick="addProdToCart('${p.kode}')" ${p.stok <= 0 ? 'disabled' : ''}>+ Kasir</button>
+                    <button class="btn btn-sm" onclick="restockProd('${p.kode}')">+5 Stok</button>
+                  </td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      return;
+    }
+
+    if (db.mod === 'rekam') {
+      body.innerHTML = `
+        <div class="split-2">
+          <div class="sheet">
+            <div class="sheet-head"><span class="sheet-title">Linimasa Rekam Kesehatan (Modul D)</span></div>
+            <div class="sheet-pad" style="display:flex;flex-direction:column;gap:14px;">
+              ${db.rekam.map(r => {
+                const h = getPet(r.hewanId);
+                return `
+                  <div style="border-bottom:1px solid var(--border);padding-bottom:12px;">
+                    <div style="display:flex;justify-content:space-between;">
+                      <span class="mono" style="font-size:11px;font-weight:500;">${r.id} · ${h.nama} (${h.id}) · ${r.tipe}</span>
+                      <span class="mono muted" style="font-size:11px;">${r.tgl} · ${getStaf(r.stafId).nama}</span>
+                    </div>
+                    <p style="margin-top:6px;">${r.ket}</p>
+                    <div class="mono muted" style="font-size:11px;margin-top:4px;">${r.meta}</div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <form onsubmit="addRekam(event)" class="sheet sheet-pad" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="kicker">CATAT PEMERIKSAAN / GROOMING</div>
+            <select id="rk-pet" class="select">
+              ${db.hewan.map(h => `<option value="${h.id}">${h.nama} (${h.id}) — ${getOwner(h.pemilikId).nama}</option>`).join('')}
+            </select>
+            <select id="rk-tipe" class="select">
+              <option value="CatatanPemeriksaan">CatatanPemeriksaan (Dokter)</option>
+              <option value="CatatanGrooming">CatatanGrooming (Groomer)</option>
+            </select>
+            <textarea id="rk-ket" required rows="3" class="textarea" placeholder="Keluhan, diagnosis, atau kondisi bulu/kulit..."></textarea>
+            <input id="rk-meta" class="input" placeholder="Ringkasan (mis. Diagnosis: Sehat · Berat: 4.2 kg)" />
+            <button type="submit" class="btn btn-primary">Simpan Catatan Medis</button>
+          </form>
+        </div>`;
+      return;
+    }
+
+    if (db.mod === 'keuangan') {
+      const totalLunas = db.invoices.reduce((s, i) => s + i.total, 0);
+      body.innerHTML = `
+        <div class="sheet">
+          <div class="sheet-head">
+            <span class="sheet-title">Riwayat Invoice &amp; Laporan Transaksi (F05 &amp; F06)</span>
+            <span class="mono accent" style="font-weight:500;">Total Lunas: ${fmtRp(totalLunas)}</span>
+          </div>
+          <table>
+            <thead><tr><th>NO. INVOICE</th><th>TANGGAL</th><th>PEMILIK</th><th>METODE</th><th>TOTAL</th><th>STATUS</th></tr></thead>
+            <tbody>
+              ${db.invoices.map(i => `
+                <tr>
+                  <td class="mono">${i.no}</td>
+                  <td class="mono muted">${i.tgl}</td>
+                  <td><strong>${getOwner(i.pemilikId).nama}</strong><div class="muted" style="font-size:11px;">${i.desc}</div></td>
+                  <td class="mono muted">${i.metode}</td>
+                  <td class="mono" style="font-weight:500;">${fmtRp(i.total)}</td>
+                  <td class="mono accent" style="font-size:11px;font-weight:500;">${i.status}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+  }
+
+  function renderDrawer() {
+    const readyBookings = db.bookings.filter(b => b.status === 'SELESAI' && !b.billed);
+    const bTotal = readyBookings.reduce((s, b) => s + bookingCost(b), 0);
+    const pTotal = db.cart.reduce((s, c) => s + db.produk.find(p => p.kode === c.kode).harga * c.qty, 0);
+    const grandTotal = bTotal + pTotal;
+    const cashVal = Math.max(grandTotal, Math.ceil(grandTotal / 50000) * 50000);
+
+    document.getElementById('right-drawer').innerHTML = `
+      <div class="drawer-top">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="kicker">KASIR &amp; INVOICE · INV-0${db.counters.inv}</span>
+            <span class="mono amber" style="font-size:10px;font-weight:500;">${grandTotal > 0 ? 'BELUM LUNAS' : 'KOSONG'}</span>
+          </div>
+          <div class="drawer-name">Nadia Putri (P001)</div>
+          <div class="muted" style="font-size:11px;">Gabungan Billable: Booking + Produk POS</div>
+        </div>
+
+        <div class="divider" style="margin:0;"></div>
+
+        <div>
+          <div class="kicker" style="margin-bottom:6px;">LAYANAN SELESAI (MODUL B)</div>
+          ${readyBookings.length === 0 ? `<div class="muted" style="font-size:11px;">Belum ada booking selesai.</div>` : readyBookings.map(b => {
+            const h = getPet(b.hewanId), l = getSvc(b.layananKode);
+            return `
+              <div class="line-item">
+                <div><div style="font-weight:500;">${l.nama} — ${h.nama}</div><div class="line-item-meta">${b.id}</div></div>
+                <div class="mono">${fmtRp(bookingCost(b))}</div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="divider" style="margin:0;"></div>
+
+        <div>
+          <div class="kicker" style="margin-bottom:6px;">PRODUK KASIR / POS (MODUL C)</div>
+          ${db.cart.length === 0 ? `<div class="muted" style="font-size:11px;">Keranjang produk kosong.</div>` : db.cart.map(c => {
+            const p = db.produk.find(x => x.kode === c.kode);
+            return `
+              <div class="line-item">
+                <div><div style="font-weight:500;">${p.nama}</div><div class="line-item-meta">${p.kode} · ${c.qty} x ${fmtRp(p.harga)}</div></div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="mono">${fmtRp(p.harga * c.qty)}</span>
+                  <button class="btn btn-sm" style="padding:2px 6px;" onclick="removeCartItem('${p.kode}')">x</button>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="divider" style="margin:0;"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-weight:600;">Total Tagihan</span>
+          <span class="mono" style="font-size:19px;font-weight:500;">${fmtRp(grandTotal)}</span>
+        </div>
+
+        <div>
+          <div class="kicker" style="margin-bottom:8px;">METODE PEMBAYARAN (MODUL E)</div>
+          <div class="pay-tabs">
+            ${['Tunai', 'QRIS', 'Transfer'].map(m => `
+              <button class="pay-tab ${db.payMethod === m ? 'active' : ''}" onclick="db.payMethod='${m}'; renderDrawer();">${m}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        ${db.payMethod === 'Tunai' ? `
+          <div class="summary-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="muted">Uang Diterima</span>
+              <input id="cash-in" type="number" class="input mono" style="width:120px;text-align:right;padding:4px 8px;" value="${cashVal}" oninput="updateChange(${grandTotal})" />
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span class="muted">Kembalian</span>
+              <span id="cash-change" class="mono accent" style="font-weight:500;">${fmtRp(Math.max(0, cashVal - grandTotal))}</span>
+            </div>
+          </div>` : `
+          <div class="summary-box">
+            <label class="muted" style="font-size:11px;">Kode Referensi ${db.payMethod}</label>
+            <input id="pay-ref" class="input mono" placeholder="${db.payMethod === 'QRIS' ? 'QR-20261208-001' : 'BCA-99201822'}" />
+          </div>`}
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary" style="width:100%;padding:10px;" onclick="payNow(${grandTotal})" ${grandTotal === 0 ? 'disabled' : ''}>
+          Bayar &amp; Tandai Lunas
+        </button>
+        <button class="btn" style="width:100%;" onclick="switchMod('produk')">
+          Tambah Item Produk / Stok
+        </button>
+      </div>
+    `;
+  }
+
+  function addOwner(e) {
+    e.preventDefault();
+    const nama = document.getElementById('ow-nama').value.trim();
+    const hp = document.getElementById('ow-hp').value.trim();
+    const alamat = document.getElementById('ow-al').value.trim() || '-';
+    if (!/^\d{10,13}$/.test(hp)) return showToast('Validasi gagal: No. HP harus 10–13 digit.');
+    const id = 'P' + String(db.counters.p++).padStart(3, '0');
+    db.pemilik.push({ id, nama, hp, alamat });
+    db.selectedOwnerId = id;
+    renderCenter();
+    showToast(`Pemilik ${nama} (${id}) ditambahkan.`);
+  }
+
+  function addBooking(e) {
+    e.preventDefault();
+    const hewanId = document.getElementById('bk-pet').value;
+    const layananKode = document.getElementById('bk-svc').value;
+    const stafId = document.getElementById('bk-staf').value;
+    const qty = parseInt(document.getElementById('bk-qty').value, 10) || 1;
+    const l = getSvc(layananKode), s = getStaf(stafId);
+    if (l.tipe === 'Grooming' && s.peran !== 'Groomer') return showToast('Aturan: Grooming harus ditangani oleh Groomer.');
+    if (l.tipe === 'Penitipan' && s.peran !== 'DokterHewan') return showToast('Aturan: Penitipan harus diawasi oleh DokterHewan.');
+    const activeCount = db.bookings.filter(b => b.stafId === stafId && b.tgl === TODAY && (b.status === 'DIJADWALKAN' || b.status === 'BERLANGSUNG')).length;
+    if (activeCount >= 5) return showToast(`Batas tercapai: ${s.nama} sudah menangani 5 booking aktif hari ini.`);
+    const id = 'BK-' + String(db.counters.bk++).padStart(3, '0');
+    db.bookings.unshift({ id, hewanId, layananKode, tgl: TODAY, qty, stafId, status: 'DIJADWALKAN', billed: false });
+    db.selectedBookingId = id;
+    renderCenter();
+    showToast(`Booking ${id} ditambahkan.`);
+  }
+
+  function addRekam(e) {
+    e.preventDefault();
+    const hewanId = document.getElementById('rk-pet').value;
+    const tipe = document.getElementById('rk-tipe').value;
+    const ket = document.getElementById('rk-ket').value.trim();
+    const meta = document.getElementById('rk-meta').value.trim() || 'Tercatat oleh staf';
+    const id = 'RK-' + String(db.counters.rk++).padStart(3, '0');
+    db.rekam.unshift({ id, hewanId, tipe, tgl: TODAY, stafId: db.role === 'dokter' ? 'S03' : 'S01', ket, meta });
+    renderCenter();
+    showToast(`Catatan ${id} tersimpan.`);
+  }
+
+  function advanceBooking(id, next) {
+    const b = db.bookings.find(x => x.id === id);
+    if (b) {
+      b.status = next;
+      renderCenter();
+      renderDrawer();
+      showToast(next === 'SELESAI' ? `${id} selesai dan masuk ke panel Invoice.` : `Status ${id} -> ${next}.`);
+    }
+  }
+
+  function addProdToCart(kode) {
+    const p = db.produk.find(x => x.kode === kode);
+    const existing = db.cart.find(c => c.kode === kode);
+    if ((existing ? existing.qty : 0) + 1 > p.stok) return showToast('Stok tidak mencukupi.');
+    if (existing) existing.qty++;
+    else db.cart.push({ kode, qty: 1 });
+    renderCenter();
+    renderDrawer();
+    showToast(`${p.nama} ditambahkan ke keranjang kasir.`);
+  }
+
+  function restockProd(kode) {
+    const p = db.produk.find(x => x.kode === kode);
+    if (p) { p.stok += 5; renderCenter(); showToast(`Stok ${p.nama} ditambah +5.`); }
+  }
+
+  function removeCartItem(kode) {
+    db.cart = db.cart.filter(c => c.kode !== kode);
+    renderCenter();
+    renderDrawer();
+  }
+
+  function updateChange(total) {
+    const val = parseFloat(document.getElementById('cash-in').value) || 0;
+    document.getElementById('cash-change').textContent = fmtRp(Math.max(0, val - total));
+  }
+
+  function payNow(total) {
+    if (total <= 0) return;
+    if (db.payMethod === 'Tunai') {
+      const cash = parseFloat(document.getElementById('cash-in').value) || 0;
+      if (cash < total) return showToast('Uang diterima kurang dari total tagihan.');
+    } else {
+      const ref = (document.getElementById('pay-ref')?.value || '').trim();
+      if (!ref) return showToast(`Kode referensi ${db.payMethod} wajib diisi.`);
+    }
+    const readyBookings = db.bookings.filter(b => b.status === 'SELESAI' && !b.billed);
+    readyBookings.forEach(b => b.billed = true);
+    db.cart.forEach(c => {
+      const p = db.produk.find(x => x.kode === c.kode);
+      if (p) p.stok = Math.max(0, p.stok - c.qty);
+    });
+    const no = 'INV-0' + db.counters.inv++;
+    db.invoices.unshift({
+      no, tgl: TODAY, pemilikId: 'P001',
+      metode: db.payMethod, total, status: 'LUNAS',
+      desc: `${readyBookings.length} booking + ${db.cart.length} produk`
+    });
+    db.cart = [];
+    renderCenter();
+    renderDrawer();
+    showToast(`${no} lunas via ${db.payMethod}! Stok berkurang & masuk Laporan.`);
+  }
+
+  switchMod('booking');
+</script>
+</body>
+</html>

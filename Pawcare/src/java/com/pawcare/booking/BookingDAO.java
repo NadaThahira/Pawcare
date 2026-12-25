@@ -103,7 +103,69 @@ public class BookingDAO {
                     ps.executeUpdate();
                 }
             }
+
+            // 5. Pastikan tabel groomer tersedia & seed jika kosong
+            try (java.sql.Statement st = conn.createStatement()) {
+                st.executeUpdate("""
+                    CREATE TABLE IF NOT EXISTS groomer (
+                        id_groomer VARCHAR(15) NOT NULL PRIMARY KEY,
+                        nama_groomer VARCHAR(100) NOT NULL,
+                        level_sertifikasi VARCHAR(60) DEFAULT 'Junior',
+                        shift VARCHAR(30) DEFAULT 'Pagi',
+                        no_telepon VARCHAR(20) DEFAULT '-',
+                        aktif TINYINT(1) NOT NULL DEFAULT 1
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+                    """);
+            }
+            if (hitungBaris(conn, "groomer") == 0) {
+                String sqlG = "INSERT INTO groomer (id_groomer, nama_groomer, level_sertifikasi, shift, no_telepon, aktif) VALUES (?, ?, ?, ?, ?, 1)";
+                try (PreparedStatement ps = conn.prepareStatement(sqlG)) {
+                    ps.setString(1, "G001");
+                    ps.setString(2, "Rani");
+                    ps.setString(3, "Senior");
+                    ps.setString(4, "Pagi");
+                    ps.setString(5, "081200001111");
+                    ps.executeUpdate();
+                }
+            }
         }
+    }
+
+    /**
+     * Mengambil daftar seluruh petugas aktif (Groomer & Dokter Hewan) dari database untuk form booking.
+     */
+    public List<Map<String, String>> getDaftarPetugas() throws SQLException {
+        List<Map<String, String>> list = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            try (PreparedStatement ps = conn.prepareStatement("SELECT id_groomer, nama_groomer, level_sertifikasi, shift FROM groomer WHERE aktif = 1 ORDER BY nama_groomer ASC");
+                 ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Map<String, String> row = new HashMap<>();
+                    String nama = rs.getString("nama_groomer");
+                    row.put("id", rs.getString("id_groomer"));
+                    row.put("nama", nama);
+                    row.put("peran", "Groomer");
+                    row.put("info", rs.getString("level_sertifikasi") + " · Shift " + rs.getString("shift"));
+                    row.put("value", nama + " (Groomer)");
+                    list.add(row);
+                }
+            } catch (SQLException ignored) {}
+
+            try (PreparedStatement ps = conn.prepareStatement("SELECT id_dokter, nama_dokter, spesialisasi FROM dokter_hewan ORDER BY nama_dokter ASC");
+                 ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Map<String, String> row = new HashMap<>();
+                    String nama = rs.getString("nama_dokter");
+                    row.put("id", rs.getString("id_dokter"));
+                    row.put("nama", nama);
+                    row.put("peran", "Dokter Hewan");
+                    row.put("info", rs.getString("spesialisasi") != null ? rs.getString("spesialisasi") : "Umum");
+                    row.put("value", nama + " (Dokter Hewan)");
+                    list.add(row);
+                }
+            }
+        }
+        return list;
     }
 
     private int hitungBaris(Connection conn, String namaTabel) throws SQLException {
@@ -120,7 +182,9 @@ public class BookingDAO {
     public List<Map<String, String>> getDaftarHewan() throws SQLException {
         List<Map<String, String>> list = new ArrayList<>();
         String sql = "SELECT h.id_hewan, h.id_pemilik, h.nama_hewan, h.jenis_hewan, p.nama_pemilik "
-                + "FROM hewan h JOIN pemilik p ON h.id_pemilik = p.id_pemilik ORDER BY h.id_hewan";
+                + "FROM hewan h JOIN pemilik p ON h.id_pemilik = p.id_pemilik "
+                + "WHERE h.jenis_hewan IN ('Kucing', 'Anjing') "
+                + "ORDER BY h.id_hewan";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -164,19 +228,20 @@ public class BookingDAO {
      * Membuat ID booking berurutan (B001, B002, dst.) berdasarkan data di DB.
      */
     public String generateIdBooking() throws SQLException {
-        String sql = "SELECT id_booking FROM booking ORDER BY id_booking DESC LIMIT 1";
+        String sql = "SELECT id_booking FROM booking";
+        int maxNum = 0;
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                String lastId = rs.getString("id_booking").replaceAll("[^0-9]", "");
-                if (!lastId.isEmpty()) {
-                    int next = Integer.parseInt(lastId) + 1;
-                    return String.format("B%03d", next);
+            while (rs.next()) {
+                String digits = rs.getString("id_booking").replaceAll("[^0-9]", "");
+                if (!digits.isEmpty()) {
+                    int num = Integer.parseInt(digits);
+                    if (num > maxNum) maxNum = num;
                 }
             }
         }
-        return "B001";
+        return String.format("BKG-%03d", maxNum + 1);
     }
 
     /**
@@ -266,18 +331,126 @@ public class BookingDAO {
 
         String sqlInsert = "INSERT INTO booking (id_booking, id_pemilik, id_hewan, id_layanan, tanggal_booking, jam_booking, status_booking, catatan) "
                 + "VALUES (?, ?, ?, ?, ?, ?, 'Dikonfirmasi', ?)";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sqlInsert)) {
-            ps.setString(1, idBooking);
-            ps.setString(2, idPemilik);
-            ps.setString(3, idHewan);
-            ps.setString(4, idLayanan);
-            ps.setDate(5, Date.valueOf(tanggal));
-            ps.setTime(6, Time.valueOf(jam));
-            ps.setString(7, catatanFinal);
-            ps.executeUpdate();
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            try (PreparedStatement ps = conn.prepareStatement(sqlInsert)) {
+                ps.setString(1, idBooking);
+                ps.setString(2, idPemilik);
+                ps.setString(3, idHewan);
+                ps.setString(4, idLayanan);
+                ps.setDate(5, Date.valueOf(tanggal));
+                ps.setTime(6, Time.valueOf(jam));
+                ps.setString(7, catatanFinal);
+                ps.executeUpdate();
+            }
+
+            // Sinkronisasi otomatis ke tabel invoice & invoice_item agar langsung muncul di menu Pembayaran
+            String idInvoice = "INV" + String.format("%08d", System.currentTimeMillis() % 100000000L);
+            String nomorInvoice = "INV-" + LocalDate.now().toString().replace("-", "") + "-" + idBooking;
+            String sqlInv = "INSERT INTO invoice (id_invoice, nomor_invoice, id_pemilik, tanggal_invoice, total_tagihan, status_pembayaran) "
+                    + "VALUES (?, ?, ?, CURDATE(), ?, 'Belum Lunas')";
+            try (PreparedStatement psInv = conn.prepareStatement(sqlInv)) {
+                psInv.setString(1, idInvoice);
+                psInv.setString(2, nomorInvoice);
+                psInv.setString(3, idPemilik);
+                psInv.setDouble(4, totalBiaya);
+                psInv.executeUpdate();
+            }
+            String sqlItem = "INSERT INTO invoice_item (id_invoice, tipe_item, id_booking, deskripsi, jumlah, harga_satuan) "
+                    + "VALUES (?, 'Booking', ?, ?, ?, ?)";
+            try (PreparedStatement psItem = conn.prepareStatement(sqlItem)) {
+                psItem.setString(1, idInvoice);
+                psItem.setString(2, idBooking);
+                psItem.setString(3, layananObj.getNama() + " - " + namaHewan + " (" + idBooking + ")");
+                psItem.setInt(4, jumlah);
+                psItem.setDouble(5, totalBiaya / Math.max(1, jumlah));
+                psItem.executeUpdate();
+            }
         }
         return idBooking;
+    }
+
+    /**
+     * Mengambil kategori layanan dari suatu booking (mis. Grooming, Penitipan, Konsultasi, Vaksinasi).
+     */
+    public String getKategoriBooking(String idBooking) throws SQLException {
+        String sql = "SELECT l.kategori_layanan FROM booking b JOIN layanan l ON b.id_layanan = l.id_layanan WHERE b.id_booking = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, idBooking);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString("kategori_layanan") : null;
+            }
+        }
+    }
+
+    /**
+     * Khusus Admin: Mengubah detail jadwal, durasi hari, status, dan catatan pada booking kategori Penitipan,
+     * sekaligus menyinkronkan nominal invoice Belum Lunas yang terhubung.
+     */
+    public void editBookingPenitipan(String idBooking, LocalDate tanggal, LocalTime jam,
+            int jumlahHari, StatusBooking statusBaru, String catatanTambahan) throws SQLException {
+        if (jumlahHari <= 0) {
+            throw new IllegalArgumentException("Durasi hari penitipan minimal 1 hari.");
+        }
+        String kategori = getKategoriBooking(idBooking);
+        if (kategori == null) {
+            throw new IllegalArgumentException("Data booking " + idBooking + " tidak ditemukan.");
+        }
+        if (!"Penitipan".equalsIgnoreCase(kategori)) {
+            throw new IllegalStateException("Admin hanya diperbolehkan mengedit booking dengan layanan Penitipan.");
+        }
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            double hargaPerHari = 60000;
+            String sqlHarga = "SELECT l.harga FROM booking b JOIN layanan l ON b.id_layanan = l.id_layanan WHERE b.id_booking = ?";
+            try (PreparedStatement psH = conn.prepareStatement(sqlHarga)) {
+                psH.setString(1, idBooking);
+                try (ResultSet rs = psH.executeQuery()) {
+                    if (rs.next()) {
+                        hargaPerHari = rs.getDouble("harga");
+                    }
+                }
+            }
+
+            Penitipan penitipanObj = new Penitipan("L-PEN", "Penitipan", hargaPerHari);
+            double totalBaru = penitipanObj.hitungBiaya(null, jumlahHari);
+            String catatanFinal = "Jumlah: " + jumlahHari + " hari"
+                    + " | Estimasi: Rp" + String.format("%.0f", totalBaru)
+                    + (catatanTambahan != null && !catatanTambahan.isBlank() ? " | " + catatanTambahan.trim() : "");
+
+            String statusDb = toStatusDb(statusBaru);
+            String sqlUp = "UPDATE booking SET tanggal_booking = ?, jam_booking = ?, status_booking = ?, catatan = ? WHERE id_booking = ?";
+            try (PreparedStatement ps = conn.prepareStatement(sqlUp)) {
+                ps.setDate(1, Date.valueOf(tanggal));
+                ps.setTime(2, Time.valueOf(jam));
+                ps.setString(3, statusDb);
+                ps.setString(4, catatanFinal);
+                ps.setString(5, idBooking);
+                ps.executeUpdate();
+            }
+
+            // Sinkronkan invoice_item & invoice jika masih Belum Lunas
+            String sqlInvItem = "UPDATE invoice_item it JOIN invoice i ON it.id_invoice = i.id_invoice "
+                    + "SET it.jumlah = ?, it.harga_satuan = ?, i.total_tagihan = ? "
+                    + "WHERE it.id_booking = ? AND i.status_pembayaran = 'Belum Lunas'";
+            try (PreparedStatement psIt = conn.prepareStatement(sqlInvItem)) {
+                psIt.setInt(1, jumlahHari);
+                psIt.setDouble(2, hargaPerHari);
+                psIt.setDouble(3, totalBaru);
+                psIt.setString(4, idBooking);
+                psIt.executeUpdate();
+            }
+
+            if (statusBaru == StatusBooking.DIBATALKAN) {
+                String sqlCancelInv = "UPDATE invoice i JOIN invoice_item it ON i.id_invoice = it.id_invoice "
+                        + "SET i.status_pembayaran = 'Dibatalkan' "
+                        + "WHERE it.id_booking = ? AND i.status_pembayaran = 'Belum Lunas'";
+                try (PreparedStatement psC = conn.prepareStatement(sqlCancelInv)) {
+                    psC.setString(1, idBooking);
+                    psC.executeUpdate();
+                }
+            }
+        }
     }
 
     /**
@@ -286,33 +459,62 @@ public class BookingDAO {
     public void ubahStatus(String idBooking, StatusBooking statusBaru) throws SQLException {
         String statusDb = toStatusDb(statusBaru);
         String sql = "UPDATE booking SET status_booking = ? WHERE id_booking = ?";
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, statusDb);
-            ps.setString(2, idBooking);
-            ps.executeUpdate();
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, statusDb);
+                ps.setString(2, idBooking);
+                ps.executeUpdate();
+            }
+            if (statusBaru == StatusBooking.DIBATALKAN) {
+                String sqlCancelInv = "UPDATE invoice i JOIN invoice_item it ON i.id_invoice = it.id_invoice "
+                        + "SET i.status_pembayaran = 'Dibatalkan' "
+                        + "WHERE it.id_booking = ? AND i.status_pembayaran = 'Belum Lunas'";
+                try (PreparedStatement psC = conn.prepareStatement(sqlCancelInv)) {
+                    psC.setString(1, idBooking);
+                    psC.executeUpdate();
+                }
+            }
         }
     }
 
     /**
-     * Mengambil daftar booking (bisa difilter berdasarkan tanggal jika tidak null/kosong).
+     * Mengambil daftar booking (bisa difilter berdasarkan tanggal dan kategori layanan).
      */
     public List<Map<String, String>> getDaftarBooking(String filterTanggal) throws SQLException {
+        return getDaftarBooking(filterTanggal, null);
+    }
+
+    public List<Map<String, String>> getDaftarBooking(String filterTanggal, String modeKategori) throws SQLException {
         List<Map<String, String>> list = new ArrayList<>();
-        String sql = "SELECT b.id_booking, b.tanggal_booking, b.jam_booking, b.status_booking, b.catatan, "
-                + "p.nama_pemilik, h.nama_hewan, h.jenis_hewan, l.nama_layanan, l.kategori_layanan "
+        StringBuilder sql = new StringBuilder(
+                "SELECT b.id_booking, b.tanggal_booking, b.jam_booking, b.status_booking, b.catatan, "
+                + "p.nama_pemilik, h.id_hewan, h.nama_hewan, h.jenis_hewan, l.nama_layanan, l.kategori_layanan "
                 + "FROM booking b "
                 + "JOIN pemilik p ON b.id_pemilik = p.id_pemilik "
                 + "JOIN hewan h ON b.id_hewan = h.id_hewan "
-                + "JOIN layanan l ON b.id_layanan = l.id_layanan ";
+                + "JOIN layanan l ON b.id_layanan = l.id_layanan "
+                + "WHERE h.jenis_hewan IN ('Kucing', 'Anjing') ");
+
+        if ("GROOMING_ONLY".equals(modeKategori)) {
+            sql.append("AND l.kategori_layanan = 'Grooming' ");
+        } else if ("DOKTER_ONLY".equals(modeKategori)) {
+            sql.append("AND l.kategori_layanan IN ('Konsultasi', 'Vaksinasi') ");
+        }
+
         boolean pakaiFilter = filterTanggal != null && !filterTanggal.isBlank();
         if (pakaiFilter) {
-            sql += "WHERE b.tanggal_booking = ? ";
+            sql.append("AND b.tanggal_booking = ? ");
         }
-        sql += "ORDER BY b.tanggal_booking DESC, b.jam_booking ASC";
+        sql.append("ORDER BY CASE b.status_booking "
+                + "WHEN 'Proses' THEN 1 "
+                + "WHEN 'Dikonfirmasi' THEN 2 "
+                + "WHEN 'Menunggu' THEN 2 "
+                + "WHEN 'Selesai' THEN 3 "
+                + "WHEN 'Dibatalkan' THEN 4 "
+                + "ELSE 5 END ASC, b.tanggal_booking DESC, b.jam_booking ASC");
 
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
             if (pakaiFilter) {
                 ps.setDate(1, Date.valueOf(LocalDate.parse(filterTanggal.trim())));
             }
@@ -320,6 +522,7 @@ public class BookingDAO {
                 while (rs.next()) {
                     Map<String, String> row = new HashMap<>();
                     row.put("id_booking", rs.getString("id_booking"));
+                    row.put("id_hewan", rs.getString("id_hewan"));
                     row.put("tanggal_booking", rs.getString("tanggal_booking"));
                     row.put("jam_booking", rs.getString("jam_booking"));
                     String statusDb = rs.getString("status_booking");
