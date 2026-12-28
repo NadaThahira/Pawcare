@@ -16,7 +16,7 @@ public interface Laporan {
 
     String getJudul();
 
-    List<Invoice> generate(
+    List<LaporanTransaksi> generate(
         LocalDate tanggalMulai,
         LocalDate tanggalAkhir
     );
