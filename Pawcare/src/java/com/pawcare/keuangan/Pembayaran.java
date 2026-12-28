@@ -20,6 +20,14 @@ public abstract class Pembayaran {
     protected BigDecimal jumlahBayar;
     protected String referensiPembayaran;
 
+    /** Mengembalikan nilai yang sudah di-trim, atau melempar exception jika kosong. */
+    protected static String wajibIsi(String nilai, String pesan) {
+        if (nilai == null || nilai.isBlank()) {
+            throw new IllegalArgumentException(pesan);
+        }
+        return nilai.trim();
+    }
+
     public Pembayaran(
             String idPembayaran,
             String idInvoice,
