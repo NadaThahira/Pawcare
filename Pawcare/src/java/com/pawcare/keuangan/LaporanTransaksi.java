@@ -2,18 +2,23 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
+
 package com.pawcare.keuangan;
 
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-
+import java.util.List;
+ 
 /**
  *
  * @author Jie
  */
+     
+public class LaporanTransaksi implements Laporan {
 
-public class LaporanTransaksi {
+    private KeuanganService keuanganService;
 
     private String idInvoice;
     private String nomorInvoice;
@@ -26,6 +31,12 @@ public class LaporanTransaksi {
     private LocalDateTime tanggalBayar;
     private BigDecimal jumlahBayar;
 
+    /** Constructor untuk laporan: data diambil lewat KeuanganService. */
+    public LaporanTransaksi(KeuanganService keuanganService) {
+        this.keuanganService = keuanganService;
+    }
+
+    /** Constructor untuk satu baris hasil query. */
     public LaporanTransaksi(
             String idInvoice,
             String nomorInvoice,
@@ -48,6 +59,26 @@ public class LaporanTransaksi {
         this.metodePembayaran = metodePembayaran;
         this.tanggalBayar = tanggalBayar;
         this.jumlahBayar = jumlahBayar;
+    }
+
+    @Override
+    public String getJudul() {
+        return "Laporan Transaksi";
+    }
+
+    @Override
+    public List<LaporanTransaksi> generate(LocalDate tanggalMulai, LocalDate tanggalAkhir) {
+        if (keuanganService == null) {
+            throw new IllegalStateException(
+                    "LaporanTransaksi ini adalah baris data, bukan laporan. "
+                    + "Gunakan constructor dengan KeuanganService.");
+        }
+        try {
+            return keuanganService.ambilLaporan(tanggalMulai, tanggalAkhir);
+        } catch (SQLException e) {
+            throw new IllegalStateException(
+                    "Gagal mengambil laporan transaksi: " + e.getMessage(), e);
+        }
     }
 
     public String getIdInvoice() {
