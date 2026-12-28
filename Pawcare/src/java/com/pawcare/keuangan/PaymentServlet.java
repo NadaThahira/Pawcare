@@ -95,10 +95,24 @@ public class PaymentServlet extends HttpServlet {
                     }
                 }
 
+            } else if ("gabung_tagihan".equals(aksi)) {
+                String idPemilik = request.getParameter("id_pemilik");
+                try (Connection conn = DatabaseConnection.getConnection()) {
+                    KeuanganService keuanganService = new KeuanganService(conn);
+                    String idGabungan = keuanganService.gabungTagihan(idPemilik);
+                    if (idGabungan == null) {
+                        request.setAttribute("pesanError",
+                                "Tidak ada tagihan booking selesai atau penjualan produk yang bisa digabung untuk pemilik ini.");
+                    } else {
+                        request.setAttribute("pesanSukses",
+                                "Tagihan gabungan " + idGabungan + " berhasil dibuat.");
+                    }
+                }
             } else if ("konfirmasi_lunas".equals(aksi)) {
                 String idInvoice = request.getParameter("id_invoice");
                 String metode = request.getParameter("metode");
                 String referensi = request.getParameter("referensi");
+                String infoKembalian = "";
 
                 try (Connection conn = DatabaseConnection.getConnection()) {
                     KeuanganService keuanganService = new KeuanganService(conn);
@@ -114,10 +128,22 @@ public class PaymentServlet extends HttpServlet {
                             metode,
                             referensi
                     );
-                    keuanganService.simpanPembayaran(pembayaran);
+                    if (pembayaran instanceof Tunai) {
+                        String uangStr = request.getParameter("uang_diterima");
+                        BigDecimal uangDiterima = (uangStr == null || uangStr.isBlank())
+                                ? null : new BigDecimal(uangStr.trim());
+                        BigDecimal kembali = ((Tunai) pembayaran).hitungKembalian(uangDiterima);
+                        infoKembalian = " Kembalian: Rp" + kembali.toPlainString() + ".";
+                    }
+
+                    if (!keuanganService.simpanPembayaran(pembayaran)) {
+                        throw new IllegalStateException(
+                                "Pembayaran ditolak: jumlah tidak sama dengan total tagihan atau invoice sudah lunas.");
+                    }
                 }
                 request.setAttribute("pesanSukses",
-                        "Pembayaran untuk invoice " + idInvoice + " berhasil dikonfirmasi LUNAS (Ref: " + referensi + ").");
+                        "Pembayaran untuk invoice " + idInvoice + " berhasil dikonfirmasi LUNAS (Ref: "
+                        + referensi + ")." + infoKembalian);
             }
         } catch (Exception e) {
             request.setAttribute("pesanError", "Gagal memproses: " + e.getMessage());
