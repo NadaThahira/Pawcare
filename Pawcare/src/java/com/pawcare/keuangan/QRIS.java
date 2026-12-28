@@ -23,7 +23,7 @@ public class QRIS extends Pembayaran {
             idPembayaran,
             idInvoice,
             jumlahBayar,
-            referensiPembayaran
+            wajibIsi(referensiPembayaran, "Kode referensi QRIS wajib diisi.")
         );
     }
 
