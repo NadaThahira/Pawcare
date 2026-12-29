@@ -69,26 +69,40 @@ public class BookingDAO {
                 }
             }
 
-            // 3. Seed layanan jika kosong
-            if (hitungBaris(conn, "layanan") == 0) {
-                String sql = "INSERT INTO layanan (id_layanan, nama_layanan, kategori_layanan, deskripsi, harga, durasi_menit) VALUES (?, ?, ?, ?, ?, ?)";
-                try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                    ps.setString(1, "L001");
-                    ps.setString(2, "Grooming Lengkap");
-                    ps.setString(3, "Grooming");
-                    ps.setString(4, "Mandi, potong kuku, bersihkan telinga");
-                    ps.setDouble(5, 30000);
-                    ps.setInt(6, 90);
-                    ps.executeUpdate();
+            // 3. Seed layanan default (INSERT IGNORE agar L003 & L004 otomatis masuk meski L001 & L002 sudah ada)
+            String sqlSeedLayanan = "INSERT IGNORE INTO layanan (id_layanan, nama_layanan, kategori_layanan, deskripsi, harga, durasi_menit) VALUES (?, ?, ?, ?, ?, ?)";
+            try (PreparedStatement ps = conn.prepareStatement(sqlSeedLayanan)) {
+                ps.setString(1, "L001");
+                ps.setString(2, "Grooming Lengkap");
+                ps.setString(3, "Grooming");
+                ps.setString(4, "Mandi, potong kuku, bersihkan telinga");
+                ps.setDouble(5, 30000);
+                ps.setInt(6, 90);
+                ps.executeUpdate();
 
-                    ps.setString(1, "L002");
-                    ps.setString(2, "Penitipan Reguler");
-                    ps.setString(3, "Penitipan");
-                    ps.setString(4, "Penitipan harian kandang AC & makan");
-                    ps.setDouble(5, 60000);
-                    ps.setInt(6, 1440);
-                    ps.executeUpdate();
-                }
+                ps.setString(1, "L002");
+                ps.setString(2, "Penitipan Reguler");
+                ps.setString(3, "Penitipan");
+                ps.setString(4, "Penitipan harian kandang AC & makan");
+                ps.setDouble(5, 60000);
+                ps.setInt(6, 1440);
+                ps.executeUpdate();
+
+                ps.setString(1, "L003");
+                ps.setString(2, "Konsultasi Dokter Hewan");
+                ps.setString(3, "Konsultasi");
+                ps.setString(4, "Pemeriksaan kesehatan umum oleh dokter hewan");
+                ps.setDouble(5, 100000);
+                ps.setInt(6, 30);
+                ps.executeUpdate();
+
+                ps.setString(1, "L004");
+                ps.setString(2, "Vaksinasi Dasar");
+                ps.setString(3, "Vaksinasi");
+                ps.setString(4, "Pemberian vaksin rutin kucing atau anjing");
+                ps.setDouble(5, 150000);
+                ps.setInt(6, 30);
+                ps.executeUpdate();
             }
 
             // 4. Seed dokter_hewan jika kosong
@@ -132,7 +146,7 @@ public class BookingDAO {
     }
 
     /**
-     * Mengambil daftar seluruh petugas aktif (Groomer & Dokter Hewan) dari database untuk form booking.
+     * Mengambil daftar seluruh petugas aktif (Groomer, Dokter Hewan, & Staf Penitipan) untuk form booking.
      */
     public List<Map<String, String>> getDaftarPetugas() throws SQLException {
         List<Map<String, String>> list = new ArrayList<>();
@@ -165,6 +179,16 @@ public class BookingDAO {
                 }
             }
         }
+
+        // Opsi petugas khusus layanan Penitipan (dikelola Admin / Staf Pet Hotel)
+        Map<String, String> stafPenitipan = new HashMap<>();
+        stafPenitipan.put("id", "ADM-PEN");
+        stafPenitipan.put("nama", "Staf Penitipan");
+        stafPenitipan.put("peran", "Admin");
+        stafPenitipan.put("info", "Pengelola Kandang & Harian");
+        stafPenitipan.put("value", "Staf Penitipan (Admin)");
+        list.add(stafPenitipan);
+
         return list;
     }
 
@@ -202,7 +226,7 @@ public class BookingDAO {
     }
 
     /**
-     * Mengambil daftar layanan (Grooming & Penitipan) untuk dropdown form booking.
+     * Mengambil daftar layanan (Grooming, Penitipan, Konsultasi, Vaksinasi) untuk dropdown form booking.
      */
     public List<Map<String, String>> getDaftarLayanan() throws SQLException {
         List<Map<String, String>> list = new ArrayList<>();
@@ -225,7 +249,7 @@ public class BookingDAO {
     }
 
     /**
-     * Membuat ID booking berurutan (B001, B002, dst.) berdasarkan data di DB.
+     * Membuat ID booking berurutan (BKG-001, BKG-002, dst.) berdasarkan data di DB.
      */
     public String generateIdBooking() throws SQLException {
         String sql = "SELECT id_booking FROM booking";
@@ -296,16 +320,17 @@ public class BookingDAO {
 
         // Ambil data layanan untuk menghitung biaya dengan objek Grooming / Penitipan (OOP Polymorphism)
         Layanan layananObj = null;
+        String kategoriLayanan = null;
         String sqlLayanan = "SELECT id_layanan, nama_layanan, kategori_layanan, harga FROM layanan WHERE id_layanan = ?";
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sqlLayanan)) {
             ps.setString(1, idLayanan);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    String kategori = rs.getString("kategori_layanan");
+                    kategoriLayanan = rs.getString("kategori_layanan");
                     double harga = rs.getDouble("harga");
                     String namaLayanan = rs.getString("nama_layanan");
-                    if ("Grooming".equalsIgnoreCase(kategori)) {
+                    if ("Grooming".equalsIgnoreCase(kategoriLayanan)) {
                         layananObj = new Grooming(idLayanan, namaLayanan, harga, "Standar");
                     } else {
                         layananObj = new Penitipan(idLayanan, namaLayanan, harga);
@@ -315,6 +340,19 @@ public class BookingDAO {
         }
         if (layananObj == null) {
             throw new IllegalArgumentException("Data layanan tidak ditemukan di database.");
+        }
+
+        // Validasi kesesuaian peran petugas dengan kategori layanan
+        String petugasLower = namaPetugas != null ? namaPetugas.toLowerCase() : "";
+        if ("Grooming".equalsIgnoreCase(kategoriLayanan) && !petugasLower.contains("groomer")) {
+            throw new IllegalArgumentException("Layanan Grooming hanya dapat ditangani oleh Groomer.");
+        }
+        if (("Konsultasi".equalsIgnoreCase(kategoriLayanan) || "Vaksinasi".equalsIgnoreCase(kategoriLayanan))
+                && !petugasLower.contains("dokter")) {
+            throw new IllegalArgumentException("Layanan " + kategoriLayanan + " hanya dapat ditangani oleh Dokter Hewan.");
+        }
+        if ("Penitipan".equalsIgnoreCase(kategoriLayanan) && petugasLower.contains("groomer")) {
+            throw new IllegalArgumentException("Layanan Penitipan ditangani oleh Staf Penitipan (Admin) atau Dokter Hewan.");
         }
 
         Pemilik pemilikStub = new Pemilik(idPemilik, "-", "080000000000");
