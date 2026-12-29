@@ -1,6 +1,5 @@
 package com.pawcare.auth;
 
-import com.pawcare.keuangan.PaymentGatewayService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
@@ -9,23 +8,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
-import java.net.URI;
-import java.net.URLEncoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
-import java.time.Duration;
 
 /**
  * Servlet autentikasi utama PawCare:
  * - Login email & password (/login)
- * - Google Sign-In terintegrasi dengan tabel users (/auth/google)
  * - Remember Me cookie & sesi aman
  * - Forgot Password (/forgot-password)
  * - Logout (/logout)
  */
-@WebServlet(name = "AuthServlet", urlPatterns = {"/login", "/register", "/logout", "/auth/google", "/forgot-password"})
+@WebServlet(name = "AuthServlet", urlPatterns = {"/login", "/register", "/logout", "/forgot-password"})
 public class AuthServlet extends HttpServlet {
 
     public static final String SESSION_USER = "pawcareUser";
@@ -48,8 +39,6 @@ public class AuthServlet extends HttpServlet {
         }
 
         userDAO.ensureTableAndSeed();
-        String googleClientId = System.getenv("GOOGLE_CLIENT_ID");
-        request.setAttribute("googleClientId", googleClientId != null ? googleClientId : "");
         request.getRequestDispatcher("/login.jsp").forward(request, response);
     }
 
@@ -63,8 +52,6 @@ public class AuthServlet extends HttpServlet {
             handleLogout(request, response);
         } else if ("/register".equals(path)) {
             handleRegister(request, response);
-        } else if ("/auth/google".equals(path)) {
-            handleGoogleSignIn(request, response);
         } else if ("/forgot-password".equals(path)) {
             handleForgotPassword(request, response);
         } else {
@@ -95,7 +82,6 @@ public class AuthServlet extends HttpServlet {
             request.setAttribute("pesanError", "Pendaftaran gagal: " + e.getMessage());
             request.setAttribute("openSignup", Boolean.TRUE);
         }
-        request.setAttribute("googleClientId", System.getenv("GOOGLE_CLIENT_ID") != null ? System.getenv("GOOGLE_CLIENT_ID") : "");
         request.getRequestDispatcher("/login.jsp").forward(request, response);
     }
 
@@ -109,63 +95,11 @@ public class AuthServlet extends HttpServlet {
         if (user == null) {
             request.setAttribute("pesanError", "Email atau password tidak sesuai, atau akun tidak aktif.");
             request.setAttribute("lastEmail", email != null ? email : "");
-            request.setAttribute("googleClientId", System.getenv("GOOGLE_CLIENT_ID") != null ? System.getenv("GOOGLE_CLIENT_ID") : "");
             request.getRequestDispatcher("/login.jsp").forward(request, response);
             return;
         }
 
         establishSession(request, response, user, remember);
-        response.sendRedirect(request.getContextPath() + "/dashboard");
-    }
-
-    private void handleGoogleSignIn(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        String credential = request.getParameter("credential");
-        String devEmail = request.getParameter("google_email");
-        String verifiedEmail = null;
-        String googleSub = null;
-
-        String configuredClientId = System.getenv("GOOGLE_CLIENT_ID");
-
-        if (credential != null && !credential.isBlank() && configuredClientId != null && !configuredClientId.isBlank()) {
-            try {
-                HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(6)).build();
-                String url = "https://oauth2.googleapis.com/tokeninfo?id_token=" + URLEncoder.encode(credential, StandardCharsets.UTF_8);
-                HttpRequest req = HttpRequest.newBuilder().uri(URI.create(url)).GET().build();
-                HttpResponse<String> res = client.send(req, HttpResponse.BodyHandlers.ofString());
-                if (res.statusCode() == 200) {
-                    String json = res.body();
-                    String aud = PaymentGatewayService.extractJsonString(json, "aud");
-                    if (configuredClientId.equals(aud)) {
-                        verifiedEmail = PaymentGatewayService.extractJsonString(json, "email");
-                        googleSub = PaymentGatewayService.extractJsonString(json, "sub");
-                    }
-                }
-            } catch (Exception e) {
-                request.setAttribute("pesanError", "Verifikasi Google Sign-In gagal: " + e.getMessage());
-            }
-        } else if (devEmail != null && !devEmail.isBlank()) {
-            // Mode Google Sign-In lokal saat GOOGLE_CLIENT_ID belum dikonfigurasi di server lokal
-            verifiedEmail = devEmail.trim().toLowerCase();
-            googleSub = "google-local-" + verifiedEmail.hashCode();
-        }
-
-        if (verifiedEmail == null || verifiedEmail.isBlank()) {
-            request.setAttribute("pesanError", "Autentikasi Google tidak valid. Pastikan akun Google Anda terdaftar.");
-            request.setAttribute("googleClientId", configuredClientId != null ? configuredClientId : "");
-            request.getRequestDispatcher("/login.jsp").forward(request, response);
-            return;
-        }
-
-        User user = userDAO.authenticateGoogle(verifiedEmail, googleSub);
-        if (user == null) {
-            request.setAttribute("pesanError", "Email Google (" + verifiedEmail + ") belum terdaftar di sistem PawCare. Hubungi Admin.");
-            request.setAttribute("googleClientId", configuredClientId != null ? configuredClientId : "");
-            request.getRequestDispatcher("/login.jsp").forward(request, response);
-            return;
-        }
-
-        establishSession(request, response, user, true);
         response.sendRedirect(request.getContextPath() + "/dashboard");
     }
 
@@ -177,7 +111,6 @@ public class AuthServlet extends HttpServlet {
         } else {
             request.setAttribute("pesanError", "Email tersebut tidak ditemukan dalam daftar akun internal PawCare.");
         }
-        request.setAttribute("googleClientId", System.getenv("GOOGLE_CLIENT_ID") != null ? System.getenv("GOOGLE_CLIENT_ID") : "");
         request.getRequestDispatcher("/login.jsp").forward(request, response);
     }
 

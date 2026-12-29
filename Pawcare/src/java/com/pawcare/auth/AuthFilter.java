@@ -56,7 +56,6 @@ public class AuthFilter implements Filter {
                 || path.equals("/login.jsp")
                 || path.equals("/register")
                 || path.equals("/logout")
-                || path.equals("/auth/google")
                 || path.equals("/forgot-password")
                 || path.equals("/api/payment/webhook")
                 || path.equals("/pawcare-ui.html")

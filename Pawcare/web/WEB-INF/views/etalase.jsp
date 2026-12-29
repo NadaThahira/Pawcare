@@ -112,16 +112,79 @@
                                     </div>
                                     <div class="pos-tile-cat" style="margin-top:10px;"><%= katLabel %></div>
                                     <h3 class="pos-tile-name"><%= SecurityUtil.escapeHtml(p.get("nama_produk")) %></h3>
+                                    <% String infoSpesifik = p.get("info_spesifik");
+                                       if (infoSpesifik != null && !infoSpesifik.isBlank()) { %>
+                                        <div style="font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.35;">
+                                            <%= SecurityUtil.escapeHtml(infoSpesifik) %>
+                                        </div>
+                                    <% } %>
                                 </div>
 
                                 <div class="pos-tile-foot">
                                     <div>
                                         <div class="pos-tile-price">Rp <%= String.format("%,.0f", hargaNum) %></div>
-                                        <button type="button"
-                                                onclick="openRestockModal('<%= SecurityUtil.escapeHtml(p.get("id_produk")) %>','<%= SecurityUtil.escapeHtml(p.get("nama_produk")) %>')"
-                                                style="background:none;border:none;color:var(--text-secondary);font-size:11.5px;cursor:pointer;padding:0;margin-top:2px;text-decoration:underline;">
-                                            + Restock
-                                        </button>
+                                        <div style="display:flex;align-items:center;gap:5px;margin-top:6px;">
+                                            <button type="button"
+                                                    title="Restock persediaan"
+                                                    aria-label="Restock persediaan"
+                                                    data-id="<%= SecurityUtil.escapeHtml(p.get("id_produk")) %>"
+                                                    data-nama="<%= SecurityUtil.escapeHtml(p.get("nama_produk")) %>"
+                                                    onclick="openRestockModal(this.dataset.id, this.dataset.nama)"
+                                                    style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text-secondary);cursor:pointer;padding:0;"
+                                                    onmouseover="this.style.borderColor='var(--sage-forest)';this.style.color='var(--sage-forest)';"
+                                                    onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-secondary)';">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                                                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                                                    <path d="M12 22V12"/>
+                                                </svg>
+                                            </button>
+                                            <button type="button"
+                                                    title="Ubah data produk"
+                                                    aria-label="Ubah data produk"
+                                                    data-id="<%= SecurityUtil.escapeHtml(p.get("id_produk")) %>"
+                                                    data-nama="<%= SecurityUtil.escapeHtml(p.get("nama_produk")) %>"
+                                                    data-kategori="<%= SecurityUtil.escapeHtml(p.get("kategori_produk")) %>"
+                                                    data-harga="<%= SecurityUtil.escapeHtml(p.get("harga")) %>"
+                                                    data-berat="<%= SecurityUtil.escapeHtml(p.get("berat_gram")) %>"
+                                                    data-rasa="<%= SecurityUtil.escapeHtml(p.get("rasa")) %>"
+                                                    data-usia="<%= SecurityUtil.escapeHtml(p.get("target_usia")) %>"
+                                                    data-expmakanan="<%= SecurityUtil.escapeHtml(p.get("exp_makanan")) %>"
+                                                    data-ukuran="<%= SecurityUtil.escapeHtml(p.get("ukuran")) %>"
+                                                    data-warna="<%= SecurityUtil.escapeHtml(p.get("warna")) %>"
+                                                    data-bahan="<%= SecurityUtil.escapeHtml(p.get("bahan")) %>"
+                                                    data-dosis="<%= SecurityUtil.escapeHtml(p.get("dosis")) %>"
+                                                    data-komposisi="<%= SecurityUtil.escapeHtml(p.get("komposisi")) %>"
+                                                    data-expobat="<%= SecurityUtil.escapeHtml(p.get("exp_obat")) %>"
+                                                    data-resep="<%= SecurityUtil.escapeHtml(p.get("butuh_resep")) %>"
+                                                    onclick="openEditProductModal(this)"
+                                                    style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--sage-forest);cursor:pointer;padding:0;"
+                                                    onmouseover="this.style.borderColor='var(--sage-forest)';this.style.background='var(--sage-tint)';"
+                                                    onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface)';">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                                                    <path d="m15 5 4 4"/>
+                                                </svg>
+                                            </button>
+                                            <form method="post" action="<%= ctx %>/etalase" style="margin:0;display:inline;" onsubmit="return confirm('Hapus produk ini dari katalog etalase?');">
+                                                <input type="hidden" name="aksi" value="hapus_produk">
+                                                <input type="hidden" name="id_produk" value="<%= SecurityUtil.escapeHtml(p.get("id_produk")) %>">
+                                                <button type="submit"
+                                                        title="Hapus produk"
+                                                        aria-label="Hapus produk"
+                                                        style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--error);cursor:pointer;padding:0;"
+                                                        onmouseover="this.style.borderColor='var(--error)';this.style.background='var(--error-bg)';"
+                                                        onmouseout="this.style.borderColor='var(--border)';this.style.background='var(--surface)';">
+                                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M3 6h18"/>
+                                                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                                                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                                                        <line x1="10" x2="10" y1="11" y2="17"/>
+                                                        <line x1="14" x2="14" y1="11" y2="17"/>
+                                                    </svg>
+                                                </button>
+                                            </form>
+                                        </div>
                                     </div>
 
                                     <form method="post" action="<%= ctx %>/etalase" style="margin:0;">
@@ -234,7 +297,7 @@
             </div>
             <div class="form-group">
                 <label class="form-label">Kategori</label>
-                <select class="form-control" name="kategori_produk" required>
+                <select class="form-control" name="kategori_produk" id="add-kategori" onchange="toggleSubFields('add', this.value)" required>
                     <option value="ProdukMakanan">Makanan Hewan (ProdukMakanan)</option>
                     <option value="ObatVitamin">Vitamin &amp; Obat (ObatVitamin)</option>
                     <option value="Aksesoris">Aksesoris</option>
@@ -250,9 +313,181 @@
                     <input class="form-control tnum" type="number" name="stok" min="1" value="12" required>
                 </div>
             </div>
+
+            <!-- Atribut Khusus ProdukMakanan -->
+            <div id="add-makanan-fields" style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+                <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Detail Makanan Hewan</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Berat (gram)</label>
+                        <input class="form-control tnum" type="number" name="berat_gram" min="1" value="1000" placeholder="1000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Rasa</label>
+                        <input class="form-control" type="text" name="rasa" placeholder="Contoh: Tuna / Ayam">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Target Usia</label>
+                        <select class="form-control" name="target_usia">
+                            <option value="Semua Usia">Semua Usia</option>
+                            <option value="Puppy/Kitten">Puppy/Kitten</option>
+                            <option value="Adult">Adult</option>
+                            <option value="Senior">Senior</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tgl. Kadaluarsa</label>
+                        <input class="form-control" type="date" name="tanggal_kadaluarsa_makanan">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Atribut Khusus Aksesoris -->
+            <div id="add-aksesoris-fields" style="display:none;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+                <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Detail Aksesoris</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Ukuran</label>
+                        <input class="form-control" type="text" name="ukuran" placeholder="Contoh: S / M / L">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Warna</label>
+                        <input class="form-control" type="text" name="warna" placeholder="Contoh: Cokelat">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bahan</label>
+                    <input class="form-control" type="text" name="bahan" placeholder="Contoh: Nylon / Kulit">
+                </div>
+            </div>
+
+            <!-- Atribut Khusus ObatVitamin -->
+            <div id="add-obat-fields" style="display:none;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+                <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Detail Obat &amp; Vitamin</div>
+                <div class="form-group">
+                    <label class="form-label">Dosis Pemakaian</label>
+                    <input class="form-control" type="text" name="dosis" id="add-dosis" placeholder="Contoh: 2x sehari 1 sdt">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Tgl. Kadaluarsa</label>
+                        <input class="form-control" type="date" name="tanggal_kadaluarsa_obat">
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:center;padding-top:22px;">
+                        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
+                            <input type="checkbox" name="butuh_resep" value="1"> Perlu Resep Dokter
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Komposisi (Opsional)</label>
+                    <input class="form-control" type="text" name="komposisi" placeholder="Contoh: Biotin, Zinc, Omega-3">
+                </div>
+            </div>
             <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
                 <button type="button" class="btn" onclick="closeEtalaseModals()">Batal</button>
                 <button type="submit" class="btn btn-primary">Simpan Produk</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Ubah Produk -->
+<div class="modal-backdrop" id="editProductModal" onclick="if(event.target===this) closeEtalaseModals()">
+    <div class="modal-box">
+        <h3 style="font-size:16px;margin-bottom:4px;">Ubah Data Produk</h3>
+        <p id="ep-label" style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;"></p>
+        <form method="post" action="<%= ctx %>/etalase">
+            <input type="hidden" name="aksi" value="ubah_produk">
+            <input type="hidden" name="id_produk" id="ep-id">
+            <input type="hidden" name="kategori_produk" id="ep-kategori">
+            <div class="form-group">
+                <label class="form-label" for="ep-nama">Nama Produk</label>
+                <input class="form-control" type="text" id="ep-nama" name="nama_produk" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="ep-harga">Harga Jual (Rp)</label>
+                <input class="form-control tnum" type="number" id="ep-harga" name="harga" min="0" step="500" required>
+            </div>
+
+            <!-- Edit ProdukMakanan -->
+            <div id="ep-makanan-fields" style="display:none;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+                <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Detail Makanan Hewan</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Berat (gram)</label>
+                        <input class="form-control tnum" type="number" id="ep-berat" name="berat_gram" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Rasa</label>
+                        <input class="form-control" type="text" id="ep-rasa" name="rasa">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Target Usia</label>
+                        <select class="form-control" id="ep-usia" name="target_usia">
+                            <option value="Semua Usia">Semua Usia</option>
+                            <option value="Puppy/Kitten">Puppy/Kitten</option>
+                            <option value="Adult">Adult</option>
+                            <option value="Senior">Senior</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tgl. Kadaluarsa</label>
+                        <input class="form-control" type="date" id="ep-expmakanan" name="tanggal_kadaluarsa_makanan">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Aksesoris -->
+            <div id="ep-aksesoris-fields" style="display:none;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+                <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Detail Aksesoris</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Ukuran</label>
+                        <input class="form-control" type="text" id="ep-ukuran" name="ukuran">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Warna</label>
+                        <input class="form-control" type="text" id="ep-warna" name="warna">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Bahan</label>
+                    <input class="form-control" type="text" id="ep-bahan" name="bahan">
+                </div>
+            </div>
+
+            <!-- Edit ObatVitamin -->
+            <div id="ep-obat-fields" style="display:none;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;">
+                <div style="font-size:11.5px;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Detail Obat &amp; Vitamin</div>
+                <div class="form-group">
+                    <label class="form-label">Dosis Pemakaian</label>
+                    <input class="form-control" type="text" id="ep-dosis" name="dosis">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Tgl. Kadaluarsa</label>
+                        <input class="form-control" type="date" id="ep-expobat" name="tanggal_kadaluarsa_obat">
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:center;padding-top:22px;">
+                        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
+                            <input type="checkbox" id="ep-resep" name="butuh_resep" value="1"> Perlu Resep Dokter
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Komposisi (Opsional)</label>
+                    <input class="form-control" type="text" id="ep-komposisi" name="komposisi">
+                </div>
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+                <button type="button" class="btn" onclick="closeEtalaseModals()">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
             </div>
         </form>
     </div>
@@ -284,7 +519,19 @@
 </div>
 
 <script>
+    function toggleSubFields(prefix, kat) {
+        var m = document.getElementById(prefix + '-makanan-fields');
+        var a = document.getElementById(prefix + '-aksesoris-fields');
+        var o = document.getElementById(prefix + '-obat-fields');
+        if (m) m.style.display = (kat === 'ProdukMakanan') ? 'block' : 'none';
+        if (a) a.style.display = (kat === 'Aksesoris') ? 'block' : 'none';
+        if (o) o.style.display = (kat === 'ObatVitamin') ? 'block' : 'none';
+        var dosisInput = document.getElementById(prefix === 'add' ? 'add-dosis' : 'ep-dosis');
+        if (dosisInput) dosisInput.required = (kat === 'ObatVitamin');
+    }
     function openAddProductModal() {
+        var sel = document.getElementById('add-kategori');
+        if (sel) toggleSubFields('add', sel.value);
         document.getElementById('addProductModal').classList.add('open');
     }
     function openRestockModal(id, nama) {
@@ -293,9 +540,31 @@
         document.getElementById('rs-qty').value = 12;
         document.getElementById('restockModal').classList.add('open');
     }
+    function openEditProductModal(btn) {
+        var d = btn.dataset;
+        document.getElementById('ep-id').value = d.id || '';
+        document.getElementById('ep-kategori').value = d.kategori || '';
+        document.getElementById('ep-label').textContent = (d.id || '') + ' (' + (d.kategori || '') + ') — Perbarui detail produk';
+        document.getElementById('ep-nama').value = d.nama || '';
+        document.getElementById('ep-harga').value = Math.round(parseFloat(d.harga) || 0);
+        document.getElementById('ep-berat').value = d.berat || '500';
+        document.getElementById('ep-rasa').value = d.rasa || '';
+        document.getElementById('ep-usia').value = d.usia || 'Semua Usia';
+        document.getElementById('ep-expmakanan').value = d.expmakanan || '';
+        document.getElementById('ep-ukuran').value = d.ukuran || '';
+        document.getElementById('ep-warna').value = d.warna || '';
+        document.getElementById('ep-bahan').value = d.bahan || '';
+        document.getElementById('ep-dosis').value = d.dosis || '';
+        document.getElementById('ep-komposisi').value = d.komposisi || '';
+        document.getElementById('ep-expobat').value = d.expobat || '';
+        document.getElementById('ep-resep').checked = (d.resep === '1');
+        toggleSubFields('ep', d.kategori || '');
+        document.getElementById('editProductModal').classList.add('open');
+    }
     function setRestockQty(n) { document.getElementById('rs-qty').value = n; }
     function closeEtalaseModals() {
         document.getElementById('addProductModal').classList.remove('open');
+        document.getElementById('editProductModal').classList.remove('open');
         document.getElementById('restockModal').classList.remove('open');
     }
 </script>

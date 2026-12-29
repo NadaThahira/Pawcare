@@ -96,17 +96,94 @@ public class ProdukKasirServlet extends HttpServlet {
                 BigDecimal harga = new BigDecimal(request.getParameter("harga"));
                 int stok = Integer.parseInt(request.getParameter("stok"));
                 String idBaru = "PRD-" + String.format("%03d", (int) (System.currentTimeMillis() % 900 + 100));
-                try (Connection conn = DatabaseConnection.getConnection();
-                     PreparedStatement ps = conn.prepareStatement(
-                             "INSERT INTO produk (id_produk, nama_produk, kategori_produk, harga, stok, deskripsi) VALUES (?, ?, ?, ?, ?, '')")) {
-                    ps.setString(1, idBaru);
-                    ps.setString(2, nama.trim());
-                    ps.setString(3, kategori);
-                    ps.setBigDecimal(4, harga);
-                    ps.setInt(5, stok);
-                    ps.executeUpdate();
+                try (Connection conn = DatabaseConnection.getConnection()) {
+                    conn.setAutoCommit(false);
+                    try {
+                        try (PreparedStatement ps = conn.prepareStatement(
+                                "INSERT INTO produk (id_produk, nama_produk, kategori_produk, harga, stok, deskripsi) VALUES (?, ?, ?, ?, ?, '')")) {
+                            ps.setString(1, idBaru);
+                            ps.setString(2, nama.trim());
+                            ps.setString(3, kategori);
+                            ps.setBigDecimal(4, harga);
+                            ps.setInt(5, stok);
+                            ps.executeUpdate();
+                        }
+                        simpanDetailSubkategori(conn, idBaru, kategori, request);
+                        conn.commit();
+                    } catch (Exception ex) {
+                        conn.rollback();
+                        throw ex;
+                    }
                 }
                 request.setAttribute("pesanSukses", "Produk baru " + nama + " (" + idBaru + ") berhasil ditambahkan.");
+
+            } else if ("ubah_produk".equals(aksi)) {
+                String idProduk = request.getParameter("id_produk");
+                String namaBaru = request.getParameter("nama_produk");
+                String hargaStr = request.getParameter("harga");
+                if (idProduk == null || idProduk.isBlank() || namaBaru == null || namaBaru.isBlank()) {
+                    throw new IllegalArgumentException("ID produk dan nama produk wajib diisi.");
+                }
+                BigDecimal hargaBaru = new BigDecimal(hargaStr);
+                if (hargaBaru.compareTo(BigDecimal.ZERO) < 0) {
+                    throw new IllegalArgumentException("Harga produk tidak boleh negatif.");
+                }
+                try (Connection conn = DatabaseConnection.getConnection()) {
+                    conn.setAutoCommit(false);
+                    try {
+                        String kategori = request.getParameter("kategori_produk");
+                        try (PreparedStatement ps = conn.prepareStatement("UPDATE produk SET nama_produk = ?, harga = ? WHERE id_produk = ?")) {
+                            ps.setString(1, namaBaru.trim());
+                            ps.setBigDecimal(2, hargaBaru);
+                            ps.setString(3, idProduk.trim());
+                            int updated = ps.executeUpdate();
+                            if (updated == 0) {
+                                throw new IllegalArgumentException("Produk " + idProduk + " tidak ditemukan.");
+                            }
+                        }
+                        if (kategori == null || kategori.isBlank()) {
+                            try (PreparedStatement pKat = conn.prepareStatement("SELECT kategori_produk FROM produk WHERE id_produk = ?")) {
+                                pKat.setString(1, idProduk.trim());
+                                try (ResultSet rs = pKat.executeQuery()) {
+                                    if (rs.next()) kategori = rs.getString("kategori_produk");
+                                }
+                            }
+                        }
+                        if (kategori != null && !kategori.isBlank()) {
+                            simpanDetailSubkategori(conn, idProduk.trim(), kategori, request);
+                        }
+                        conn.commit();
+                    } catch (Exception ex) {
+                        conn.rollback();
+                        throw ex;
+                    }
+                }
+                request.setAttribute("pesanSukses", "Data produk " + idProduk + " berhasil diperbarui.");
+
+            } else if ("hapus_produk".equals(aksi)) {
+                String idProduk = request.getParameter("id_produk");
+                if (idProduk == null || idProduk.isBlank()) {
+                    throw new IllegalArgumentException("ID produk tidak valid.");
+                }
+                try (Connection conn = DatabaseConnection.getConnection()) {
+                    try (PreparedStatement cek = conn.prepareStatement("SELECT COUNT(*) FROM detail_penjualan_produk WHERE id_produk = ?")) {
+                        cek.setString(1, idProduk.trim());
+                        try (ResultSet rs = cek.executeQuery()) {
+                            if (rs.next() && rs.getInt(1) > 0) {
+                                throw new IllegalStateException("Produk " + idProduk + " tidak dapat dihapus karena sudah tercatat pada riwayat transaksi penjualan.");
+                            }
+                        }
+                    }
+                    try (PreparedStatement del = conn.prepareStatement("DELETE FROM produk WHERE id_produk = ?")) {
+                        del.setString(1, idProduk.trim());
+                        int deleted = del.executeUpdate();
+                        if (deleted == 0) {
+                            throw new IllegalArgumentException("Produk " + idProduk + " tidak ditemukan.");
+                        }
+                    }
+                }
+                cart.remove(idProduk.trim());
+                request.setAttribute("pesanSukses", "Produk " + idProduk + " berhasil dihapus dari katalog.");
             }
         } catch (Exception e) {
             request.setAttribute("pesanError", e.getMessage());
@@ -241,6 +318,76 @@ public class ProdukKasirServlet extends HttpServlet {
         }
     }
 
+    private void simpanDetailSubkategori(Connection conn, String idProduk, String kategori, HttpServletRequest request)
+            throws SQLException {
+        if ("ProdukMakanan".equals(kategori)) {
+            String beratStr = request.getParameter("berat_gram");
+            int beratGram = (beratStr != null && !beratStr.isBlank()) ? Integer.parseInt(beratStr.trim()) : 500;
+            if (beratGram <= 0) {
+                throw new IllegalArgumentException("Berat makanan (gram) harus lebih dari 0.");
+            }
+            String rasa = request.getParameter("rasa");
+            String targetUsia = request.getParameter("target_usia");
+            if (targetUsia == null || targetUsia.isBlank()) targetUsia = "Semua Usia";
+            String expStr = request.getParameter("tanggal_kadaluarsa_makanan");
+            java.sql.Date tglExp = (expStr != null && !expStr.isBlank())
+                    ? java.sql.Date.valueOf(expStr.trim())
+                    : java.sql.Date.valueOf(LocalDate.now().plusYears(1));
+
+            String sql = "INSERT INTO produk_makanan (id_produk, berat_gram, rasa, target_usia, tanggal_kadaluarsa) "
+                    + "VALUES (?, ?, ?, ?, ?) "
+                    + "ON DUPLICATE KEY UPDATE berat_gram = VALUES(berat_gram), rasa = VALUES(rasa), "
+                    + "target_usia = VALUES(target_usia), tanggal_kadaluarsa = VALUES(tanggal_kadaluarsa)";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, idProduk);
+                ps.setInt(2, beratGram);
+                ps.setString(3, rasa != null ? rasa.trim() : "");
+                ps.setString(4, targetUsia.trim());
+                ps.setDate(5, tglExp);
+                ps.executeUpdate();
+            }
+        } else if ("Aksesoris".equals(kategori)) {
+            String ukuran = request.getParameter("ukuran");
+            String warna = request.getParameter("warna");
+            String bahan = request.getParameter("bahan");
+
+            String sql = "INSERT INTO aksesoris (id_produk, ukuran, warna, bahan) VALUES (?, ?, ?, ?) "
+                    + "ON DUPLICATE KEY UPDATE ukuran = VALUES(ukuran), warna = VALUES(warna), bahan = VALUES(bahan)";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, idProduk);
+                ps.setString(2, ukuran != null ? ukuran.trim() : "");
+                ps.setString(3, warna != null ? warna.trim() : "");
+                ps.setString(4, bahan != null ? bahan.trim() : "");
+                ps.executeUpdate();
+            }
+        } else if ("ObatVitamin".equals(kategori)) {
+            String dosis = request.getParameter("dosis");
+            if (dosis == null || dosis.isBlank()) {
+                throw new IllegalArgumentException("Dosis wajib diisi untuk produk Obat & Vitamin.");
+            }
+            String komposisi = request.getParameter("komposisi");
+            String expStr = request.getParameter("tanggal_kadaluarsa_obat");
+            java.sql.Date tglExp = (expStr != null && !expStr.isBlank())
+                    ? java.sql.Date.valueOf(expStr.trim())
+                    : java.sql.Date.valueOf(LocalDate.now().plusYears(1));
+            boolean butuhResep = "1".equals(request.getParameter("butuh_resep"))
+                    || "on".equalsIgnoreCase(request.getParameter("butuh_resep"));
+
+            String sql = "INSERT INTO obat_vitamin (id_produk, dosis, komposisi, tanggal_kadaluarsa, butuh_resep) "
+                    + "VALUES (?, ?, ?, ?, ?) "
+                    + "ON DUPLICATE KEY UPDATE dosis = VALUES(dosis), komposisi = VALUES(komposisi), "
+                    + "tanggal_kadaluarsa = VALUES(tanggal_kadaluarsa), butuh_resep = VALUES(butuh_resep)";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, idProduk);
+                ps.setString(2, dosis.trim());
+                ps.setString(3, komposisi != null ? komposisi.trim() : "");
+                ps.setDate(4, tglExp);
+                ps.setBoolean(5, butuhResep);
+                ps.executeUpdate();
+            }
+        }
+    }
+
     private void muatDataEtalase(HttpServletRequest request) {
         String filterKat = request.getParameter("kategori");
         String q = request.getParameter("q");
@@ -250,15 +397,68 @@ public class ProdukKasirServlet extends HttpServlet {
 
         try (Connection conn = DatabaseConnection.getConnection()) {
             seedProdukJikaKosong(conn);
-            try (PreparedStatement ps = conn.prepareStatement("SELECT * FROM produk ORDER BY id_produk ASC");
+            String sqlProduk = "SELECT p.*, "
+                    + "pm.berat_gram, pm.rasa, pm.target_usia, pm.tanggal_kadaluarsa AS exp_makanan, "
+                    + "a.ukuran, a.warna, a.bahan, "
+                    + "o.dosis, o.komposisi, o.tanggal_kadaluarsa AS exp_obat, o.butuh_resep "
+                    + "FROM produk p "
+                    + "LEFT JOIN produk_makanan pm ON p.id_produk = pm.id_produk "
+                    + "LEFT JOIN aksesoris a ON p.id_produk = a.id_produk "
+                    + "LEFT JOIN obat_vitamin o ON p.id_produk = o.id_produk "
+                    + "ORDER BY p.id_produk ASC";
+            try (PreparedStatement ps = conn.prepareStatement(sqlProduk);
                  ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     Map<String, String> row = new HashMap<>();
+                    String kat = rs.getString("kategori_produk");
                     row.put("id_produk", rs.getString("id_produk"));
                     row.put("nama_produk", rs.getString("nama_produk"));
-                    row.put("kategori_produk", rs.getString("kategori_produk"));
+                    row.put("kategori_produk", kat);
                     row.put("harga", rs.getBigDecimal("harga").toPlainString());
                     row.put("stok", String.valueOf(rs.getInt("stok")));
+
+                    String beratGram = rs.getObject("berat_gram") != null ? String.valueOf(rs.getInt("berat_gram")) : "";
+                    String rasa = rs.getString("rasa") != null ? rs.getString("rasa") : "";
+                    String targetUsia = rs.getString("target_usia") != null ? rs.getString("target_usia") : "Semua Usia";
+                    String expMakanan = rs.getDate("exp_makanan") != null ? rs.getDate("exp_makanan").toString() : "";
+
+                    String ukuran = rs.getString("ukuran") != null ? rs.getString("ukuran") : "";
+                    String warna = rs.getString("warna") != null ? rs.getString("warna") : "";
+                    String bahan = rs.getString("bahan") != null ? rs.getString("bahan") : "";
+
+                    String dosis = rs.getString("dosis") != null ? rs.getString("dosis") : "";
+                    String komposisi = rs.getString("komposisi") != null ? rs.getString("komposisi") : "";
+                    String expObat = rs.getDate("exp_obat") != null ? rs.getDate("exp_obat").toString() : "";
+                    boolean butuhResep = rs.getObject("butuh_resep") != null && rs.getBoolean("butuh_resep");
+
+                    row.put("berat_gram", beratGram);
+                    row.put("rasa", rasa);
+                    row.put("target_usia", targetUsia);
+                    row.put("exp_makanan", expMakanan);
+                    row.put("ukuran", ukuran);
+                    row.put("warna", warna);
+                    row.put("bahan", bahan);
+                    row.put("dosis", dosis);
+                    row.put("komposisi", komposisi);
+                    row.put("exp_obat", expObat);
+                    row.put("butuh_resep", butuhResep ? "1" : "0");
+
+                    StringBuilder info = new StringBuilder();
+                    if ("ProdukMakanan".equals(kat) && !beratGram.isEmpty()) {
+                        info.append(beratGram).append("g");
+                        if (!rasa.isEmpty()) info.append(" · ").append(rasa);
+                        if (!targetUsia.isEmpty()) info.append(" · ").append(targetUsia);
+                        if (!expMakanan.isEmpty()) info.append(" · Exp: ").append(expMakanan);
+                    } else if ("Aksesoris".equals(kat) && (!ukuran.isEmpty() || !bahan.isEmpty() || !warna.isEmpty())) {
+                        if (!ukuran.isEmpty()) info.append("Ukuran ").append(ukuran);
+                        if (!warna.isEmpty()) info.append(info.length() > 0 ? " · " : "").append(warna);
+                        if (!bahan.isEmpty()) info.append(info.length() > 0 ? " · " : "").append(bahan);
+                    } else if ("ObatVitamin".equals(kat) && !dosis.isEmpty()) {
+                        info.append("Dosis: ").append(dosis).append(butuhResep ? " · Perlu Resep" : " · Bebas");
+                        if (!expObat.isEmpty()) info.append(" · Exp: ").append(expObat);
+                    }
+                    row.put("info_spesifik", info.toString());
+
                     produkById.put(row.get("id_produk"), row);
 
                     boolean matchKat = (filterKat == null || filterKat.isBlank() || "SEMUA".equals(filterKat) || filterKat.equals(row.get("kategori_produk")));
