@@ -1,6 +1,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
+<%@page import="java.util.LinkedHashMap"%>
 <%@page import="java.time.LocalDate"%>
 <%@page import="com.pawcare.auth.AuthServlet"%>
 <%@page import="com.pawcare.auth.Role"%>
@@ -76,13 +77,36 @@
                     <form method="post" action="<%= ctx %>/booking" class="panel-pad">
                         <input type="hidden" name="aksi" value="tambah">
 
+                        <%
+                            Map<String, String> daftarPemilikUnik = new LinkedHashMap<>();
+                            if (daftarHewan != null) {
+                                for (Map<String, String> h : daftarHewan) {
+                                    String idP = h.get("id_pemilik");
+                                    String nmP = h.get("nama_pemilik");
+                                    if (idP != null && !daftarPemilikUnik.containsKey(idP)) {
+                                        daftarPemilikUnik.put(idP, nmP != null ? nmP : idP);
+                                    }
+                                }
+                            }
+                        %>
                         <div class="form-group">
-                            <label class="form-label" for="id_hewan">Hewan &amp; Pemilik</label>
+                            <label class="form-label" for="id_pemilik">Pemilik</label>
+                            <select class="form-control" id="id_pemilik" required>
+                                <% for (Map.Entry<String, String> pm : daftarPemilikUnik.entrySet()) { %>
+                                    <option value="<%= SecurityUtil.escapeHtml(pm.getKey()) %>">
+                                        <%= SecurityUtil.escapeHtml(pm.getKey()) %> &mdash; <%= SecurityUtil.escapeHtml(pm.getValue()) %>
+                                    </option>
+                                <% } %>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="id_hewan">Hewan</label>
                             <select class="form-control" id="id_hewan" name="id_hewan" required>
                                 <% if (daftarHewan != null) {
                                     for (Map<String, String> h : daftarHewan) { %>
-                                    <option value="<%= SecurityUtil.escapeHtml(h.get("id_hewan")) %>">
-                                        <%= SecurityUtil.escapeHtml(h.get("id_hewan")) %> &mdash; <%= SecurityUtil.escapeHtml(h.get("nama_hewan")) %> (<%= SecurityUtil.escapeHtml(h.get("jenis_hewan")) %> / <%= SecurityUtil.escapeHtml(h.get("nama_pemilik")) %>)
+                                    <option value="<%= SecurityUtil.escapeHtml(h.get("id_hewan")) %>" data-pemilik="<%= SecurityUtil.escapeHtml(h.get("id_pemilik")) %>">
+                                        <%= SecurityUtil.escapeHtml(h.get("id_hewan")) %> &mdash; <%= SecurityUtil.escapeHtml(h.get("nama_hewan")) %> (<%= SecurityUtil.escapeHtml(h.get("jenis_hewan")) %>)
                                     </option>
                                 <%  }
                                 } %>
@@ -94,7 +118,7 @@
                             <select class="form-control" id="id_layanan" name="id_layanan" required>
                                 <% if (daftarLayanan != null) {
                                     for (Map<String, String> l : daftarLayanan) { %>
-                                    <option value="<%= SecurityUtil.escapeHtml(l.get("id_layanan")) %>">
+                                    <option value="<%= SecurityUtil.escapeHtml(l.get("id_layanan")) %>" data-kategori="<%= SecurityUtil.escapeHtml(l.get("kategori_layanan")) %>">
                                         <%= SecurityUtil.escapeHtml(l.get("id_layanan")) %> &mdash; <%= SecurityUtil.escapeHtml(l.get("nama_layanan")) %> [<%= SecurityUtil.escapeHtml(l.get("kategori_layanan")) %>]
                                     </option>
                                 <%  }
@@ -123,13 +147,14 @@
                                 <select class="form-control" id="petugas" name="petugas" required>
                                     <% if (daftarPetugas != null && !daftarPetugas.isEmpty()) {
                                         for (Map<String, String> pt : daftarPetugas) { %>
-                                        <option value="<%= SecurityUtil.escapeHtml(pt.get("value")) %>">
+                                        <option value="<%= SecurityUtil.escapeHtml(pt.get("value")) %>" data-peran="<%= SecurityUtil.escapeHtml(pt.get("peran")) %>">
                                             <%= SecurityUtil.escapeHtml(pt.get("nama")) %> (<%= SecurityUtil.escapeHtml(pt.get("peran")) %> &middot; <%= SecurityUtil.escapeHtml(pt.get("info")) %>)
                                         </option>
                                     <%  }
                                     } else { %>
-                                        <option value="Rani (Groomer)">Rani (Groomer)</option>
-                                        <option value="drh. Budi Santoso (Dokter Hewan)">drh. Budi Santoso (Dokter Hewan)</option>
+                                        <option value="Rani (Groomer)" data-peran="Groomer">Rani (Groomer)</option>
+                                        <option value="drh. Budi Santoso (Dokter Hewan)" data-peran="Dokter Hewan">drh. Budi Santoso (Dokter Hewan)</option>
+                                        <option value="Staf Penitipan (Admin)" data-peran="Admin">Staf Penitipan (Admin)</option>
                                     <% } %>
                                 </select>
                             </div>
@@ -319,5 +344,67 @@
     }
 </script>
 <% } %>
+
+<script>
+    function filterHewanByPemilik() {
+        var pemilikSel = document.getElementById('id_pemilik');
+        var hewanSel = document.getElementById('id_hewan');
+        if (!pemilikSel || !hewanSel) return;
+        var selectedPemilik = pemilikSel.value;
+        var firstVisible = -1;
+        for (var i = 0; i < hewanSel.options.length; i++) {
+            var opt = hewanSel.options[i];
+            var cocok = (opt.getAttribute('data-pemilik') === selectedPemilik);
+            opt.hidden = !cocok;
+            opt.disabled = !cocok;
+            if (cocok && firstVisible === -1) firstVisible = i;
+        }
+        if (firstVisible !== -1) hewanSel.selectedIndex = firstVisible;
+    }
+
+    function filterPetugasByLayanan() {
+        var layananSel = document.getElementById('id_layanan');
+        var petugasSel = document.getElementById('petugas');
+        if (!layananSel || !petugasSel) return;
+        var optLayanan = layananSel.options[layananSel.selectedIndex];
+        var kategori = optLayanan ? (optLayanan.getAttribute('data-kategori') || '').toLowerCase() : '';
+        var firstVisible = -1;
+        var preferredIdx = -1;
+        for (var i = 0; i < petugasSel.options.length; i++) {
+            var opt = petugasSel.options[i];
+            var peran = (opt.getAttribute('data-peran') || opt.textContent || '').toLowerCase();
+            var cocok = false;
+            if (kategori === 'grooming') {
+                cocok = peran.indexOf('groomer') !== -1;
+            } else if (kategori === 'konsultasi' || kategori === 'vaksinasi') {
+                cocok = peran.indexOf('dokter') !== -1;
+            } else if (kategori === 'penitipan') {
+                cocok = (peran.indexOf('admin') !== -1 || peran.indexOf('dokter') !== -1);
+                if (peran.indexOf('admin') !== -1 && preferredIdx === -1) preferredIdx = i;
+            } else {
+                cocok = true;
+            }
+            opt.hidden = !cocok;
+            opt.disabled = !cocok;
+            if (cocok && firstVisible === -1) firstVisible = i;
+        }
+        if (preferredIdx !== -1) {
+            petugasSel.selectedIndex = preferredIdx;
+        } else if (firstVisible !== -1) {
+            petugasSel.selectedIndex = firstVisible;
+        }
+    }
+
+    var elPemilik = document.getElementById('id_pemilik');
+    if (elPemilik) {
+        elPemilik.addEventListener('change', filterHewanByPemilik);
+        filterHewanByPemilik();
+    }
+    var elLayanan = document.getElementById('id_layanan');
+    if (elLayanan) {
+        elLayanan.addEventListener('change', filterPetugasByLayanan);
+        filterPetugasByLayanan();
+    }
+</script>
 </body>
 </html>
