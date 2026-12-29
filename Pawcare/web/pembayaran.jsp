@@ -137,8 +137,9 @@
                         <button type="submit" class="btn btn-secondary">Gabungkan Tagihan</button>
                     </form>
 
-                    <form method="post" action="<%= ctx %>/pembayaran" class="panel-pad">
-                        <input type="hidden" name="aksi" value="bayar_gateway">
+                    <form method="post" action="<%= ctx %>/pembayaran" class="panel-pad" id="form-pembayaran">
+                        <input type="hidden" name="aksi" id="aksi" value="bayar_gateway">
+                        <input type="hidden" name="referensi" id="referensi" value="">
 
                         <div class="form-group">
                             <label class="form-label" for="id_invoice">Pilih Invoice Belum Lunas</label>
@@ -160,49 +161,26 @@
                         </div>
 
                         <div class="form-group">
+                            <label class="form-label" for="metode">Metode Pembayaran</label>
+                            <select class="form-control" id="metode" name="metode" required onchange="ubahMetode(this.value)">
+                                <option value="QRIS">QRIS / E-Wallet</option>
+                                <option value="Transfer Bank">Transfer Bank (Virtual Account)</option>
+                                <option value="Tunai">Tunai</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="grup-nama">
                             <label class="form-label" for="nama_pelanggan">Nama Pembayar</label>
                             <input class="form-control" type="text" id="nama_pelanggan" name="nama_pelanggan" placeholder="Terisi otomatis saat memilih invoice" required>
                         </div>
 
-                        <div class="form-group">
-                            <label class="form-label" for="metode">Metode Pembayaran</label>
-                            <select class="form-control" id="metode" name="metode" required>
-                                <option value="QRIS">QRIS / E-Wallet</option>
-                                <option value="Transfer Bank">Transfer Bank (Virtual Account)</option>
-                            </select>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary btn-block">Buat Sesi Pembayaran</button>
-                    </form>
-
-                    <form method="post" action="<%= ctx %>/pembayaran" class="panel-pad" style="border-top:1px solid #e5e7eb;">
-                        <input type="hidden" name="aksi" value="konfirmasi_lunas">
-                        <input type="hidden" name="metode" value="Tunai">
-                        <input type="hidden" name="referensi" value="-">
-
-                        <div class="form-group">
-                            <label class="form-label" for="tunai_id_invoice">Pembayaran Tunai</label>
-                            <select class="form-control" id="tunai_id_invoice" name="id_invoice" required>
-                                <option value="">-- Pilih Tagihan --</option>
-                                <% if (daftarInvoice != null) {
-                                    for (Map<String, String> inv : daftarInvoice) {
-                                        if ("Belum Lunas".equalsIgnoreCase(inv.get("status_pembayaran"))) { %>
-                                            <option value="<%= SecurityUtil.escapeHtml(inv.get("id_invoice")) %>">
-                                                <%= SecurityUtil.escapeHtml(inv.get("id_invoice")) %> &mdash; <%= SecurityUtil.escapeHtml(inv.get("nama_pemilik")) %> (Rp <%= SecurityUtil.escapeHtml(inv.get("total_tagihan")) %>)
-                                            </option>
-                                <%      }
-                                    }
-                                } %>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
+                        <div class="form-group" id="grup-uang" style="display:none;">
                             <label class="form-label" for="uang_diterima">Uang Diterima (Rp)</label>
-                            <input class="form-control" type="number" id="uang_diterima" name="uang_diterima" min="0" step="1" required>
+                            <input class="form-control" type="number" id="uang_diterima" name="uang_diterima" min="0" step="1">
                             <small style="color:var(--text-secondary);">Isi dengan jumlah uang yang diterima dari pelanggan. Kembalian dihitung otomatis.</small>
                         </div>
 
-                        <button type="submit" class="btn btn-secondary btn-block">Konfirmasi Tunai Lunas</button>
+                        <button type="submit" class="btn btn-primary btn-block" id="tombol-submit">Buat Sesi Pembayaran</button>
                     </form>
                 </section>
 
@@ -259,6 +237,18 @@
             document.getElementById('nama_pelanggan').value = owner;
         }
     }
+
+    function ubahMetode(metode) {
+        var tunai = (metode === 'Tunai');
+        document.getElementById('aksi').value = tunai ? 'konfirmasi_lunas' : 'bayar_gateway';
+        document.getElementById('referensi').value = tunai ? '-' : '';
+        document.getElementById('grup-uang').style.display = tunai ? 'block' : 'none';
+        document.getElementById('uang_diterima').required = tunai;
+        document.getElementById('grup-nama').style.display = tunai ? 'none' : 'block';
+        document.getElementById('nama_pelanggan').required = !tunai;
+        document.getElementById('tombol-submit').textContent = tunai ? 'Konfirmasi Tunai Lunas' : 'Buat Sesi Pembayaran';
+    }
+    ubahMetode(document.getElementById('metode').value);
 </script>
 <% if (hasilGateway != null && hasilGateway.isSukses() && !hasilGateway.isModeSimulasi()
         && hasilGateway.getToken() != null && !hasilGateway.getToken().isBlank()) { %>
