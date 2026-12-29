@@ -136,6 +136,7 @@
                         </div>
                         <button type="submit" class="btn btn-secondary">Gabungkan Tagihan</button>
                     </form>
+
                     <form method="post" action="<%= ctx %>/pembayaran" class="panel-pad">
                         <input type="hidden" name="aksi" value="bayar_gateway">
 
@@ -172,6 +173,36 @@
                         </div>
 
                         <button type="submit" class="btn btn-primary btn-block">Buat Sesi Pembayaran</button>
+                    </form>
+
+                    <form method="post" action="<%= ctx %>/pembayaran" class="panel-pad" style="border-top:1px solid #e5e7eb;">
+                        <input type="hidden" name="aksi" value="konfirmasi_lunas">
+                        <input type="hidden" name="metode" value="Tunai">
+                        <input type="hidden" name="referensi" value="-">
+
+                        <div class="form-group">
+                            <label class="form-label" for="tunai_id_invoice">Pembayaran Tunai</label>
+                            <select class="form-control" id="tunai_id_invoice" name="id_invoice" required>
+                                <option value="">-- Pilih Tagihan --</option>
+                                <% if (daftarInvoice != null) {
+                                    for (Map<String, String> inv : daftarInvoice) {
+                                        if ("Belum Lunas".equalsIgnoreCase(inv.get("status_pembayaran"))) { %>
+                                            <option value="<%= SecurityUtil.escapeHtml(inv.get("id_invoice")) %>">
+                                                <%= SecurityUtil.escapeHtml(inv.get("id_invoice")) %> &mdash; <%= SecurityUtil.escapeHtml(inv.get("nama_pemilik")) %> (Rp <%= SecurityUtil.escapeHtml(inv.get("total_tagihan")) %>)
+                                            </option>
+                                <%      }
+                                    }
+                                } %>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="uang_diterima">Uang Diterima (Rp)</label>
+                            <input class="form-control" type="number" id="uang_diterima" name="uang_diterima" min="0" step="1" required>
+                            <small style="color:var(--text-secondary);">Isi dengan jumlah uang yang diterima dari pelanggan. Kembalian dihitung otomatis.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-secondary btn-block">Konfirmasi Tunai Lunas</button>
                     </form>
                 </section>
 
