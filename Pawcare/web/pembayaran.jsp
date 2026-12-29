@@ -13,6 +13,7 @@
     String ctx = request.getContextPath();
     boolean liveSandbox = Boolean.TRUE.equals(request.getAttribute("liveSandbox"));
     List<Map<String, String>> daftarInvoice = (List<Map<String, String>>) request.getAttribute("daftarInvoice");
+    List<Map<String, String>> daftarPemilik = (List<Map<String, String>>) request.getAttribute("daftarPemilik");
     PaymentGatewayService.PaymentResult hasilGateway =
             (PaymentGatewayService.PaymentResult) request.getAttribute("hasilGateway");
     String gatewayInvoiceId = (String) request.getAttribute("gatewayInvoiceId");
@@ -118,6 +119,23 @@
                     <div class="panel-header">
                         <h2 class="panel-title">Terminal Pembayaran</h2>
                     </div>
+                    <form method="post" action="<%= ctx %>/pembayaran" class="panel-pad">
+                        <input type="hidden" name="aksi" value="gabung_tagihan">
+                        <div class="form-group">
+                            <label class="form-label" for="gab_id_pemilik">Gabung Tagihan Pemilik</label>
+                            <select class="form-control" id="gab_id_pemilik" name="id_pemilik" required>
+                                <option value="">-- Pilih Pemilik --</option>
+                                <% if (daftarPemilik != null) {
+                                    for (Map<String, String> pm : daftarPemilik) { %>
+                                        <option value="<%= SecurityUtil.escapeHtml(pm.get("id_pemilik")) %>">
+                                            <%= SecurityUtil.escapeHtml(pm.get("nama_pemilik")) %>
+                                        </option>
+                                <%  }
+                                } %>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Gabungkan Tagihan</button>
+                    </form>
                     <form method="post" action="<%= ctx %>/pembayaran" class="panel-pad">
                         <input type="hidden" name="aksi" value="bayar_gateway">
 

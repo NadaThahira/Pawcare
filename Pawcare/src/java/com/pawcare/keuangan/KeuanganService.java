@@ -260,4 +260,90 @@ public class KeuanganService {
 
         return BigDecimal.ZERO;
     }
+
+    /**
+     * Menggabungkan tagihan yang belum lunas milik satu pemilik menjadi satu invoice.
+     * Yang digabung: booking berstatus SELESAI dan semua penjualan produk.
+     * Booking yang belum selesai tetap berada di invoice asalnya.
+     *
+     * @return ID invoice gabungan, atau null jika tidak ada tagihan yang bisa digabung.
+     */
+    public String gabungTagihan(String idPemilik) throws SQLException {
+        if (idPemilik == null || idPemilik.isBlank()) {
+            throw new IllegalArgumentException("Pemilik wajib dipilih.");
+        }
+
+        String idBaru = "INV" + String.format("%08d", System.currentTimeMillis() % 100000000L);
+        String nomorBaru = "INV-" + LocalDate.now().toString().replace("-", "")
+                + "-GAB-" + idBaru.substring(3);
+
+        boolean autoCommitAwal = connection.getAutoCommit();
+        try {
+            connection.setAutoCommit(false);
+
+            // 1. Buat invoice gabungan (total dihitung di langkah 3)
+            String sqlBuat = "INSERT INTO invoice (id_invoice, nomor_invoice, id_pemilik, "
+                    + "tanggal_invoice, total_tagihan, status_pembayaran) "
+                    + "VALUES (?, ?, ?, CURDATE(), 0, 'Belum Lunas')";
+            try (PreparedStatement ps = connection.prepareStatement(sqlBuat)) {
+                ps.setString(1, idBaru);
+                ps.setString(2, nomorBaru);
+                ps.setString(3, idPemilik);
+                ps.executeUpdate();
+            }
+
+            // 2. Pindahkan item yang siap ditagih ke invoice gabungan
+            String sqlPindah = "UPDATE invoice_item it "
+                    + "JOIN invoice i ON it.id_invoice = i.id_invoice "
+                    + "LEFT JOIN booking b ON it.id_booking = b.id_booking "
+                    + "SET it.id_invoice = ? "
+                    + "WHERE i.id_pemilik = ? "
+                    + "AND i.status_pembayaran = 'Belum Lunas' "
+                    + "AND i.id_invoice <> ? "
+                    + "AND (it.tipe_item = 'PenjualanProduk' "
+                    + "     OR (it.tipe_item = 'Booking' AND b.status_booking = 'Selesai'))";
+
+            int dipindah;
+            try (PreparedStatement ps = connection.prepareStatement(sqlPindah)) {
+                ps.setString(1, idBaru);
+                ps.setString(2, idPemilik);
+                ps.setString(3, idBaru);
+                dipindah = ps.executeUpdate();
+            }
+
+            if (dipindah == 0) {
+                connection.rollback();
+                return null;
+            }
+
+            // 3. Hitung ulang total semua invoice belum lunas milik pemilik ini
+            String sqlHitung = "UPDATE invoice i SET i.total_tagihan = "
+                    + "(SELECT COALESCE(SUM(it.subtotal), 0) FROM invoice_item it "
+                    + " WHERE it.id_invoice = i.id_invoice) "
+                    + "WHERE i.id_pemilik = ? AND i.status_pembayaran = 'Belum Lunas'";
+            try (PreparedStatement ps = connection.prepareStatement(sqlHitung)) {
+                ps.setString(1, idPemilik);
+                ps.executeUpdate();
+            }
+
+            // 4. Hapus invoice lama yang sudah kosong agar tidak tercatat ganda di laporan
+            String sqlHapusKosong = "DELETE FROM invoice WHERE id_pemilik = ? "
+                    + "AND status_pembayaran = 'Belum Lunas' AND id_invoice <> ? "
+                    + "AND NOT EXISTS (SELECT 1 FROM invoice_item it "
+                    + " WHERE it.id_invoice = invoice.id_invoice)";
+            try (PreparedStatement ps = connection.prepareStatement(sqlHapusKosong)) {
+                ps.setString(1, idPemilik);
+                ps.setString(2, idBaru);
+                ps.executeUpdate();
+            }
+
+            connection.commit();
+            return idBaru;
+        } catch (SQLException e) {
+            connection.rollback();
+            throw e;
+        } finally {
+            connection.setAutoCommit(autoCommitAwal);
+        }
+    }
 }

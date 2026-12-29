@@ -22,7 +22,7 @@ public class TransferBank extends Pembayaran {
             idPembayaran,
             idInvoice,
             jumlahBayar,
-            referensiPembayaran
+            wajibIsi(referensiPembayaran, "Nomor referensi transfer bank wajib diisi.")
         );
     }
 

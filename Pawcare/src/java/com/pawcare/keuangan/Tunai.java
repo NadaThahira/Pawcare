@@ -27,6 +27,10 @@ public class Tunai extends Pembayaran {
     }
 
     public BigDecimal hitungKembalian(BigDecimal uangDiterima) {
+        if (uangDiterima == null || uangDiterima.compareTo(jumlahBayar) < 0) {
+            throw new IllegalArgumentException(
+                    "Uang diterima wajib diisi dan tidak boleh kurang dari total tagihan.");
+        }
         return uangDiterima.subtract(jumlahBayar);
     }
 }
